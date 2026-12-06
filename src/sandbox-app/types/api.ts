@@ -46,10 +46,14 @@ export interface NutritionalProfileResponse {
   available: boolean
 }
 
+export interface LocalizedText {
+  lang: string
+  text: string
+}
+
 export interface ServingUnit {
   unit: string
-  labelFr: string
-  labelEn?: string
+  labels: LocalizedText[]
   volumeMl: number
   grams: number
 }

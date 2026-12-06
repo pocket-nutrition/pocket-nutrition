@@ -30,7 +30,9 @@ flowchart TB
    cooking method and the food group. Optuna first tries several settings: `OPTUNA_TRIALS`, 20 by
    default. Each nutrient learns only from the pairs where it was measured.
 3. **Result.** Training produces a single file, `model.joblib`, which `ml` loads into memory when
-   it starts.
+   it starts. Trained models are also published as releases of
+   [ingest](https://github.com/pocket-nutrition/ingest/releases), with their checksum, so a
+   self-hosted server can skip training: see [Run the Nutrition API](../self-hosting/run-the-api.md).
 
 ## How the cooked values are made
 

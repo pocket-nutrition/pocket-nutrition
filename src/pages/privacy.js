@@ -3,6 +3,7 @@ import Head from '@docusaurus/Head';
 import '../css/privacy.css';
 import SiteNav from '../components/site-nav/SiteNav';
 import SiteFooter from '../components/site-footer/SiteFooter';
+import SupportEmail from '../components/SupportEmail';
 
 export default function Privacy() {
   return (
@@ -11,7 +12,7 @@ export default function Privacy() {
         <title>Privacy Policy — Pocket Nutrition</title>
         <meta
           name="description"
-          content="Privacy policy for the Pocket Nutrition app. No ads, no trackers: your food journal never leaves your device. Voice capture and the cloud vault are optional and described here."
+          content="Privacy policy for Pocket Nutrition. No ads, no trackers: your food journal stays on your device unless you enable the optional encrypted cloud vault."
         />
         <link rel="canonical" href="https://pocketnutrition.org/privacy" />
         <meta name="robots" content="index,follow" />
@@ -22,184 +23,162 @@ export default function Privacy() {
       <div className="pn-privacy site-page-main">
         <main className="wrap">
           <h1>Privacy Policy</h1>
-          <p className="meta">Pocket Nutrition mobile apps (iOS and Android) · Last updated: November 1, 2026</p>
+          <p className="meta">
+            Pocket Nutrition (iOS, Android, and Web Services) · Last updated: December 6, 2026
+          </p>
 
           <div className="callout">
-            <p><strong>In short: your food journal stays on your phone, unless you create a cloud vault
-            account.</strong> There are no ads, no trackers, no analytics, and no third-party
-            data-collection SDKs. Searching foods needs no account. The <strong>cloud vault is
-            optional</strong> (a username, no email): it keeps an encrypted copy of your journal that we
-            cannot read, and it is required for voice capture, which sends a recording off your phone.
-            Both are described in their own section below.</p>
+            <p>
+              <strong>In short: your food journal stays on your phone, unless you create a cloud vault account.</strong>{' '}
+              There are no ads, no trackers, no analytics, and no third-party data-collection SDKs.
+              Searching foods requires no account. The <strong>cloud vault is optional</strong> (username only, no email):
+              it stores an end-to-end encrypted copy of your journal that we cannot read, and enables optional voice and photo meal capture.
+            </p>
           </div>
 
           <h2>What Stays on Your Device</h2>
 
-          <p>Your logged meals — ingredients, quantities, cooking methods, and timestamps — are stored
-          locally in the app's private directory on your phone:</p>
+          <p>
+            Your logged meals and daily-targets profile (such as birth year, sex, pregnancy/breastfeeding status,
+            activity level, height, and weight logs) are stored locally in private app storage on your device.
+          </p>
 
           <ul>
-            <li><strong>iOS:</strong> stored in the app's <em>Application Support</em> folder.</li>
-            <li><strong>Android:</strong> stored in <code>filesDir</code>, the app's private storage, and{' '}
-              <strong>explicitly excluded from Android Auto Backup</strong>, so it is never copied to
-              Google Drive or transferred to a new device.</li>
+            <li>
+              <strong>iOS:</strong> Included in your personal device backups (iCloud or computer) if you have system backups enabled.
+            </li>
+            <li>
+              <strong>Android:</strong> Excluded from Android Auto Backup so your journal is not automatically copied to Google Drive.
+            </li>
           </ul>
 
-          <p>Without a vault account, this file is never transmitted. Uninstalling the app permanently
-          deletes it, and no copy exists anywhere else: because we don't hold one, we cannot access or
-          restore your data. With a vault account on iOS, an encrypted copy is also kept in your vault
-          (see below); the file on your phone remains the working copy.</p>
+          <p>
+            Without a cloud vault account, we never receive this data. Uninstalling the app permanently deletes it,
+            and we cannot restore it for you.
+          </p>
 
-          <h2>What Is Sent to Our Server</h2>
+          <h2>What Is Sent to Our Servers</h2>
 
-          <p>By default the app contacts exactly one address, <code>api.pocketnutrition.org</code>, and
-          only when you actively perform an action. Two more addresses are contacted only if you use voice
-          capture: <code>recognition.pocketnutrition.org</code> and <code>vault.pocketnutrition.org</code>,
-          described in the next section.</p>
+          <p>
+            When you actively use online features, the app communicates with our servers (<code>pocketnutrition.org</code>)
+            and with <strong>Open Food Facts</strong> (<code>openfoodfacts.org</code>) to display product images.
+            Our traffic is routed through <strong>Cloudflare</strong> for security and encryption in transit.
+          </p>
 
           <table>
             <thead>
-              <tr><th>When</th><th>What is sent</th></tr>
+              <tr>
+                <th>Action</th>
+                <th>Data sent</th>
+              </tr>
             </thead>
             <tbody>
               <tr>
                 <td>Searching for food</td>
-                <td>The text typed in the search field. Nothing else.</td>
+                <td>Your search query and app language.</td>
               </tr>
               <tr>
                 <td>Scanning a barcode</td>
-                <td>The barcode number. The camera image never leaves your device.</td>
+                <td>The barcode number only (camera frames stay on your device).</td>
               </tr>
               <tr>
                 <td>Analyzing a meal</td>
-                <td>For each ingredient: its name, quantity, unit, cooking method, and whether it was
-                  weighed raw or cooked.</td>
+                <td>Ingredient names, quantities, units, cooking methods, and raw/cooked state.</td>
+              </tr>
+              <tr>
+                <td>Calculating daily targets</td>
+                <td>Nothing personal — reference tables are downloaded and calculated locally on your phone.</td>
+              </tr>
+              <tr>
+                <td>Reporting an inaccuracy</td>
+                <td>Food name, suggested corrections, free-text notes, and basic app/OS version headers. Do not include personal information in free text.</td>
               </tr>
             </tbody>
           </table>
 
-          <p>Requests contain zero identifiers: no device ID, advertising ID, account token, or cookies.
-          Two requests from the same person are completely indistinguishable, to our server, from
-          requests sent by two different people.</p>
+          <p>
+            These requests do not include your vault account, device ID, advertising ID, or tracking cookies.
+            Inaccuracy reports are stored in our database and displayed publicly under the corresponding food item without user identifiers.
+          </p>
 
-          <h3>Server Logs</h3>
+          <h3>Technical Server Logs</h3>
+          <p>
+            For security and diagnostics, our servers temporarily log incoming request metadata (timestamp, IP address,
+            country, and requested URL). Request payloads (meal lists, vault contents, photos, or audio) are not logged.
+            Logs are automatically deleted after <strong>30 days</strong> and are never shared or used for profiling.
+          </p>
 
-          <p>Like most web servers, ours logs incoming HTTP requests, which include the originating IP
-          address and the request payload — so the search term or the list of ingredients analyzed. We
-          state this explicitly because IP logs are the only theoretical, indirect link between a
-          request and a connection anywhere in this document. These logs are used strictly for
-          technical diagnostics, are never cross-referenced with anything else, and are shared with no
-          one.</p>
+          <h2>Optional Features: Cloud Vault, Voice &amp; Photo Capture</h2>
 
-          <h2>Voice Capture and the Cloud Vault (Optional)</h2>
+          <h3>End-to-End Encrypted Cloud Vault</h3>
+          <p>
+            You can optionally create a vault account using only a username and a passphrase (no email required).
+            Your journal and daily-targets profile are encrypted on your device before upload using keys derived from your passphrase.
+            <strong>Your passphrase and decryption keys never leave your device</strong> — we cannot read your vault or reset a forgotten passphrase.
+          </p>
+          <p>
+            If you access your vault through our read-only web viewer (<code>me.pocketnutrition.org</code>),
+            decryption happens entirely inside your browser and nothing is stored once you log out or close the tab.
+          </p>
 
-          <p>The cloud vault is off until you create an account, and you can stop using it at any time.
-          On iOS, once an account is linked, your whole meal journal is saved to it (see &ldquo;The
-          vault account&rdquo;). Voice capture, which lets you describe a meal out loud, requires the
-          account.</p>
-
-          <h3>The recording</h3>
-
-          <p>When you record, the audio is sent to <code>recognition.pocketnutrition.org</code> to be turned
-          into text and then into a list of foods. The recognition service is open source and
-          self-hosted: it runs on servers operated by members of the community, with speech and language
-          models that run on those machines, and the recording is not handed to a third-party AI
-          service. Whoever operates the server you use can hear the recording while it is processed;
-          you can point the app at a server you run yourself (Settings, advanced). The service keeps the
-          recording in memory only until it is processed, at most 48 hours, and never writes it to disk.
-          The app also keeps the recording on your phone until the result has arrived, so it can be sent
-          again if needed, and for at most 7 days.</p>
-
-          <p>The request carries a short-lived, write-only token issued by your vault, and the address of
-          your vault. It does not carry your name, your passphrase or any other identifier.</p>
-
-          <h3>The result</h3>
-
-          <p>The result (what you said and the foods recognised) is delivered to your vault, encrypted
-          with a key that only your devices hold. The recognition service does not keep it once it has been
-          delivered.</p>
-
-          <h3>The vault account</h3>
-
-          <p><code>vault.pocketnutrition.org</code> stores, for your account: the username you chose (3 to
-          64 characters, no email address is requested or stored), a digest of a login value derived from
-          your passphrase, the key-derivation settings, your keys in wrapped (encrypted) form, the label
-          of each linked device (for example &ldquo;iPhone&rdquo;), the hash of each device&rsquo;s access
-          key, timestamps, and your records in encrypted form. Your records are your voice results and, once
-          you link an account, <strong>every meal of your journal</strong> (foods, quantities, cooking
-          methods and times). Linking an account uploads the meals already on your phone; edits and
-          deletions are synchronised afterwards. The server also sees the number, size and type of your
-          records and when they were written, but not their content. <strong>Your passphrase never leaves your
-          phone</strong>, and neither does any key able to read your records. We therefore cannot read what
-          is in your vault, and we cannot recover it for you: if you lose both your passphrase and your
-          recovery key, the content is gone for good.</p>
-
-          <p>Like the nutrition server, the vault and recognition servers log incoming requests with the
-          originating IP address, for technical diagnostics only.</p>
-
-          <h3>The web viewer</h3>
-
-          <p><code>me.pocketnutrition.org</code> is an optional, read-only page to look at your journal from
-          a browser. It is a static page: it contains no server logic and receives nothing from you. When you
-          log in, it contacts only <code>vault.pocketnutrition.org</code> (like the app does), derives your
-          keys and decrypts your records inside your browser, and keeps nothing: no cookie, no local storage,
-          no account of its own. Your passphrase never leaves the page. The session ends when you log out,
-          close the tab, or stay idle for 10 minutes, and the browser appears in your vault as a linked
-          device labelled &ldquo;Web browser&rdquo; until it logs out.</p>
-
-          <h3>Erasing it</h3>
-
-          <p>The vault screen in the app has a &ldquo;Delete account&rdquo; action. It permanently removes
-          the account and everything stored for it on the vault server.</p>
-
-          <h2>What We Do Not Do</h2>
-
+          <h3>Voice and Photo Meal Capture</h3>
+          <p>
+            Voice and photo capture are optional features available with a vault account (or via a self-hosted recognition server you configure in Settings).
+          </p>
           <ul>
-            <li><strong>No tracking or analytics:</strong> no crash reporting or analytics SDKs are
-              embedded in the apps, verifiable directly in our source code. iOS uses a single external
-              library, libsodium (through swift-sodium), for the vault&rsquo;s cryptography; it makes no
-              network requests and collects nothing. Android uses only standard UI and data-parsing
-              libraries, none of which transmit anything.</li>
-            <li><strong>No ad tracking:</strong> we do not request Apple's App Tracking Transparency
-              permission, because we don't track users.</li>
-            <li><strong>No data selling:</strong> no passwords or emails are collected, and no data is sold,
-              rented, or shared. The only account is the optional vault account described above.</li>
-            <li><strong>Minimal permissions:</strong> the camera is used only to scan a barcode, and the
-              microphone only while you are recording a meal. The app never asks for your photos,
-              contacts, location, or health data. On Android, the requested permissions are{' '}
-              <code>INTERNET</code>, <code>CAMERA</code> and <code>RECORD_AUDIO</code>.</li>
+            <li>
+              <strong>Photos:</strong> Location data (EXIF) and camera metadata are stripped on your phone before upload.
+              Photos taken in-app are not saved to your photo library.
+            </li>
+            <li>
+              <strong>Audio:</strong> Recordings are transmitted only when you trigger voice capture.
+            </li>
+            <li>
+              <strong>Processing &amp; Retention:</strong> Media is processed solely to identify foods and is immediately discarded once the encrypted result is delivered to your vault.
+            </li>
           </ul>
 
-          <h2>Children &amp; Your Rights (GDPR)</h2>
+          <h2>Device Permissions &amp; Third-Party Sharing</h2>
 
-          <p>The app does not target children specifically. Under the GDPR, you have the right to access,
-          correct, erase, and object to the processing of your data. In practice here: your journal data is
-          entirely in your hands, on your device, and we hold no copy of it — deleting an entry, or
-          uninstalling the app, erases it. If you use voice capture, the personal data we hold is your
-          vault username and what is listed in the vault section above. You can erase all of it with
-          &ldquo;Delete account&rdquo; in the app. The content of your vault is encrypted with keys we
-          never receive, so we cannot read it or export it in readable form for you; your own devices
-          can.</p>
+          <ul>
+            <li>
+              <strong>Camera &amp; Microphone:</strong> Used strictly on demand to scan barcodes, photograph meals, or record voice descriptions.
+            </li>
+            <li>
+              <strong>Photo Library:</strong> The app does not access your full library; when you pick an existing image, only that single file is shared via the system picker.
+            </li>
+            <li>
+              <strong>No Tracking or Selling:</strong> We do not collect contacts, location, or health store permissions, and we never sell, rent, or share personal data for advertising.
+            </li>
+          </ul>
 
-          <p>For any question about this document, write to the address listed on the{' '}
-          <a href="/">homepage</a>.</p>
+          <h2>Your Rights (GDPR) &amp; Data Deletion</h2>
 
-          <h2>Data Sources &amp; Licensing</h2>
+          <p>
+            Under the GDPR, you have the right to access, rectify, and erase your personal data.
+            If you use a cloud vault, you can permanently delete your account and all stored records at any time
+            from the app&rsquo;s vault settings (deleted accounts are purged from encrypted server backups within <strong>14 days</strong>).
+          </p>
 
-          <p>Nutritional values are sourced from public databases, primarily{' '}
-          <a href="https://ciqual.anses.fr" rel="noopener">Ciqual</a> (ANSES) and{' '}
-          <a href="https://world.openfoodfacts.org" rel="noopener">Open Food Facts</a>, the latter under
-          the Open Database License. The mobile apps themselves are open source under the{' '}
-          <a href="https://www.mozilla.org/MPL/2.0/" rel="noopener">MPL-2.0</a> license, and their
-          complete source code is public:{' '}
-          <a href="https://github.com/pocket-nutrition/ios" rel="noopener">iOS</a> ·{' '}
-          <a href="https://github.com/pocket-nutrition/android" rel="noopener">Android</a>.</p>
+          <p>
+            For privacy questions or requests, contact us at{' '}
+            <SupportEmail /> or visit our{' '}
+            <a href="/support">support page</a>.
+          </p>
+
+          <h2>Data Sources &amp; Open Source</h2>
+
+          <p>
+            Nutritional data comes primarily from <a href="https://ciqual.anses.fr" rel="noopener">Ciqual</a> (ANSES)
+            and <a href="https://world.openfoodfacts.org" rel="noopener">Open Food Facts</a> (ODbL).
+            Pocket Nutrition is open source under the <a href="https://www.mozilla.org/MPL/2.0/" rel="noopener">MPL-2.0</a> license.
+          </p>
 
           <h2>Changes to This Policy</h2>
 
-          <p>If this policy is updated, the date at the top will be updated accordingly. Every revision
-          is tracked and publicly visible in our repository's Git commit history, which makes any
-          change verifiable rather than just declared.</p>
+          <p>
+            Any updates to this policy will be reflected by the date at the top of this page and tracked in our public Git history.
+          </p>
         </main>
       </div>
 

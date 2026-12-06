@@ -67,10 +67,12 @@
   color: var(--carrot-soft);
   text-decoration: none;
 }
+/* The design system's ring, as in the bars (site-nav.css): carrot on ink reads at 4.9:1. */
 .site-footer a:focus-visible {
-  outline: 2px solid var(--carrot);
+  outline: 3px solid var(--carrot);
   outline-offset: 2px;
   border-radius: 2px;
+  box-shadow: 0 0 0 2px var(--ink);
 }
 .site-footer .site-footer-bottom-links {
   display: flex;

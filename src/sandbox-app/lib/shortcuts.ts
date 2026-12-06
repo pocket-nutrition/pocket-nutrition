@@ -1,4 +1,5 @@
 import type { ServingUnit } from '../types/api'
+import { unitLabel } from './units'
 import { roundHalfUp } from './rounding'
 
 /**
@@ -80,7 +81,7 @@ export function resolveShortcutProfile({ servingUnits, displayUnit }: ShortcutIn
     .filter((u) => u.unit !== 'item') // the item is already covered by the multipliers
     .map((u) => ({
       kind: 'increment' as const,
-      label: u.labelFr,
+      label: unitLabel(u),
       emoji: UNIT_EMOJI[u.unit],
       grams: roundHalfUp(displayUnit === 'ml' ? u.volumeMl : u.grams),
     }))

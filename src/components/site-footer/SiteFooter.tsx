@@ -49,7 +49,7 @@ export default function SiteFooter() {
       <div className="site-footer-inner">
         <div className="site-footer-grid">
           <div>
-            <Wordmark href="/" />
+            <Wordmark href="/" tone="dark" />
             <p className="site-footer-tagline">
               Open, verifiable nutrition intelligence. Built by a community, owned by everyone.
             </p>

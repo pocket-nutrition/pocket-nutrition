@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { CookingMethod, MeasuredState, Unit, ServingUnit } from '../../types/api'
-import { buildAnchors, describeQuantity, stepLabel } from '../../lib/units'
+import { buildAnchors, describeQuantity, stepLabel, unitLabel } from '../../lib/units'
 import { PortionScale } from './PortionScale'
 import { FeedbackDialog } from '../feedback/FeedbackDialog'
 import { getYieldFactor } from '../../lib/yieldFactor'
@@ -99,7 +99,7 @@ function collapsedDescription(ingredient: MealIngredient): { quantity: string; g
   const { primary, secondary } = describeQuantity(ingredient.quantity, anchors, {
     servingMode: ingredient.servingMode,
     itemUnitG: ingredient.servingMode === 'item' && itemUnit ? itemUnit.grams : undefined,
-    itemLabel: itemUnit?.labelFr,
+    itemLabel: itemUnit ? unitLabel(itemUnit) : undefined,
     portionG: cooked(1.0),
     displayUnit: ingredient.displayUnit,
   })

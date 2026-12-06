@@ -29,9 +29,16 @@ export function stepRawWeight(step: UnifiedStep, basePortionG: number): number {
 
 const FRAC_LABELS: Record<number, string> = { 0.25: '¼', 0.33: '⅓', 0.5: '½', 0.75: '¾' }
 
+/** Display label of a serving unit in the calculator's language (French), falling back to any
+ *  label the API sent, then to the unit code, so a missing translation never breaks rendering. */
+export function unitLabel(unit: ServingUnit, lang = 'fr'): string {
+  const labels = unit.labels ?? []
+  return labels.find(l => l.lang === lang)?.text ?? labels[0]?.text ?? unit.unit
+}
+
 export function stepLabel(step: UnifiedStep): string {
   if (step.kind === 'factor') return step.label
-  const name = pluralFr(step.unit.labelFr, step.count)
+  const name = pluralFr(unitLabel(step.unit), step.count)
   const fracLabel = FRAC_LABELS[step.count]
   if (fracLabel) return `${fracLabel} ${name}`
   return `${step.count} ${name}`

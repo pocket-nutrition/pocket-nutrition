@@ -6,7 +6,7 @@ description: Start your own Nutrition API with Docker Compose, using the publish
 # Run the Nutrition API
 
 This guide starts the Nutrition API and the cooking model, then installs the published model and
-search index. Nothing is trained: it takes about fifteen minutes. To build the model yourself,
+the search index. Nothing is trained: it takes about fifteen minutes. To build the model yourself,
 see [Set up a training bench](./training-bench.md) instead.
 
 Start from the folder you [set up](./docker-compose.md).
@@ -26,45 +26,49 @@ This starts PostgreSQL, Elasticsearch, the cooking model (`ml`) and the Nutritio
 The API is up at this point, but it cannot answer yet: it still needs the model, the search index
 and the reference intakes.
 
-## 3. Download the model and the search index
+## 3. Download the model
 
-:::info[First release on its way]
-The first release with these files is being prepared. Until it is out, the links below answer
-"not found". In the meantime, [set up a training bench](./training-bench.md): it builds the same
-files from the public data.
-:::
-
-Each release of the training pipeline publishes four files:
+The cooking model is published as a release of the training pipeline,
+[pocket-nutrition/ingest](https://github.com/pocket-nutrition/ingest/releases). Not every release
+carries one: look for the releases whose notes have a **Model weights** section. The first one is
+[v2026.11.4](https://github.com/pocket-nutrition/ingest/releases/tag/v2026.11.4), with two files:
 
 | File | What it is |
 | --- | --- |
-| `model.joblib` | The cooking model |
-| `product_search.mapping.json` | The settings of the search index |
-| `product_search.ndjson.gz` | The documents of the search index, in Elasticsearch's bulk format: ingredients with their reference values, and recipes |
-| `SHA256SUMS` | The checksums of the three files above |
+| `pocket-nutrition-model-2026-11-21.joblib` | The cooking model, trained on 2026-11-21 |
+| `pocket-nutrition-model-2026-11-21.joblib.sha256` | Its checksum |
 
 ```bash
 mkdir -p artifacts && cd artifacts
-base=https://github.com/pocket-nutrition/ingest/releases/latest/download
-for f in model.joblib product_search.mapping.json product_search.ndjson.gz SHA256SUMS; do
-  curl -fsSLO "$base/$f"
-done
-sha256sum -c SHA256SUMS   # on macOS: shasum -a 256 -c SHA256SUMS
+base=https://github.com/pocket-nutrition/ingest/releases/download/v2026.11.4
+model=pocket-nutrition-model-2026-11-21.joblib
+curl -fsSLO "$base/$model"
+curl -fsSLO "$base/$model.sha256"
+sha256sum -c "$model.sha256"   # on macOS: shasum -a 256 -c "$model.sha256"
 cd ..
 ```
 
-A model and a search index from the same release belong together. Always install both.
+The model only loads with the library versions it was trained with. The release notes name them
+(scikit-learn 1.9.1 and XGBoost 3.4.1 for this one), and the `ml` image of the same month pins them.
 
 ## 4. Install the model
 
-The model goes into the `models` volume, which the cooking model reads when it starts:
+The model goes into the `models` volume as `model.joblib`, the name the cooking model reads when it
+starts:
 
 ```bash
-docker compose run --rm -v "$PWD/artifacts:/in:ro" models-init cp /in/model.joblib /models/model.joblib
+docker compose run --rm -v "$PWD/artifacts:/in:ro" models-init cp "/in/$model" /models/model.joblib
 docker compose restart ml
 ```
 
 ## 5. Load the search index
+
+:::info[Search index not published yet]
+Only the model is published so far. The search index (`product_search.mapping.json` and
+`product_search.ndjson.gz`, with ingredients and recipes) will come with a later release. Until
+then, build it with a [training bench](./training-bench.md); the commands below then apply to the
+files it exports.
+:::
 
 Elasticsearch only listens inside Docker, so each command runs through it. Create an empty index,
 load the documents into it, then give it the name the API looks for, `product_search`:

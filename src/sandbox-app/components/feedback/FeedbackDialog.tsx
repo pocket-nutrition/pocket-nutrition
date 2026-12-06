@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import type { MealIngredient } from '../ingredient-card/IngredientCard'
 import type { FeedbackCorrection, NutritionalProfileResponse } from '../../types/api'
 import { postFeedback } from '../../lib/api'
+import { unitLabel } from '../../lib/units'
 import { FEEDBACK_CATEGORIES, type CorrectionError, type CurrentValueHint } from '../../lib/feedbackCatalog'
 
 interface FeedbackDialogProps {
@@ -27,7 +28,7 @@ function currentValue(
     case 'serving_units':
       if (!ingredient) return null
       return ingredient.servingUnits.length
-        ? ingredient.servingUnits.map((u) => u.labelFr).join(', ')
+        ? ingredient.servingUnits.map((u) => unitLabel(u)).join(', ')
         : 'none'
     case 'raw_cooked':
       if (!ingredient || ingredient.canEatRaw == null) return null
@@ -199,7 +200,7 @@ export function FeedbackDialog({ name, ingredient, result, onClose }: FeedbackDi
               <span className="text-stone-400">Units</span>
               <span>
                 {ingredient.servingUnits.length
-                  ? ingredient.servingUnits.map((u) => u.labelFr).join(', ')
+                  ? ingredient.servingUnits.map((u) => unitLabel(u)).join(', ')
                   : 'none'}
               </span>
             </>

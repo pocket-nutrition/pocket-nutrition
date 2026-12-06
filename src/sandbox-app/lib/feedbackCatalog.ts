@@ -29,7 +29,7 @@ export interface CorrectionCategory {
   errors: CorrectionError[]
 }
 
-// Known serving units (mirror pocket-nutrition/knowledge serving_unit_types.yaml).
+// Known serving units (mirror openfood-knowledge/serving_unit_types.yaml).
 export const SERVING_UNITS: { value: string; label: string }[] = [
   { value: 'pinch', label: 'pinch' },
   { value: 'teaspoon', label: 'teaspoon' },

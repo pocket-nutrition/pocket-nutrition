@@ -15,7 +15,7 @@ what its case needs.
 
 | You want to… | Guide | What it starts |
 | --- | --- | --- |
-| Use the apps with your own nutrition server | [Run the Nutrition API](./run-the-api.md) | The API and the cooking model, with the published model and search index |
+| Use the apps with your own nutrition server | [Run the Nutrition API](./run-the-api.md) | The API and the cooking model, with the published model |
 | Work on the model or the data | [Set up a training bench](./training-bench.md) | The Food Dataset, the food tables and the training job, no API |
 | Keep your encrypted journal on your server | [Host your vault](./host-the-vault.md) | The vault and its database |
 | Keep voice and photo on your machines | [Host voice and photo](./voice-and-photo.md) | The recognition server, plus a worker |
@@ -23,8 +23,8 @@ what its case needs.
 The guides combine: the same Compose file runs any mix of them. Then come two shared steps:
 [put it behind HTTPS](./https.md) and [connect the apps](./connect-the-apps.md).
 
-Packaged products from Open Food Facts are an option you add yourself. The published search index
-leaves them out, because their licence asks that a database built from them be shared under the
+Packaged products from Open Food Facts are an option you add yourself. The published files leave
+them out, because their licence asks that a database built from them be shared under the
 same terms. See [Add packaged foods](./packaged-foods.md).
 
 ## What you can run
@@ -39,8 +39,8 @@ Voice and photo need a worker, a computer that does the recognition and fetches 
 server. The one published today runs on a Mac with local models.
 
 :::info[Web viewer]
-The web viewer, which opens a vault in a browser, cannot be pointed at another vault yet, so it is
-not part of self-hosting for now.
+The web viewer, which opens a vault's journal in a browser, can read your own vault: see
+[Host your vault](./host-the-vault.md#5-optional-run-the-web-viewer).
 :::
 
 How these services work and connect is explained in the
