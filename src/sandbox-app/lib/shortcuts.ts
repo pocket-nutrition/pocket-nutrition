@@ -12,7 +12,7 @@ export type Shortcut =
   | { kind: 'increment'; label: string; emoji?: string; grams: number }
 
 // Cosmetic icon per serving-unit type, mirroring the closed SERVING_UNITS
-// vocabulary (pocket-nutrition-knowledge/serving_unit_types.yaml), same spirit
+// vocabulary (pocket-nutrition/knowledge/serving_unit_types.yaml), same spirit
 // as cookingMeta.ts for cooking methods. Labels and gram weights come from
 // Knowledge — only the icon is mapped here, and an unknown unit simply
 // renders without one.

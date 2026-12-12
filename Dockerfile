@@ -1,4 +1,6 @@
 FROM node:25-alpine AS build
+ARG SITE_URL
+ENV SITE_URL=$SITE_URL
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci

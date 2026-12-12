@@ -235,6 +235,10 @@ services:
       RECOGNITION_API_KEY: ${RECOGNITION_API_KEY:-}
       RECOGNITION_TRUSTED_VAULTS: ${RECOGNITION_TRUSTED_VAULTS:-}
       RECOGNITION_WORKER_KEY: ${RECOGNITION_WORKER_KEY:-}
+      # Optional messages and "About this server" card, read at startup from ./notices.
+      RECOGNITION_NOTICES_DIR: /etc/recognition/notices
+    volumes:
+      - ./notices:/etc/recognition/notices:ro
     ports:
       - "127.0.0.1:8020:8000"
     healthcheck:

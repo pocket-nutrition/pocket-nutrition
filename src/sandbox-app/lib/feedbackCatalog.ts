@@ -1,7 +1,7 @@
 // Single source of truth for the guided feedback form: 5 categories of common
 // mistakes, each listing specific errors, each with the right value input.
 // Category/error codes MUST stay in sync with the api allowlist
-// (pocket-nutrition/api FeedbackController ALLOWED_CATEGORIES / ALLOWED_CODES).
+// (api FeedbackController ALLOWED_CATEGORIES / ALLOWED_CODES).
 
 export type CurrentValueHint =
   | 'reference_weight'
@@ -29,7 +29,7 @@ export interface CorrectionCategory {
   errors: CorrectionError[]
 }
 
-// Known serving units (mirror openfood-knowledge/serving_unit_types.yaml).
+// Known serving units (mirror pocket-nutrition/knowledge/serving_unit_types.yaml).
 export const SERVING_UNITS: { value: string; label: string }[] = [
   { value: 'pinch', label: 'pinch' },
   { value: 'teaspoon', label: 'teaspoon' },

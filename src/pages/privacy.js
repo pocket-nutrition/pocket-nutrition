@@ -24,7 +24,7 @@ export default function Privacy() {
         <main className="wrap">
           <h1>Privacy Policy</h1>
           <p className="meta">
-            Pocket Nutrition (iOS, Android, and Web Services) · Last updated: December 6, 2026
+            Pocket Nutrition (iOS, Android, and Web Services) · Last updated: December 7, 2026
           </p>
 
           <div className="callout">
@@ -135,6 +135,7 @@ export default function Privacy() {
             </li>
             <li>
               <strong>Processing &amp; Retention:</strong> Media is processed solely to identify foods and is immediately discarded once the encrypted result is delivered to your vault.
+              The app then deletes that result from your vault once its foods are added to your journal, or after 7 days at the latest: no history of your captures is kept.
             </li>
           </ul>
 

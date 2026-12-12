@@ -121,7 +121,7 @@ function identityKey(item: DeduplicableSuggestion): string {
  * authoritative than the reference one. This fills the curated slot from data already on the wire.
  *
  * The vocabulary is closed: 21 values, enumerated in
- * `pocket-nutrition-knowledge/schemas/ingredient.schema.json`. Three are deliberately unmapped and
+ * `pocket-nutrition/knowledge/schemas/ingredient.schema.json`. Three are deliberately unmapped and
  * return `null` rather than a poor guess, following the same rule as `servingUnitEmoji` — a wrong icon
  * is worse than none, and a `null` falls back to the neutral thumbnail placeholder the row already has.
  * `sauce` is the notable one: it is the second-largest group, and no glyph reads as "sauce" rather than

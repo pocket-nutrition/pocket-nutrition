@@ -67,12 +67,19 @@ const config = {
   title: 'Pocket Nutrition',
   tagline: "Simple, open nutrition for everyone",
   favicon: 'img/favicon.svg',
+  // The SVG favicon above is the one current browsers pick. The ICO (16, 32 and 48 px) is for those
+  // that read no SVG; sizes="32x32" keeps Chrome from preferring it. iOS asks for the touch icon.
+  headTags: [
+    {tagName: 'link', attributes: {rel: 'icon', href: '/favicon.ico', sizes: '32x32'}},
+    {tagName: 'link', attributes: {rel: 'apple-touch-icon', href: '/apple-touch-icon.png'}},
+  ],
 
   future: {
     v4: true,
   },
 
-  url: 'https://pocketnutrition.org',
+  // The published site. A preview build sets SITE_URL to its own address.
+  url: process.env.SITE_URL || 'https://pocketnutrition.org',
   baseUrl: '/',
   trailingSlash: false,
 

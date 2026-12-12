@@ -178,7 +178,7 @@ interface CookingFigure {
 }
 
 /**
- * Real factors from pocket-nutrition-knowledge/cooking_relationships: chicken breast boiled
+ * Real factors from pocket-nutrition/knowledge/cooking_relationships: chicken breast boiled
  * (USDA yield 0.77, vitamin B6 retention 0.6) and cooked rice (Ciqual pair, yield 2.23). Captions
  * use the app's own cooking method names (raw, boiled, steamed, grilled, roasted, fried).
  */

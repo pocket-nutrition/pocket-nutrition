@@ -57,3 +57,38 @@ recognition server's address and `RECOGNITION_WORKER_KEY`.
 
 Put the recognition server [behind HTTPS](./https.md) with the domain you set as
 `RECOGNITION_DOMAIN`, then [connect the apps](./connect-the-apps.md#voice-and-photo).
+
+## 6. Present your server (optional)
+
+The apps show a card « About this server » in Settings › Recognition server, and a message under
+the capture tiles when you publish one. Both come from files in the `notices` folder next to your
+Compose file, one per language: `notices.en.yaml`, `notices.fr.yaml`, and so on. The app asks
+in its own language and falls back to English.
+
+```yaml
+server:
+  name: Example Kitchen
+  operator: The Example family
+  description: Recognition for the family. Runs on a Mac in the living room.
+  privacy_url: https://example.org/privacy
+
+notices:
+  - id: 1
+    date: 2026-12-11
+    title: Back from maintenance
+    body: Recognition was down on Sunday. Captures sent then have expired; send them again.
+    url: https://example.org/status
+```
+
+Every field is optional, and plain text only. Give each message a new `id`, higher than the
+previous ones: the app shows the newest message a user has not dismissed with « Got it ». Links
+must use `https`, and the app always shows the full address before opening one.
+
+The server reads these files when it starts: restart it after a change.
+
+```bash
+docker compose --profile voice restart recognition
+```
+
+A file the server cannot read stops it, with the reason in `docker compose logs recognition`.
+Without the folder, the apps show only your server's address.
