@@ -42,6 +42,7 @@ flowchart TB
 ```
 
 The vault and voice and photo are optional, and the apps can point each one at another server.
+[Reports and votes](./feedback.md) also need a vault account, which the Nutrition API checks with the vault.
 The recognition worker makes only outgoing connections. It asks the recognition server for work,
 so the computer it runs on accepts no incoming connection.
 
@@ -111,10 +112,8 @@ food tables. The journals are different. They exist only on phones and, encrypte
   recognition worker reads one recording or photo at a time, never the journal, and writes its
   result into the vault, sealed for your phone. A tool added later follows the same rule: it can
   write into the vault without being able to read it.
-- **The API stays backward compatible.** The apps ship through the app stores, so many installed
-  versions talk to the same server, and they update on their own schedule, not when the server
-  does. A server update must therefore keep working with the apps already installed: the API never
-  removes or renames a field, it only adds new ones. There is no way today for the server to tell
-  an app that it is too old, so a breaking change would simply make older apps fail.
+- **The API stays backward compatible.** People update their apps when they want, so a new server
+  must keep working with the versions already installed: the API adds fields, and never removes or
+  renames one.
 - **Every server can be self-hosted.** Each one runs on your own machine, and the apps let you
   point each service at your own address. See [Self-hosting](../self-hosting/overview.md).

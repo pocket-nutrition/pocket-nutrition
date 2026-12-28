@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { MealIngredient } from '../ingredient-card/IngredientCard'
 import type { NutritionalProfileResponse } from '../../types/api'
+import { nutrientSum, sumText } from '../../lib/nutrientSum'
 import { IngredientInfoPanel } from './IngredientInfoPanel'
 
 interface NutritionResultsProps {
@@ -13,9 +14,13 @@ type ExtraNutrientKey = Extract<
   keyof NutritionalProfileResponse,
   | 'saturatedFatG' | 'monounsaturatedFatG' | 'polyunsaturatedFatG'
   | 'sodiumMg' | 'potassiumMg' | 'calciumMg' | 'ironMg' | 'magnesiumMg'
-  | 'phosphorusMg' | 'zincMg' | 'cholesterolMg' | 'waterG'
+  | 'phosphorusMg' | 'zincMg' | 'cholesterolMg' | 'waterG' | 'alcoholG'
   | 'vitaminAUg' | 'vitaminCMg' | 'vitaminDUg' | 'vitaminB6Mg' | 'vitaminB12Ug' | 'niacinMg'
 >
+
+type NutrientKey =
+  | ExtraNutrientKey
+  | 'energyKcal' | 'proteinG' | 'fatG' | 'carbohydratesG' | 'fiberG' | 'sugarsG'
 
 // Everything the API returns beyond the always-visible macros (energy/protein/fat/carbs/fiber/sugars).
 // Shown only when at least one ingredient actually has a value for it — the source data coverage
@@ -39,6 +44,7 @@ const EXTRA_NUTRIENTS: { key: ExtraNutrientKey; label: string; unit: string }[] 
   { key: 'vitaminB6Mg', label: 'Vitamin B6', unit: 'mg' },
   { key: 'vitaminB12Ug', label: 'Vitamin B12', unit: 'µg' },
   { key: 'niacinMg', label: 'Niacin (B3)', unit: 'mg' },
+  { key: 'alcoholG', label: 'Alcohol', unit: 'g' },
 ]
 
 function formatAmount(value: number, unit: string) {
@@ -65,33 +71,10 @@ export function NutritionResults({ results, ingredients, onClose }: NutritionRes
   // Index of the result whose info/report panel is open (results[i] ↔ ingredients[i]).
   const [panelIndex, setPanelIndex] = useState<number | null>(null)
 
-  const total = results.reduce(
-    (acc, r) => {
-      if (!r.available) return acc
-      const extras = { ...acc.extras }
-      for (const { key } of EXTRA_NUTRIENTS) {
-        const value = r[key]
-        if (value != null) extras[key] = (extras[key] ?? 0) + value
-      }
-      return {
-        energyKcal: acc.energyKcal + r.energyKcal,
-        proteinG: acc.proteinG + r.proteinG,
-        fatG: acc.fatG + r.fatG,
-        carbohydratesG: acc.carbohydratesG + r.carbohydratesG,
-        fiberG: r.fiberG != null ? acc.fiberG + r.fiberG : acc.fiberG,
-        sugarsG: r.sugarsG != null ? acc.sugarsG + r.sugarsG : acc.sugarsG,
-        hasFiber: acc.hasFiber || r.fiberG != null,
-        hasSugars: acc.hasSugars || r.sugarsG != null,
-        extras,
-      }
-    },
-    {
-      energyKcal: 0, proteinG: 0, fatG: 0, carbohydratesG: 0, fiberG: 0, sugarsG: 0,
-      hasFiber: false, hasSugars: false,
-      extras: {} as Partial<Record<ExtraNutrientKey, number>>,
-    },
-  )
-  const totalExtras = EXTRA_NUTRIENTS.filter(({ key }) => total.extras[key] != null)
+  const total = (key: NutrientKey, unit: string) =>
+    sumText(nutrientSum(results.map((r) => (r.available ? r[key] : null))), unit)
+  // An extra nutrient no food knows is left out of the breakdown rather than listed as a dash.
+  const totalExtras = EXTRA_NUTRIENTS.filter(({ key }) => results.some((r) => r.available && r[key] !== null))
 
   return (
     <div className="flex flex-col gap-4">
@@ -99,18 +82,16 @@ export function NutritionResults({ results, ingredients, onClose }: NutritionRes
       <div className="bg-indigo-600 text-white rounded-2xl p-4">
         <p className="text-xs font-semibold uppercase tracking-widest mb-3 text-indigo-200">Meal total</p>
         <div className="grid grid-cols-2 gap-y-2 gap-x-4">
-          <Macro label="Energy" value={`${Math.round(total.energyKcal)} kcal`} large />
-          <Macro label="Protein" value={`${total.proteinG.toFixed(1)} g`} />
-          <Macro label="Fat" value={`${total.fatG.toFixed(1)} g`} />
-          <Macro label="Carbohydrates" value={`${total.carbohydratesG.toFixed(1)} g`} />
+          <Macro label="Energy" value={total('energyKcal', 'kcal')} large />
+          <Macro label="Protein" value={total('proteinG', 'g')} />
+          <Macro label="Fat" value={total('fatG', 'g')} />
+          <Macro label="Carbohydrates" value={total('carbohydratesG', 'g')} />
         </div>
 
-        {(total.hasFiber || total.hasSugars) && (
-          <div className="grid grid-cols-2 gap-y-1 gap-x-4 mt-3 pt-3 border-t border-white/15 text-xs text-indigo-100">
-            {total.hasFiber && <span>Fiber: {total.fiberG.toFixed(1)} g</span>}
-            {total.hasSugars && <span>Sugars: {total.sugarsG.toFixed(1)} g</span>}
-          </div>
-        )}
+        <div className="grid grid-cols-2 gap-y-1 gap-x-4 mt-3 pt-3 border-t border-white/15 text-xs text-indigo-100">
+          <span>Fiber: {total('fiberG', 'g')}</span>
+          <span>Sugars: {total('sugarsG', 'g')}</span>
+        </div>
 
         {totalExtras.length > 0 && (
           <details className="mt-3 pt-3 border-t border-white/15">
@@ -122,7 +103,7 @@ export function NutritionResults({ results, ingredients, onClose }: NutritionRes
             </summary>
             <div className="grid grid-cols-2 gap-y-1 gap-x-4 mt-2 text-xs text-indigo-100">
               {totalExtras.map(({ key, label, unit }) => (
-                <span key={key}>{label}: {formatAmount(total.extras[key] as number, unit)}</span>
+                <span key={key}>{label}: {total(key, unit)}</span>
               ))}
             </div>
           </details>
@@ -157,10 +138,10 @@ export function NutritionResults({ results, ingredients, onClose }: NutritionRes
               <p className="text-xs text-rose-500">Data unavailable for this ingredient.</p>
             ) : (
               <div className="grid grid-cols-2 gap-y-1 gap-x-4 text-xs text-stone-600">
-                <span>{Math.round(r.energyKcal)} kcal</span>
-                <span>P: {r.proteinG.toFixed(1)} g</span>
-                <span>F: {r.fatG.toFixed(1)} g</span>
-                <span>C: {r.carbohydratesG.toFixed(1)} g</span>
+                <span>{sumText(nutrientSum([r.energyKcal]), 'kcal')}</span>
+                <span>P: {sumText(nutrientSum([r.proteinG]), 'g')}</span>
+                <span>F: {sumText(nutrientSum([r.fatG]), 'g')}</span>
+                <span>C: {sumText(nutrientSum([r.carbohydratesG]), 'g')}</span>
                 {r.fiberG != null && <span>Fiber: {r.fiberG.toFixed(1)} g</span>}
                 {r.sugarsG != null && <span>Sugars: {r.sugarsG.toFixed(1)} g</span>}
               </div>

@@ -23,10 +23,10 @@
 - **Fast to log.** Search, say what you ate, photograph your plate or scan a barcode. Recent meals and
   yesterday's lunch come back in one tap.
 - **Cooking counted.** 100 g of raw chicken breast weighs 77 g once boiled, and rice more than doubles.
-  Pocket Nutrition does that math with 566 cooking factors that anyone can check.
-- **Every nutrient.** 24 nutrients, including 13 vitamins and minerals.
+  Pocket Nutrition does that math with more than 600 cooking factors that anyone can check.
+- **Every nutrient.** 25 nutrients, including 13 vitamins and minerals.
 - **Private by design.** No ads, no tracking, and no account to search, scan and log. Your journal stays
-  on your phone; the optional vault (iPhone) keeps an encrypted copy that we cannot read.
+  on your phone; the optional vault keeps an encrypted copy that we cannot read.
 - **Yours to improve.** Report a wrong value from the app, fix it in the open Food Dataset, or run the
   whole platform on your own servers.
 
@@ -43,31 +43,48 @@
 ## How it fits together
 
 ```mermaid
-flowchart LR
-  knowledge["Food Dataset<br>knowledge"] --> community["Food Dataset site<br>community"]
-  community --> ingest["Training<br>ingest"]
-  data["Reference tables<br>data"] --> ingest
-  ingest -->|model| ml["Cooking model<br>ml"]
-  ingest -->|search index| api["Nutrition API<br>api"]
-  ml --> api
-  api --> apps["iPhone and Android apps"]
-  apps -->|voice and photos| recognition["Recognition server<br>recognition"]
-  worker["Mac worker<br>recognition-worker-osx"] -->|pulls jobs| recognition
-  apps <-->|encrypted journal| vault["Sync server<br>vault"]
-  worker -->|sealed results| vault
-  vaultweb["Web viewer<br>vault-web"] --> vault
+flowchart TB
+  subgraph prepare["Preparing the food values"]
+    direction LR
+    knowledge["<b>Food Dataset</b><br>knowledge"] --> community["<b>Food Dataset site</b><br>community"]
+    community --> ingest["<b>Training</b><br>ingest"]
+    data["<b>Reference tables</b><br>data"] --> ingest
+  end
+
+  subgraph compute["Computing a meal"]
+    direction LR
+    ml["<b>Cooking model</b><br>ml"] --> api["<b>Nutrition API</b><br>api"]
+  end
+
+  apps(["<b>iPhone and Android apps</b><br>ios, android"])
+
+  subgraph optional["Optional: voice, photos and sync"]
+    direction LR
+    recognition["<b>Recognition server</b><br>recognition"] -->|jobs| worker["<b>Mac worker</b><br>recognition-worker-osx"]
+    worker -->|sealed results| vault["<b>Sync server</b><br>vault"]
+    vault -->|encrypted journal| vaultweb["<b>Web viewer</b><br>vault-web"]
+  end
+
+  prepare -->|model and search index| compute
+  compute -->|nutrition values| apps
+  apps <-->|"voice, photos,<br>encrypted journal"| optional
+
+  classDef app fill:#1f7a4d,stroke:#1f7a4d,color:#ffffff
+  class apps app
+  classDef group fill:transparent,stroke:#8b949e
+  class prepare,compute,optional group
 ```
 
 | Repository | What it is |
 | --- | --- |
 | [ios](https://github.com/pocket-nutrition/ios) | The iPhone app (SwiftUI) |
 | [android](https://github.com/pocket-nutrition/android) | The Android app (Jetpack Compose) |
-| [knowledge](https://github.com/pocket-nutrition/knowledge) | The Food Dataset: 3,458 ingredients with their portions, cooking factors and links to Ciqual, USDA and McCance & Widdowson, as YAML files |
+| [knowledge](https://github.com/pocket-nutrition/knowledge) | The Food Dataset: more than 3,200 ingredients with their portions, cooking factors and links to the public food tables, as YAML files |
 | [knowledge-editor](https://github.com/pocket-nutrition/knowledge-editor) | A desktop app to edit the Food Dataset and prepare a pull request |
 | [community](https://github.com/pocket-nutrition/community) | The site to browse the Food Dataset |
 | [api](https://github.com/pocket-nutrition/api) | The Nutrition API the apps call |
 | [ml](https://github.com/pocket-nutrition/ml) | The model that predicts what cooking does to nutrients |
-| [data](https://github.com/pocket-nutrition/data) | Loads the public reference tables: Ciqual, USDA, McCance & Widdowson, Open Food Facts |
+| [data](https://github.com/pocket-nutrition/data) | Loads the public food tables of more than ten countries, and Open Food Facts |
 | [ingest](https://github.com/pocket-nutrition/ingest) | Trains the model and builds the search index |
 | [contracts](https://github.com/pocket-nutrition/contracts) | The API contract the apps share |
 | [recognition](https://github.com/pocket-nutrition/recognition) | Queues the voice recordings and plate photos the apps send, until a worker processes them |

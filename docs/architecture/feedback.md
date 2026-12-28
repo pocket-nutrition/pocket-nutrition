@@ -1,6 +1,6 @@
 ---
 title: Feedback and votes
-description: What users can report about a food, where it is stored, what is public, and how it becomes a fix.
+description: What users can report about a food, where it is stored, who can read it, and how it becomes a fix.
 reviewed: true
 ---
 
@@ -11,19 +11,52 @@ collected, where it goes, and what it never touches.
 
 ## What users can send
 
-- **A report**, with **Report** on an ingredient in the apps, on the Food Dataset site or in the
-  calculator. It holds one or more corrections, each in a category (nutrition, name and identity,
+- **A report**, with **Report** on an ingredient in the apps, or on its page on the Food Dataset site, where the
+  calculator sends you. It holds one or more corrections, each in a category (nutrition, name and identity,
   portions and units, cooking, other) with an optional proposed value, and an optional comment.
+  It is stored on the food that was on screen. A report about a barcode that was not found is
+  stored without a food.
 - **A vote**, up or down, on the Food Dataset site: on the link between an ingredient and a food
   table entry, or on a cooking factor.
 
-No account is needed for either.
+Both need a [vault account](./vault.md): a username and a passphrase, no email address. It is the same
+account as in the apps, and an account can be created just to report or vote.
+
+## Who sent it
+
+A report is tied to an account without naming it:
+
+```mermaid
+sequenceDiagram
+  participant p as App or web viewer
+  participant v as vault
+  participant s as api
+  p->>v: device key, name of the server
+  v-->>p: contributor token, valid one hour
+  p->>s: report + contributor token
+  s->>v: contributor token
+  v-->>s: code, role, new account or not, server the token is for
+  s->>s: check the server, the role and the quota, store the report with the code
+```
+
+- **The code** is computed by the vault from the account. It is always the same for one account and is used
+  for nothing else. The Nutrition API stores it with the report and never receives the username, the account
+  id, the passphrase or a key that opens the journal. Only the operator of the vault can go from a code back
+  to an account.
+- **The token** proves the code and the role for an hour, to one server only, and can do nothing else. The
+  device names the server it is about to contact, and any other server refuses the token.
+- **On the Food Dataset site**, signing in goes through the web viewer, `me.pocketnutrition.org`. The
+  passphrase is typed there only, and the site gets the token.
+- **The role** is set by the operator of the vault: contributor by default, moderator to read reports, or
+  blocked.
+
+The API accepts accounts only from the vaults its operator lists: a vault decides its own codes and roles.
 
 ## Where it is stored
 
 ```mermaid
 flowchart LR
-  apps["Apps, calculator"] -- "report" --> api["api"]
+  apps["Apps"] -- "report" --> api["api"]
   site["Food Dataset site<br/>community"] -- "report, vote" --> api
   api --> pg[("PostgreSQL<br/>feedback and vote tables")]
 ```
@@ -32,14 +65,28 @@ The Nutrition API owns these tables and is the only one to write them; the Food 
 sends its reports and votes through the API. They sit apart from the [data sources](./data-sources.md):
 nothing in them reaches the Food Dataset, the cooking model or the search index on its own.
 
-## What is kept, and what is public
+## What is kept, and who can read it
 
-| Kept | Public |
+| Kept | Who can read it | For how long |
+| --- | --- | --- |
+| The corrections and the comment, the ingredient, where the report came from, the sender's code | Moderators, on the Food Dataset site | 12 months, then deleted |
+| The browser or app version (user agent) | The operator of the server | Deleted with the report |
+| The current vote of each code on each link | The operator of the server | Kept |
+| The count of up and down votes | Everyone, on the Food Dataset site | Kept |
+
+One vote counts per account and per link: voting again replaces the previous vote.
+
+## Limits
+
+| | Limit |
 | --- | --- |
-| The corrections and the comment, the ingredient, where the report came from | Yes, per ingredient, at `GET /feedback` |
-| A salted hash of the sender's IP address, when the server has a salt set; never the address itself | No |
-| The browser or app version (user agent) | No |
-| The count of up and down votes | Yes, on the Food Dataset site |
+| Reports | 20 per hour and 50 per day |
+| Reports during the first week of an account | 5 per day |
+| Votes | 120 per hour and 300 per day |
+| New accounts from one connection | 3 per day |
+
+Limits count per account, not per address, so people who share a connection do not share a limit. Only the
+creation of accounts looks at the address, which the vault keeps in memory to count and never stores.
 
 ## How a report becomes a fix
 
@@ -48,11 +95,7 @@ turns the valid ones into a change through the usual pull request, as described 
 [Improve the Food Dataset](../contribute/food-dataset.md). Nothing marks a report as handled, and
 votes only point to what to check first.
 
-Two constraints shape how reports can be put to use:
-
-- **A fix goes into the source data.** What users see is generated from the Food Dataset and the
-  food tables by [training](./cooking-model.md). A value corrected where it is displayed would be
-  overwritten by the next training, so a report always leads to a change in the Food Dataset.
-- **An anonymous report cannot be weighed.** Reports and votes are not tied to a user. A useful
-  correction therefore looks the same as one from a bot or a careless click, and there is no way
-  to trust regular contributors more than unknown ones.
+One constraint shapes how reports can be put to use: **a fix goes into the source data.** What users see is
+generated from the Food Dataset and the food tables by [training](./cooking-model.md). A value corrected
+where it is displayed would be overwritten by the next training, so a report always leads to a change in the
+Food Dataset.

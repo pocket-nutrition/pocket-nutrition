@@ -62,8 +62,7 @@ Then open the editor.
 ## 4. Edit
 
 The editor lists every ingredient of the dataset. Open one to change its names, food group, usual
-portion or density, or to link it to its scientific sources: Ciqual, McCance and Widdowson, USDA,
-Open Food Facts. Each change is checked against the dataset's rules before it is saved, so a
+portion or density, or to link it to the public food tables. Each change is checked against the dataset's rules before it is saved, so a
 mistyped value never reaches the files.
 
 ## 5. Propose your changes
@@ -83,5 +82,5 @@ Food Dataset, where it improves the search, the portions and the next model trai
 
 :::tip[Not ready to edit files?]
 Spotted a wrong value in the app? Tap **Report** on the ingredient: the report reaches the team with
-no setup at all.
+no tool to install.
 :::

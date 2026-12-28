@@ -23,11 +23,11 @@ flowchart LR
 `ingest` writes one entry per searchable item:
 
 - **Ingredients** from the Food Dataset, with their names in each language, portions, units,
-  food group, yields and reference values. Only ingredients linked to at least one food table
-  entry are indexed: without reference values, there is nothing to compute.
+  food group, yields and reference values. An ingredient takes its values from the food table
+  entries linked to it, or from another ingredient it is a shape of: spaghetti takes those of pasta.
+  Without values, it is not offered in the search.
 - **Recipes** from the Food Dataset.
-- **Open Food Facts products**, as they are: name, brand, barcode, photo and the values printed
-  on the label.
+- **Open Food Facts products**: name, brand, barcode, photo and the values printed on the label.
 
 ## What the API uses it for
 

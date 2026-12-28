@@ -76,6 +76,9 @@ services:
       REDIS_URL: redis://redis:6379/2
       DATABASE_URL: postgresql://pocket_nutrition:${POSTGRES_PASSWORD}@postgres:5432/pocket_nutrition
       API_URL: http://api:8080
+      # Where people sign in to report or vote: the vault, and the web viewer that asks for the passphrase.
+      VAULT_URL: ${VAULT_URL:-https://vault.pocketnutrition.org}
+      ME_URL: ${VIEWER_URL:-https://me.pocketnutrition.org}
       RELOAD_TOKEN: ${RELOAD_TOKEN:-}
       GITHUB_REPO: ${DATASET_REPO:-pocket-nutrition/knowledge}
       GITHUB_TOKEN: ${GITHUB_TOKEN:-}
@@ -119,6 +122,10 @@ services:
       SPRING_ELASTICSEARCH_URIS: http://elasticsearch:9200
       ML_SERVICE_URL: http://ml:8000
       NUTRITION_CACHE_ENABLED: "false"
+      # Vaults whose accounts may send reports and votes.
+      PN_TRUSTED_VAULTS: ${TRUSTED_VAULTS:-vault.pocketnutrition.org}
+      # Names people reach this API and the Food Dataset site under: a report made for another server is refused.
+      PN_TOKEN_AUDIENCES: ${TOKEN_AUDIENCES:-${API_DOMAIN:-api.localhost},${DATASET_DOMAIN:-dataset.localhost}}
     ports:
       - "127.0.0.1:8080:8080"
     depends_on:
@@ -167,7 +174,6 @@ services:
       REDIS_URL: redis://redis:6379/2
       ELASTICSEARCH_URL: http://elasticsearch:9200
       MODEL_OUTPUT_PATH: /models/model.joblib
-      OPTUNA_TRIALS: ${OPTUNA_TRIALS:-20}
     volumes:
       - models:/models
     depends_on:
@@ -207,6 +213,7 @@ services:
       VAULT_DATABASE_URL: postgresql://vault:${VAULT_DB_PASSWORD:-}@vault-db:5432/vault
       VAULT_PRELOGIN_SECRET: ${VAULT_PRELOGIN_SECRET:-}
       VAULT_ADMIN_TOKEN: ${VAULT_ADMIN_TOKEN:-}
+      VAULT_CONTRIBUTOR_SECRET: ${VAULT_CONTRIBUTOR_SECRET:-}
       VAULT_REGISTRATION: ${VAULT_REGISTRATION:-open}
       VAULT_SERVER_NAME: ${VAULT_SERVER_NAME:-Pocket Nutrition Vault}
       VAULT_TRUSTED_PROXY_HOPS: "1"

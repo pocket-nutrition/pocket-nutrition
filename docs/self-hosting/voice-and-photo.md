@@ -60,7 +60,7 @@ Put the recognition server [behind HTTPS](./https.md) with the domain you set as
 
 ## 6. Present your server (optional)
 
-The apps show a card « About this server » in Settings › Recognition server, and a message under
+The apps show a card « About this server » in **Settings › Servers › Photo and voice recognition**, and a message under
 the capture tiles when you publish one. Both come from files in the `notices` folder next to your
 Compose file, one per language: `notices.en.yaml`, `notices.fr.yaml`, and so on. The app asks
 in its own language and falls back to English.

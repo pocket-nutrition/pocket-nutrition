@@ -24,7 +24,7 @@ export default function Terms() {
         <main className="wrap">
           <h1>Terms of Use</h1>
           <p className="meta">
-            Pocket Nutrition (iOS, Android, and Project Servers) · Last updated: December 6, 2026
+            Pocket Nutrition (iOS, Android, and Project Servers) · Last updated: December 28, 2026
           </p>
 
           <div className="callout">
@@ -64,7 +64,7 @@ export default function Terms() {
             Photo and voice recognition is an experimental feature provided with limited capacity and
             may be slowed down, rate-limited, or interrupted at any time. The project&rsquo;s default
             recognition server is currently restricted to authorized test accounts, though you can
-            connect your own compatible server in the app (Settings › Recognition server).
+            connect your own compatible server in the app (Settings › Servers › Photo and voice recognition).
           </p>
 
           <p>

@@ -12,7 +12,8 @@ interface Thanks {
 
 /**
  * Each source thanked in the language of its home: Anses and Open Food Facts started in France,
- * EFSA sits in Parma.
+ * the Max Rubner-Institut is in Karlsruhe, FSANZ in Canberra and Wellington, EFSA sits in Parma. The
+ * full credits and licences are on the docs page linked below; the apps' About screen says the same.
  */
 const THANKS: Thanks[] = [
   {word: 'Merci', wordLang: 'fr', source: 'Anses', reason: 'for Ciqual, France’s nutrition database.', href: 'https://ciqual.anses.fr'},
@@ -21,6 +22,68 @@ const THANKS: Thanks[] = [
     source: 'McCance & Widdowson',
     reason: 'for the UK’s nutrition tables.',
     href: 'https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid',
+  },
+  {
+    word: 'Danke',
+    wordLang: 'de',
+    source: 'Max Rubner-Institut',
+    reason: 'for the BLS, Germany’s nutrition database, and its cooking data.',
+    href: 'https://www.blsdb.de',
+  },
+  {
+    word: 'Bedankt',
+    wordLang: 'nl',
+    source: 'RIVM',
+    reason: 'for NEVO, the Netherlands’ food composition database.',
+    href: 'https://www.rivm.nl/en/dutch-food-composition-database',
+  },
+  {
+    word: 'Takk',
+    wordLang: 'no',
+    source: 'Norwegian Food Safety Authority',
+    reason: 'for Matvaretabellen, Norway’s food table.',
+    href: 'https://www.matvaretabellen.no/en/',
+  },
+  {
+    word: 'Tack',
+    wordLang: 'sv',
+    source: 'Swedish Food Agency',
+    reason: 'for Sweden’s food database and its cooking data.',
+    href: 'https://www.livsmedelsverket.se/en/about-us/open-data/food-composition-data/',
+  },
+  {
+    word: 'Tak',
+    wordLang: 'da',
+    source: 'DTU National Food Institute',
+    reason: 'for Frida, Denmark’s food composition database.',
+    href: 'https://frida.fooddata.dk',
+  },
+  {
+    word: 'Kiitos',
+    wordLang: 'fi',
+    source: 'THL',
+    reason: 'for Fineli, Finland’s food composition database.',
+    href: 'https://fineli.fi/fineli/en/index',
+  },
+  {
+    word: 'Takk',
+    wordLang: 'is',
+    source: 'Matís',
+    reason: 'for ÍSGEM, Iceland’s food composition database.',
+    href: 'https://matis.is/naeringargildi-matvaela-isgem/',
+  },
+  {
+    word: 'Grazie',
+    wordLang: 'it',
+    source: 'CREA',
+    reason: 'for Italy’s food composition tables.',
+    href: 'https://www.alimentinutrizione.it',
+  },
+  {
+    word: 'Cheers',
+    source: 'Food Standards Australia New Zealand',
+    reason: 'for the weight change factors of its Nutrition Panel Calculator.',
+    href: 'https://www.foodstandards.gov.au/business/labelling/nutrition-panel-calculator',
   },
   {word: 'Thank you', source: 'USDA', reason: 'for FoodData Central and its cooking data.', href: 'https://fdc.nal.usda.gov'},
   {
@@ -34,7 +97,7 @@ const THANKS: Thanks[] = [
     word: 'Grazie',
     wordLang: 'it',
     source: 'EFSA',
-    reason: 'for its recommended daily intakes.',
+    reason: 'for the EU Food Composition Database and its recommended daily intakes.',
     href: 'https://multimedia.efsa.europa.eu/drvs/index.htm',
   },
 ];
@@ -42,7 +105,8 @@ const THANKS: Thanks[] = [
 /**
  * Thanks to the open food tables Pocket Nutrition is built on, with the credit their licences ask
  * for. The sources are named, not shown as logos: those are trademarks that need written
- * permission (Anses, USDA) or that the data licence excludes (the UK's Open Government Licence).
+ * permission (Anses, USDA, the Max Rubner-Institut, FSANZ) or that the data licence excludes (the UK's Open
+ * Government Licence; CC BY 4.0 on the BLS data does not cover the institute's logo either).
  */
 export default function DataSources() {
   return (
@@ -56,7 +120,7 @@ export default function DataSources() {
           <span lang="fr">Merci.</span> Cheers. <em>Thank you.</em>
         </h2>
         <p className="data-sources-lead">
-          Pocket Nutrition is built on their open data: 3,458 ingredients and millions of packaged foods.
+          Pocket Nutrition is built on their open data: over 3,000 ingredients and millions of packaged foods.
         </p>
 
         <ul className="data-sources-list">
@@ -76,12 +140,9 @@ export default function DataSources() {
           None of them endorses Pocket Nutrition. We just love their work. <span aria-hidden="true">♥</span>
         </p>
         <p className="data-sources-credits">
-          Ciqual: Anses, Ciqual French food composition table. McCance and Widdowson’s Composition of
-          Foods Integrated Dataset contains public sector information licensed under the Open
-          Government Licence v3.0. FoodData Central: U.S. Department of Agriculture, Agricultural
-          Research Service. Open Food Facts data are available under the Open Database License, and
-          their product photos under CC BY-SA. Dietary reference values: European Food Safety
-          Authority (EFSA), DRV Finder.
+          We combined and adapted these data. Several of these tables are under CC BY 4.0, and each source
+          keeps its own terms: see the{' '}
+          <a href="/docs/architecture/data-sources#credits-and-licences">full credits and licences</a>.
         </p>
       </div>
     </section>

@@ -21,8 +21,8 @@ Or with the real server: `docker build -t pn-website . && docker run --rm -p 808
   carries a "Not reviewed yet" notice until a maintainer has reviewed it and set `reviewed: true` in
   its front matter. Diagrams are Mermaid code blocks.
 - The header and footer (`src/components/site-nav/`, `src/components/site-footer/`) are shared by every
-  Pocket Nutrition site; the Food Dataset site (pocket-nutrition/community) and the journal viewer
-  (pocket-nutrition/vault-web) repeat them. Change their links in all three repositories, never in one
+  Pocket Nutrition site; the Food Dataset site ([`community`](https://github.com/pocket-nutrition/community)) and the journal viewer
+  ([`vault-web`](https://github.com/pocket-nutrition/vault-web)) repeat them. Change their links in all three repositories, never in one
   alone.
 - Tailwind classes are only available inside the calculator (`.pn-calculator`) and examples
   (`.pn-examples`) pages. Do not import Tailwind's preflight: it would restyle the whole site.

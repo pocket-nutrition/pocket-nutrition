@@ -69,6 +69,9 @@ An account belongs to one vault and is identified by a username: no email addres
   a new device links. Devices already linked keep working.
 - **Wrong passphrases** lock new logins to the account for 15 minutes after five attempts.
 
+The same account identifies you when you [report a wrong value or vote](./feedback.md), through a code that
+does not name you.
+
 The server only decides who may connect. The vault's owner chooses whether anyone can create an
 account or only accounts created by an administrator, and sets the storage allowed per account:
 see [Host your vault](../self-hosting/host-the-vault.md).

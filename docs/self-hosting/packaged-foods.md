@@ -11,7 +11,7 @@ of food products. With them, your server finds branded products by name and by b
 optional: ingredients and recipes work without them.
 
 A product carries the values printed on its label: energy, protein, fat, carbohydrates, sugars,
-fibre and sodium. Other nutrients stay empty, and the cooking method does not apply. See
+fibre, sodium and alcohol. Other nutrients stay empty, and the cooking method does not apply. See
 [Life of a nutrition request](../architecture/nutrition-request.md#2-computing-the-nutrition).
 
 ## Why the download leaves them out

@@ -1,6 +1,11 @@
+import { useEffect, useId, useRef } from 'react'
 import type { MealIngredient } from '../ingredient-card/IngredientCard'
 import type { NutritionalProfileResponse } from '../../types/api'
-import { FeedbackDialog } from '../feedback/FeedbackDialog'
+import { portionWeight } from '../../lib/cookingTransforms'
+import { roundHalfUp } from '../../lib/rounding'
+import { unitLabel } from '../../lib/units'
+import { nutrientSum, sumText } from '../../lib/nutrientSum'
+import { reportUrl } from '../../lib/reportLink'
 
 interface IngredientInfoPanelProps {
   ingredient: MealIngredient | null
@@ -8,8 +13,117 @@ interface IngredientInfoPanelProps {
   onClose: () => void
 }
 
-// Thin wrapper over the shared FeedbackDialog: the results context always has a
-// prediction result, so it passes both the ingredient and the result.
+/** What is known about one food of the results, and where to report a value that looks wrong. */
 export function IngredientInfoPanel({ ingredient, result, onClose }: IngredientInfoPanelProps) {
-  return <FeedbackDialog name={result.name} ingredient={ingredient} result={result} onClose={onClose} />
+  const uid = useId()
+  const dialogRef = useRef<HTMLDivElement>(null)
+  const report = reportUrl(ingredient?.ingredientId)
+
+  // Move focus into the dialog on open and trap Tab within it (WCAG 2.4.3 / 2.1.2).
+  useEffect(() => {
+    const node = dialogRef.current
+    node?.focus()
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose()
+        return
+      }
+      if (e.key !== 'Tab' || !node) return
+      const focusable = Array.from(
+        node.querySelectorAll<HTMLElement>(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((el) => !el.hasAttribute('disabled') && el.offsetParent !== null)
+      if (focusable.length === 0) return
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      const active = document.activeElement as HTMLElement | null
+      if (e.shiftKey && (active === first || active === node)) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && active === last) {
+        e.preventDefault()
+        first.focus()
+      }
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [onClose])
+
+  const subtitle = `${Math.round(result.confidence * 100)}% · ${result.source} · ${result.cookingMethod} · weighed ${
+        result.measuredState === 'raw' ? 'raw' : 'cooked'
+      }`
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 p-0 sm:p-4"
+      onClick={onClose}
+    >
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={`${uid}-title`}
+        tabIndex={-1}
+        className="bg-white w-full sm:max-w-md max-h-[90vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl p-5 flex flex-col gap-4 outline-none"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Header */}
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <h2 id={`${uid}-title`} className="text-base font-semibold text-stone-800">
+              {result.name}
+            </h2>
+            <p className="text-xs text-stone-400">{subtitle}</p>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="shrink-0 text-stone-400 hover:text-stone-700 text-2xl leading-none"
+          >
+            ×
+          </button>
+        </div>
+
+        {/* Current known values */}
+        <div className="bg-stone-50 rounded-xl p-3 text-xs text-stone-600 grid grid-cols-2 gap-y-1 gap-x-3">
+          {ingredient && (
+            <>
+              <span className="text-stone-400">Reference weight</span>
+              <span>{roundHalfUp(portionWeight(ingredient, 1))} g</span>
+              <span className="text-stone-400">Display unit</span>
+              <span>{ingredient.displayUnit}</span>
+              <span className="text-stone-400">Units</span>
+              <span>
+                {ingredient.servingUnits.length
+                  ? ingredient.servingUnits.map((u) => unitLabel(u)).join(', ')
+                  : 'none'}
+              </span>
+            </>
+          )}
+          {result.available && (
+            <>
+              <span className="text-stone-400">Energy</span>
+              <span>{sumText(nutrientSum([result.energyKcal]), 'kcal')}</span>
+            </>
+          )}
+        </div>
+
+        {report && (
+          <div className="flex flex-col gap-2">
+            <p className="text-xs text-stone-500">Does a value look wrong? Report it on the page of this food.</p>
+            <a
+              href={report}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-sm font-medium text-center py-2.5 transition-colors"
+            >
+              Open the food’s page ↗
+            </a>
+          </div>
+        )}
+      </div>
+    </div>
+  )
 }

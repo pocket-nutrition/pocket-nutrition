@@ -47,23 +47,27 @@ function cookingMethodFor(typicalState: IngredientSuggestion['typicalState']): C
  */
 export function buildMealIngredient(item: AddItem, index: number): MealIngredient | null {
   const { suggestion, cookingMethod: methodOverride, quantityG } = item
-  // `basePortionG` is the anchor every portion control scales from; without it there is no row.
-  const base = suggestion.servingG
-  if (base == null) return null
+  // The usual portion, in the state the server weighed it in; without it there is no row.
+  const serving = suggestion.servingG
+  if (serving == null) return null
   // A recipe component carries its own method, so typicalState is only required without an override.
   const defaultCooking = methodOverride ?? cookingMethodFor(suggestion.typicalState)
   if (defaultCooking == null) return null
   const isCooked = defaultCooking !== 'raw'
-  // Whether `base` is a pre- or post-cooking weight decides if the yield factor applies, so it
-  // changes the number shown. Recipe weights are pre-cooking weights by definition.
+  // Whether the portion is a pre- or post-cooking weight is what the row says it is, so it cannot be
+  // assumed. Recipe weights are pre-cooking weights by definition.
   if (quantityG == null && isCooked && suggestion.portionMeasuredState == null) return null
   const measureRaw = quantityG != null ? isCooked : isCooked && suggestion.portionMeasuredState === 'raw'
   const isMl = quantityG == null && suggestion.displayUnit === 'ml'
   const firstUnit = suggestion.servingUnits?.[0] ?? null
-  const quantity = quantityG
-    ?? (isMl
-      ? roundHalfUp(base)
-      : measureRaw ? base : isCooked ? roundHalfUp(base * getYieldFactor(suggestion.yieldFactors ?? {}, defaultCooking)) : base)
+  // A weight stays in the state it was given in: 225 g of cooked rice is shown and sent as 225 g cooked.
+  const quantity = quantityG ?? (isMl ? roundHalfUp(serving) : serving)
+  // The anchor every portion control scales from is always a raw weight, so a cooked portion is divided
+  // by the yield of the row's method. Unrounded: "1 Part" multiplies it back. Millilitres are not converted.
+  const isCookedPortion = isCooked && suggestion.portionMeasuredState === 'cooked' && suggestion.displayUnit !== 'ml'
+  const basePortionG = isCookedPortion
+    ? serving / getYieldFactor(suggestion.yieldFactors ?? {}, defaultCooking)
+    : serving
   return {
     id: `${suggestion.ingredientId}-${Date.now()}-${index}`,
     label: suggestion.label,
@@ -72,8 +76,9 @@ export function buildMealIngredient(item: AddItem, index: number): MealIngredien
     quantity,
     unit: isMl ? 'ml' : 'g',
     measuredState: measureRaw ? 'raw' : isCooked ? 'cooked' : 'raw',
-    basePortionG: base,
-    portionFactor: 1,
+    basePortionG,
+    // A recipe's weight is its own, not a multiple of the usual portion: it starts off the ladder.
+    portionFactor: quantityG != null ? 0 : 1,
     servingUnits: suggestion.servingUnits ?? [],
     selectedUnit: isMl ? firstUnit : null,
     unitCount: 1,

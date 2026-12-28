@@ -8,14 +8,14 @@ reviewed: true
 
 ### Cooking method
 
-How a food was cooked: `raw`, `boiled`, `steamed`, `grilled`, `roasted`, `fried`, or `cooked` when
-the method is unknown.
+How a food was cooked: `raw`, `boiled`, `steamed`, `grilled`, `roasted`, `fried`, or `cooked`,
+which means the usual way to cook this food.
 
 ### Cooking relationship
 
-How an [ingredient](#ingredient) transforms with one [cooking method](#cooking-method). It gives
-the [yield](#yield), which says how much water the food loses or absorbs, and often how much of
-each nutrient survives ([retention factors](#retention-factor)). This is what turns the public tables' raw values into the nutrition of a dish cooked at home.
+What was measured about an [ingredient](#ingredient) cooked with one
+[cooking method](#cooking-method): its [yield](#yield), its [retention factors](#retention-factor), or
+both. The cooking model estimates what is missing.
 
 ### Food Dataset
 
@@ -39,8 +39,7 @@ an ingredient of its own: whole grain rice and refined rice, dried apricot and f
 
 ### Link to a scientific source
 
-Ties an [ingredient](#ingredient) to the matching entry of a public food table such as Ciqual,
-McCance and Widdowson or USDA. The code and the [Food Dataset](#food-dataset) call it a *mapping*.
+Ties an [ingredient](#ingredient) to the matching entry of a public food table, such as Ciqual. The code and the [Food Dataset](#food-dataset) call it a *mapping*.
 
 ### Measured state
 

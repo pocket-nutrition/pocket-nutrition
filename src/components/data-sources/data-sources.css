@@ -132,3 +132,9 @@
   line-height: 1.6;
   color: rgba(250, 247, 240, 0.55);
 }
+
+.data-sources .data-sources-credits a {
+  color: rgba(250, 247, 240, 0.82);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

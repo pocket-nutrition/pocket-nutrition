@@ -117,7 +117,7 @@ export default function CommunitySection() {
                 <svg viewBox="0 0 24 24">
                   <path d="M19 6c0 1.66-3.13 3-7 3S5 7.66 5 6s3.13-3 7-3 7 1.34 7 3zM5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3" />
                 </svg>
-                3,458 ingredients
+                Over 3,000 ingredients
               </span>
               <small>In the open Food Dataset, mapped to public reference tables</small>
             </p>

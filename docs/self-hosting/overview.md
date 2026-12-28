@@ -15,7 +15,7 @@ what its case needs.
 
 | You want to… | Guide | What it starts |
 | --- | --- | --- |
-| Use the apps with your own nutrition server | [Run the Nutrition API](./run-the-api.md) | The API and the cooking model, with the published model |
+| Use the apps with your own nutrition server | [Run the Nutrition API](./run-the-api.md) | The API and the cooking model, with the published model and search index |
 | Work on the model or the data | [Set up a training bench](./training-bench.md) | The Food Dataset, the food tables and the training job, no API |
 | Keep your encrypted journal on your server | [Host your vault](./host-the-vault.md) | The vault and its database |
 | Keep voice and photo on your machines | [Host voice and photo](./voice-and-photo.md) | The recognition server, plus a worker |
@@ -52,9 +52,9 @@ How these services work and connect is explained in the
   software under the AGPL-3.0: you can run them, study them and change them. If you offer a
   modified version to others over a network, the licence asks you to publish your changes.
 - **The data.** Each source keeps its own terms. Open Food Facts is under the Open Database
-  Licence (ODbL), and its product photos under CC BY-SA. The public food tables come with their
-  publishers' terms of use: Ciqual by ANSES, McCance and Widdowson by the UK government, FoodData
-  Central by the USDA, the reference values by EFSA.
+  Licence (ODbL), and its product photos under CC BY-SA. Each public food table comes with
+  its publisher's terms of use, and most ask for a credit: see
+  [Credits and licences](../architecture/data-sources.md#credits-and-licences).
 
 :::note[Kubernetes]
 The official servers run on Kubernetes. A generic Helm chart is not public yet: when it is, it will

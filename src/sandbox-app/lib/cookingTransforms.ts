@@ -64,3 +64,12 @@ export function switchMeasuredState(ing: MealIngredient, to: MeasuredState): Mea
     : roundHalfUp(ing.quantity / factor)
   return { ...ing, measuredState: to, quantity }
 }
+
+/**
+ * What `factor` portions weigh on this row, in the state it is weighed in: `basePortionG` is a raw
+ * weight, so it goes through the yield when the row is weighed cooked.
+ */
+export function portionWeight(ing: MealIngredient, factor: number): number {
+  const raw = ing.basePortionG * factor
+  return ing.measuredState === 'cooked' ? raw * getYieldFactor(ing.yieldFactors, ing.cookingMethod) : raw
+}

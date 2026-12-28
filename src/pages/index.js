@@ -16,7 +16,7 @@ export default function Home() {
         <title>Pocket Nutrition: truly understand what's on your plate</title>
         <meta
           name="description"
-          content="Pocket Nutrition calculates the nutritional profile of your actual meals, from store-bought products to home-cooked dishes, powered by the Food Dataset, an open catalogue of 3,458 ingredients. 100% open source under AGPL-3.0 (platform) and MPL-2.0 (mobile apps)."
+          content="Pocket Nutrition calculates the nutritional profile of your actual meals, from store-bought products to home-cooked dishes, powered by the Food Dataset, an open catalogue of over 3,000 ingredients. 100% open source under AGPL-3.0 (platform) and MPL-2.0 (mobile apps)."
         />
         <link rel="canonical" href="https://pocketnutrition.org/" />
         <meta property="og:type" content="website" />

@@ -24,7 +24,7 @@ export default function Privacy() {
         <main className="wrap">
           <h1>Privacy Policy</h1>
           <p className="meta">
-            Pocket Nutrition (iOS, Android, and Web Services) · Last updated: December 7, 2026
+            Pocket Nutrition (iOS, Android, and Web Services) · Last updated: December 28, 2026
           </p>
 
           <div className="callout">
@@ -32,7 +32,7 @@ export default function Privacy() {
               <strong>In short: your food journal stays on your phone, unless you create a cloud vault account.</strong>{' '}
               There are no ads, no trackers, no analytics, and no third-party data-collection SDKs.
               Searching foods requires no account. The <strong>cloud vault is optional</strong> (username only, no email):
-              it stores an end-to-end encrypted copy of your journal that we cannot read, and enables optional voice and photo meal capture.
+              it stores an end-to-end encrypted copy of your journal that we cannot read, and enables optional voice and photo meal capture. The same account is needed to report an inaccuracy or vote on food data.
             </p>
           </div>
 
@@ -90,15 +90,38 @@ export default function Privacy() {
                 <td>Nothing personal — reference tables are downloaded and calculated locally on your phone.</td>
               </tr>
               <tr>
+                <td>Recognition server messages</td>
+                <td>Your app language, to show the server&rsquo;s messages.</td>
+              </tr>
+              <tr>
                 <td>Reporting an inaccuracy</td>
-                <td>Food name, suggested corrections, free-text notes, and basic app/OS version headers. Do not include personal information in free text.</td>
+                <td>Food name, suggested corrections, free-text notes, basic app/OS version headers, and a code computed from your vault account. Do not include personal information in free text.</td>
+              </tr>
+              <tr>
+                <td>Voting on food data (Food Dataset website)</td>
+                <td>The data voted on, your vote, and the same code.</td>
               </tr>
             </tbody>
           </table>
 
           <p>
-            These requests do not include your vault account, device ID, advertising ID, or tracking cookies.
-            Inaccuracy reports are stored in our database and displayed publicly under the corresponding food item without user identifiers.
+            Apart from reports and votes, these requests do not include your vault account. None of them includes a device ID,
+            advertising ID, or tracking cookies.
+          </p>
+
+          <h3>Reports and Votes</h3>
+          <p>
+            Reporting an inaccuracy or voting requires a vault account. Only our team reads your report. It is linked to a code
+            from your account, not to your name, and deleted after <strong>12 months</strong>. The code is always the same for one
+            account: it lets us limit abuse and block an account that sends harmful reports. The server that stores reports never
+            receives your username or passphrase; only the operator of the vault can find the account behind a code.
+          </p>
+          <p>
+            Your vote is kept with the same code, so that voting again replaces it. Only vote totals are public, never who voted.
+          </p>
+          <p>
+            Signing in on the Food Dataset website (<code>community.pocketnutrition.org</code>) sets one cookie, needed to keep you
+            signed in for up to one hour. Your browser also remembers which votes you cast on that site.
           </p>
 
           <h3>Technical Server Logs</h3>
@@ -120,6 +143,10 @@ export default function Privacy() {
             If you access your vault through our read-only web viewer (<code>me.pocketnutrition.org</code>),
             decryption happens entirely inside your browser and nothing is stored once you log out or close the tab.
           </p>
+          <p>
+            To prevent bulk account creation, the vault counts how many accounts are created from the same connection each day.
+            The IP address is used for that count in memory only and is never stored with your account.
+          </p>
 
           <h3>Voice and Photo Meal Capture</h3>
           <p>
@@ -134,7 +161,7 @@ export default function Privacy() {
               <strong>Audio:</strong> Recordings are transmitted only when you trigger voice capture.
             </li>
             <li>
-              <strong>Processing &amp; Retention:</strong> Media is processed solely to identify foods and is immediately discarded once the encrypted result is delivered to your vault.
+              <strong>Processing &amp; Retention:</strong> Media is processed solely to identify foods and is immediately discarded once the encrypted result is delivered to your vault, or after 48 hours at the latest.
               The app then deletes that result from your vault once its foods are added to your journal, or after 7 days at the latest: no history of your captures is kept.
             </li>
           </ul>
@@ -170,8 +197,9 @@ export default function Privacy() {
           <h2>Data Sources &amp; Open Source</h2>
 
           <p>
-            Nutritional data comes primarily from <a href="https://ciqual.anses.fr" rel="noopener">Ciqual</a> (ANSES)
-            and <a href="https://world.openfoodfacts.org" rel="noopener">Open Food Facts</a> (ODbL).
+            Nutritional data comes from the public food tables of more than ten countries
+            and from <a href="https://world.openfoodfacts.org" rel="noopener">Open Food Facts</a> (ODbL):
+            see the <a href="/docs/architecture/data-sources#credits-and-licences">full credits and licences</a>.
             Pocket Nutrition is open source under the <a href="https://www.mozilla.org/MPL/2.0/" rel="noopener">MPL-2.0</a> license.
           </p>
 

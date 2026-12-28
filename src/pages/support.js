@@ -41,7 +41,7 @@ export default function Support() {
             </li>
             <li>
               A food whose values look wrong. You can also use &ldquo;Report an inaccuracy&rdquo; in
-              the app, on the food itself.
+              the app, on the food itself; it needs a vault account.
             </li>
           </ul>
 

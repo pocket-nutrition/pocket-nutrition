@@ -1,5 +1,6 @@
 import type { MealIngredient } from '../ingredient-card/IngredientCard'
 import type { NutritionalProfileResponse } from '../../types/api'
+import { minimumText, nutrientSum, UNKNOWN } from '../../lib/nutrientSum'
 
 const INGREDIENT_COLORS = [
   '#6366f1', '#10b981', '#f59e0b', '#ef4444',
@@ -57,12 +58,11 @@ export function NutritionPreview({ ingredients, nutrition, loading, hoveredId }:
         <>
           <div className="space-y-2.5 mb-4">
             {NUTRIENT_ROWS.map((row) => {
-              const values = nutrition.map((n) => {
+              const sum = nutrientSum(nutrition.map((n) => {
                 const v = n[row.key]
-                return typeof v === 'number' ? v : 0
-              })
-              const total = values.reduce((a, b) => a + b, 0)
-              if (row.key === 'fiberG' && total === 0) return null
+                return n.available && typeof v === 'number' ? v : null
+              }))
+              const total = sum.total ?? 0
 
               return (
                 <div key={row.key} className="flex items-center gap-2">
@@ -70,7 +70,7 @@ export function NutritionPreview({ ingredients, nutrition, loading, hoveredId }:
                   <div className="flex-1 h-3 rounded-full overflow-hidden bg-stone-100 flex">
                     {nutrition.map((n, idx) => {
                       const v = typeof n[row.key] === 'number' ? (n[row.key] as number) : 0
-                      if (v <= 0 || total === 0) return null
+                      if (!n.available || v <= 0 || total === 0) return null
                       const pct = (v / total) * 100
                       const color = INGREDIENT_COLORS[idx % INGREDIENT_COLORS.length]
                       const ing = ingredients[idx]
@@ -88,8 +88,8 @@ export function NutritionPreview({ ingredients, nutrition, loading, hoveredId }:
                       )
                     })}
                   </div>
-                  <span className="w-14 text-right text-xs font-semibold text-stone-600 tabular-nums shrink-0">
-                    {total % 1 === 0 ? total : total.toFixed(1)} {row.unit}
+                  <span className="w-20 whitespace-nowrap text-right text-xs font-semibold text-stone-600 tabular-nums shrink-0">
+                    {sum.total === null ? UNKNOWN : minimumText(`${total % 1 === 0 ? total : total.toFixed(1)} ${row.unit}`, sum.minimum)}
                   </span>
                 </div>
               )

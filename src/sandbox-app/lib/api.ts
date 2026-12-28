@@ -1,5 +1,4 @@
 import type {
-  FeedbackRequest,
   FoodItemRequest,
   IngredientSuggestion,
   NutritionalProfileResponse,
@@ -41,13 +40,4 @@ export async function predictNutrition(
   })
   if (!res.ok) throw new Error(`Prediction failed: ${res.status}`)
   return res.json()
-}
-
-export async function postFeedback(req: FeedbackRequest): Promise<void> {
-  const res = await fetch(`${BASE}/feedback`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(req),
-  })
-  if (!res.ok) throw new Error(`Feedback failed: ${res.status}`)
 }

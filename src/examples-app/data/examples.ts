@@ -120,7 +120,7 @@ export const EXAMPLES: ShowcaseExample[] = [
     title: 'Boiled green beans',
     description: 'Green beans, boiled — 150 g',
     category: 'vegetable',
-    request: [{ ingredientId: 'green_beans', quantity: 150, unit: 'g', cookingMethod: 'boiled', measuredState: 'cooked' }],
+    request: [{ ingredientId: 'green_bean', quantity: 150, unit: 'g', cookingMethod: 'boiled', measuredState: 'cooked' }],
     // Per 100 g cooked: 35 kcal, 1.9 g P, 0.2 g F, 5.5 g C  → × 1.5
     reference: { energyKcal: 53, proteinG: 2.9, fatG: 0.3, carbohydratesG: 8.3 },
     referenceSource: 'Ciqual 2025',
@@ -157,7 +157,7 @@ export const EXAMPLES: ShowcaseExample[] = [
     category: 'dish',
     request: [
       { ingredientId: 'chicken_thigh', quantity: 150, unit: 'g', cookingMethod: 'cooked', measuredState: 'cooked' },
-      { ingredientId: 'semolina_couscous', quantity: 150, unit: 'g', cookingMethod: 'boiled', measuredState: 'cooked' },
+      { ingredientId: 'couscous', quantity: 150, unit: 'g', cookingMethod: 'boiled', measuredState: 'cooked' },
       { ingredientId: 'zucchini', quantity: 90, unit: 'g', cookingMethod: 'boiled', measuredState: 'cooked' },
       { ingredientId: 'chickpea', quantity: 50, unit: 'g', cookingMethod: 'boiled', measuredState: 'cooked' },
     ],

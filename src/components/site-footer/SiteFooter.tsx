@@ -54,9 +54,21 @@ export default function SiteFooter() {
               Open, verifiable nutrition intelligence. Built by a community, owned by everyone.
             </p>
             <p className="site-footer-sources">
-              Reference data: <a href="https://ciqual.anses.fr">Ciqual (ANSES)</a>,{' '}
-              <a href="https://world.openfoodfacts.org">Open Food Facts</a> and{' '}
-              <a href="https://fdc.nal.usda.gov">USDA FoodData Central</a>.
+              Reference data:{' '}
+              <a href="https://ciqual.anses.fr">Ciqual (ANSES)</a>,{' '}
+              <a href="https://world.openfoodfacts.org">Open Food Facts</a>,{' '}
+              <a href="https://fdc.nal.usda.gov">USDA FoodData Central</a>,{' '}
+              <a href="https://www.blsdb.de">BLS (Max Rubner-Institut, CC BY 4.0)</a>,{' '}
+              <a href="https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid">McCance and Widdowson (CoFID)</a>,{' '}
+              <a href="https://www.foodstandards.gov.au">FSANZ</a> and, through the{' '}
+              <a href="https://www.efsa.europa.eu/en/microstrategy/food-composition-data-2026">EFSA EU Food Composition Database</a>,{' '}
+              <a href="https://www.rivm.nl/en/dutch-food-composition-database">NEVO (RIVM)</a>,{' '}
+              <a href="https://www.matvaretabellen.no/en/">Matvaretabellen (Norwegian Food Safety Authority)</a>, the{' '}
+              <a href="https://www.livsmedelsverket.se/en/about-us/open-data/food-composition-data/">Swedish Food Agency food database</a>,{' '}
+              <a href="https://frida.fooddata.dk">Frida (DTU)</a>,{' '}
+              <a href="https://fineli.fi/fineli/en/index">Fineli (THL)</a>,{' '}
+              <a href="https://matis.is/naeringargildi-matvaela-isgem/">ÍSGEM (Matís)</a> and the{' '}
+              <a href="https://www.alimentinutrizione.it">CREA tables</a>.
             </p>
           </div>
           {COLUMNS.map((column) => (

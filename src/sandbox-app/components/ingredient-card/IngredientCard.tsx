@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { CookingMethod, MeasuredState, Unit, ServingUnit } from '../../types/api'
 import { buildAnchors, describeQuantity, stepLabel, unitLabel } from '../../lib/units'
 import { PortionScale } from './PortionScale'
-import { FeedbackDialog } from '../feedback/FeedbackDialog'
+import { reportUrl } from '../../lib/reportLink'
 import { getYieldFactor } from '../../lib/yieldFactor'
 import { switchMeasuredState } from '../../lib/cookingTransforms'
 import { useSwipe } from '../../hooks/useSwipe'
@@ -108,7 +108,7 @@ function collapsedDescription(ingredient: MealIngredient): { quantity: string; g
 
 export function IngredientCard({ ingredient, expanded, onExpand, onChange, onRemove, onHover, dragListeners, dragAttributes }: IngredientCardProps) {
   const [pickingMethod, setPickingMethod] = useState(false)
-  const [reporting, setReporting] = useState(false)
+  const report = reportUrl(ingredient.ingredientId)
 
   const { handlers, translateX, isRevealing, isExiting } = useSwipe(onRemove)
 
@@ -400,28 +400,23 @@ export function IngredientCard({ ingredient, expanded, onExpand, onChange, onRem
           />
 
           {/* Card footer — discreet report link into Knowledge (delete lives in the header) */}
-          <div className="flex items-center px-4 pb-3 pt-1">
-            <button
-              type="button"
-              onClick={() => setReporting(true)}
-              aria-label="Report an inaccuracy"
-              className="flex items-center gap-1.5 text-xs text-stone-400 hover:text-stone-600 transition-colors"
-            >
-              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3v1.5M3 21v-6m0 0l2.77-.693a9 9 0 016.208.682l.108.054a9 9 0 006.086.71l3.114-.732a48.524 48.524 0 01-.005-10.499l-3.11.732a9 9 0 01-6.085-.711l-.108-.054a9 9 0 00-6.208-.682L3 4.5M3 15V4.5" />
-              </svg>
-              Report
-            </button>
-          </div>
+          {report && (
+            <div className="flex items-center px-4 pb-3 pt-1">
+              <a
+                href={report}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Report an inaccuracy on the food’s page (new tab)"
+                className="flex items-center gap-1.5 text-xs text-stone-400 hover:text-stone-600 transition-colors"
+              >
+                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3v1.5M3 21v-6m0 0l2.77-.693a9 9 0 016.208.682l.108.054a9 9 0 006.086.71l3.114-.732a48.524 48.524 0 01-.005-10.499l-3.11.732a9 9 0 01-6.085-.711l-.108-.054a9 9 0 00-6.208-.682L3 4.5M3 15V4.5" />
+                </svg>
+                Report ↗
+              </a>
+            </div>
+          )}
         </>
-      )}
-
-      {reporting && (
-        <FeedbackDialog
-          name={ingredient.label}
-          ingredient={ingredient}
-          onClose={() => setReporting(false)}
-        />
       )}
     </div>
   )

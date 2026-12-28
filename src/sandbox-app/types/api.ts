@@ -17,10 +17,10 @@ export interface NutritionalProfileResponse {
   unit: Unit
   cookingMethod: CookingMethod
   measuredState: MeasuredState
-  energyKcal: number
-  proteinG: number
-  fatG: number
-  carbohydratesG: number
+  energyKcal: number | null
+  proteinG: number | null
+  fatG: number | null
+  carbohydratesG: number | null
   fiberG: number | null
   waterG: number | null
   sugarsG: number | null
@@ -41,6 +41,7 @@ export interface NutritionalProfileResponse {
   vitaminB6Mg: number | null
   vitaminB12Ug: number | null
   niacinMg: number | null
+  alcoholG: number | null
   confidence: number
   source: 'cache' | 'ml' | 'off_direct' | 'unavailable'
   available: boolean
@@ -97,20 +98,4 @@ export interface IngredientSuggestion {
   unitLabelFr: string | null
   unitLabelEn: string | null
   recipeComponents?: RecipeComponent[] | null
-}
-
-export interface FeedbackCorrection {
-  category: string
-  code: string
-  value?: string
-  unit?: string
-}
-
-export interface FeedbackRequest {
-  name: string
-  corrections: FeedbackCorrection[]
-  comment?: string
-  cookingMethod?: string
-  measuredState?: string
-  source?: string
 }

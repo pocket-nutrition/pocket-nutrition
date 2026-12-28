@@ -13,7 +13,9 @@ directly in everyone's journal, so corrections are the most useful contribution 
 
 ## Report a wrong value
 
-In the app, open the ingredient and tap **Report**, then say what is wrong. No account is needed.
+In the app, open the ingredient and tap **Report**, then say what is wrong. It takes a vault account: a username
+and a passphrase, no email address. You can also report on the ingredient's page of the
+[Food Dataset site](https://community.pocketnutrition.org).
 [Feedback and votes](../architecture/feedback.md) explains what is stored and what happens next.
 
 ## Fix it yourself

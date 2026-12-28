@@ -40,7 +40,7 @@ const ARROW = <span className="chore-sample-arrow">→</span>;
 /**
  * Every feature exists in both apps' main branches: search, voice, photo, barcode, slot-aware
  * recents, "Same as yesterday", dishes with a portion stepper, the portion ladder, the cooking
- * factors of the Food Dataset and the API's 24 nutrients (13 of them vitamins and minerals).
+ * factors of the Food Dataset and the API's 25 nutrients (13 of them vitamins and minerals).
  */
 const TIERS: Tier[] = [
   {
@@ -157,13 +157,13 @@ const TIERS: Tier[] = [
       },
       {
         name: 'Cooking counted',
-        body: '3,458 ingredients know how they cook: water and vitamins included.',
+        body: 'Over 3,000 ingredients know how they cook: water and vitamins included.',
         icon: 'M3 12h13a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM16 12h5M8 8.5c0-1.2.8-1.6.8-2.8M11.5 8.5c0-1.2.8-1.6.8-2.8',
         link: ['See how ↓', '#cooking'],
       },
       {
         name: 'Every nutrient',
-        body: '24 nutrients, including 13 vitamins and minerals.',
+        body: '25 nutrients, including 13 vitamins and minerals.',
         icon: 'M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3M7.5 15h9',
         sample: <>Iron · Vitamin C · B12 · …</>,
       },
@@ -184,7 +184,7 @@ interface CookingFigure {
  */
 const COOKING_FIGURES: CookingFigure[] = [
   {before: '100 g', after: '77 g', caption: 'chicken breast, boiled'},
-  {before: '100 g', after: '223 g', caption: 'rice, cooked'},
+  {before: '100 g', after: '270 g', caption: 'white rice, boiled'},
   {after: '60%', caption: 'of the chicken’s vitamin B6 survives'},
 ];
 
@@ -284,7 +284,7 @@ export default function ChoreSection() {
                   </li>
                 ))}
               </ul>
-              <p className="chore-source">Factors from the USDA and Ciqual reference tables.</p>
+              <p className="chore-source">Factors from the USDA, FSANZ and BLS reference tables.</p>
             </div>
           </div>
           <div className="chore-cooking-foot">
@@ -292,7 +292,7 @@ export default function ChoreSection() {
               Complicated? Yes. <em>Your problem? No.</em>
             </p>
             <p>
-              566 cooking factors, all public.{' '}
+              Over 600 cooking factors, all public.{' '}
               <a href="https://github.com/pocket-nutrition/knowledge/tree/main/cooking_relationships">See them</a>
             </p>
           </div>

@@ -44,7 +44,7 @@ on a community that corrects the data and fills in what is missing:
 :::
 
 - [Where the data comes from](./architecture/data-sources.md): the tables, the Food Dataset and how they are combined.
-- [Training the cooking model](./architecture/cooking-model.md): how cooking is predicted, and its limits.
+- [Building the cooking model](./architecture/cooking-model.md): how cooking is predicted, and its limits.
 - [Daily targets](./architecture/daily-targets.md): the reference intakes from EFSA.
 
 ## Your data
