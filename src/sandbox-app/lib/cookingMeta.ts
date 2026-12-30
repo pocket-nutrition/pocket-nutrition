@@ -4,18 +4,17 @@ export interface CookingMeta {
   method: CookingMethod
   label: string
   emoji: string
-  headerText: string
   dropBg: string
   dropRing: string
 }
 
 export const COOKING_META: CookingMeta[] = [
-  { method: 'raw',     label: 'Raw',     emoji: '🌿', headerText: 'text-emerald-700', dropBg: 'bg-emerald-50',  dropRing: 'ring-emerald-300' },
-  { method: 'boiled',  label: 'Boiled',  emoji: '💧', headerText: 'text-blue-700',    dropBg: 'bg-blue-50',     dropRing: 'ring-blue-300' },
-  { method: 'steamed', label: 'Steamed', emoji: '♨️', headerText: 'text-cyan-700',   dropBg: 'bg-cyan-50',     dropRing: 'ring-cyan-300' },
-  { method: 'grilled', label: 'Grilled', emoji: '🔥', headerText: 'text-orange-700',  dropBg: 'bg-orange-50',   dropRing: 'ring-orange-300' },
-  { method: 'roasted', label: 'Roasted', emoji: '🫕', headerText: 'text-amber-700',   dropBg: 'bg-amber-50',    dropRing: 'ring-amber-300' },
-  { method: 'fried',   label: 'Fried',   emoji: '🍳', headerText: 'text-yellow-700',  dropBg: 'bg-yellow-50',   dropRing: 'ring-yellow-300' },
+  { method: 'raw',     label: 'Raw',     emoji: '🌿', dropBg: 'bg-cook-raw',     dropRing: 'ring-on-cook-raw/40' },
+  { method: 'boiled',  label: 'Boiled',  emoji: '💧', dropBg: 'bg-cook-boiled',  dropRing: 'ring-on-cook-boiled/40' },
+  { method: 'steamed', label: 'Steamed', emoji: '♨️', dropBg: 'bg-cook-steamed', dropRing: 'ring-on-cook-steamed/40' },
+  { method: 'grilled', label: 'Grilled', emoji: '🔥', dropBg: 'bg-cook-grilled', dropRing: 'ring-on-cook-grilled/40' },
+  { method: 'roasted', label: 'Roasted', emoji: '🫕', dropBg: 'bg-cook-roasted', dropRing: 'ring-on-cook-roasted/40' },
+  { method: 'fried',   label: 'Fried',   emoji: '🍳', dropBg: 'bg-cook-fried',   dropRing: 'ring-on-cook-fried/40' },
 ]
 
 export function getCookingMeta(method: CookingMethod): CookingMeta {

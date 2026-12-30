@@ -24,7 +24,7 @@ function deltaPct(predicted: number, reference: number, minDenominator: number):
 
 function gapColor(delta: number): string {
   const abs = Math.abs(delta)
-  return abs <= 15 ? 'text-leaf-deep' : abs <= 30 ? 'text-carrot-deep' : 'text-bad'
+  return abs <= 15 ? 'text-on-ok' : abs <= 30 ? 'text-accent-text' : 'text-bad'
 }
 
 function formatGap(delta: number): string {
@@ -58,7 +58,7 @@ export function NutritionTable({ predicted, reference, referenceSource }: Props)
     <div>
       <table className="table w-full border-collapse m-0 text-sm">
         <thead>
-          <tr className="bg-transparent font-mono text-[10.5px] tracking-[0.1em] uppercase text-ink-soft">
+          <tr className="bg-transparent font-code text-[10.5px] tracking-[0.1em] uppercase text-ink-soft">
             <th className={`${CELL} text-left font-semibold border-b border-line`}>Nutrient</th>
             {/* Wide screens: two separate columns */}
             <th className={`${CELL} hidden sm:table-cell text-right font-semibold border-b border-line`}>Predicted</th>
@@ -68,7 +68,7 @@ export function NutritionTable({ predicted, reference, referenceSource }: Props)
             <th className={`${CELL} text-right font-semibold border-b border-line`}>Gap</th>
           </tr>
         </thead>
-        <tbody className="font-mono text-[13px]">
+        <tbody className="font-code text-[13px]">
           {rows.map((row) => {
             const delta = deltaPct(row.predicted, row.reference, row.minDenominator)
             return (

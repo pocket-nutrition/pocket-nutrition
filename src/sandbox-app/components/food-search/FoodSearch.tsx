@@ -37,11 +37,11 @@ function ResultThumbnail({ imageUrl, foodGroup }: ResultThumbnailProps) {
 
   if (!imageUrl || failed) {
     return (
-      <span className="w-14 h-14 rounded-lg bg-stone-100 flex items-center justify-center shrink-0">
+      <span className="w-14 h-14 rounded-field bg-ground flex items-center justify-center shrink-0">
         {icon ? (
           <span className="text-2xl" aria-hidden="true">{icon}</span>
         ) : (
-          <svg className="w-6 h-6 text-stone-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg className="w-6 h-6 text-ink-ghost" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M3 3v18M7 3v6a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M9 11v10M17 3c-1.66 0-3 2.24-3 5s1.34 5 3 5m0 0v8" />
           </svg>
         )}
@@ -53,7 +53,7 @@ function ResultThumbnail({ imageUrl, foodGroup }: ResultThumbnailProps) {
     <img
       src={imageUrl}
       alt=""
-      className="w-14 h-14 rounded-lg object-cover shrink-0"
+      className="w-14 h-14 rounded-field object-cover shrink-0"
       onError={() => setFailed(true)}
       loading="lazy"
     />
@@ -129,12 +129,14 @@ export function FoodSearch({ onAdd, existingIngredientIds = new Set() }: FoodSea
 
   return (
     <div className="relative">
-      <div className={`flex items-center gap-2 bg-white border rounded-2xl px-4 py-3 shadow-sm transition-all ${
+      {/* While rows are ticked the field keeps the outline and the glow it has under focus: the
+          shared block reads both from these two properties. */}
+      <div className={`pn-search transition-all ${
         selectedIds.size > 0
-          ? 'border-indigo-300 ring-2 ring-indigo-200'
-          : 'border-stone-200 focus-within:ring-2 focus-within:ring-indigo-400 focus-within:border-indigo-400'
+          ? '[--pn-search-line:var(--action-hover)] [--pn-search-relief:0_0_0_3px_var(--glow)]'
+          : ''
       }`}>
-        <svg className="w-4 h-4 text-stone-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <svg className="pn-search-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" />
         </svg>
         <input
@@ -146,17 +148,16 @@ export function FoodSearch({ onAdd, existingIngredientIds = new Set() }: FoodSea
           onFocus={() => { if (query.trim().length > 0) setOpen(true) }}
           onBlur={handleBlur}
           placeholder="Add one or more ingredients… (rice chicken apple)"
-          className={`flex-1 bg-transparent text-base outline-none transition-opacity ${
-            selectedIds.size > 0
-              ? 'text-stone-400 placeholder-stone-300 cursor-default select-none opacity-60'
-              : 'text-stone-800 placeholder-stone-400'
+          // 16 px, above the size of the shared field: under it, iOS zooms the page on focus.
+          className={`pn-search-input text-base! transition-opacity ${
+            selectedIds.size > 0 ? 'cursor-default select-none opacity-60' : ''
           }`}
           autoComplete="off"
           autoCorrect="off"
           spellCheck={false}
         />
         {loading && (
-          <svg className="w-4 h-4 text-indigo-400 animate-spin shrink-0" fill="none" viewBox="0 0 24 24">
+          <svg className="w-4 h-4 text-emphasis animate-spin shrink-0" fill="none" viewBox="0 0 24 24">
             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z" />
           </svg>
@@ -166,13 +167,13 @@ export function FoodSearch({ onAdd, existingIngredientIds = new Set() }: FoodSea
       {open && (
         <ul
           ref={listRef}
-          className="absolute z-50 mt-1 left-1/2 -translate-x-1/2 min-w-full w-[min(34rem,calc(100vw-2rem))] bg-white border border-stone-200 rounded-2xl shadow-lg overflow-hidden max-h-80 overflow-y-auto"
+          className="absolute z-50 mt-1 left-1/2 -translate-x-1/2 min-w-full w-[min(34rem,calc(100vw-2rem))] bg-card border border-line rounded-card shadow-popover overflow-hidden max-h-80 overflow-y-auto"
         >
           {error && (
-            <li className="px-4 py-3 text-sm text-rose-500">{error}</li>
+            <li className="px-4 py-3 text-sm text-bad">{error}</li>
           )}
           {!error && suggestions.length === 0 && !loading && (
-            <li className="px-4 py-3 text-sm text-stone-400">No results</li>
+            <li className="px-4 py-3 text-sm text-ink-faint">No results</li>
           )}
           {suggestions.slice(0, visibleCount).map((s) => {
             const checked = selectedIds.has(s.ingredientId)
@@ -184,20 +185,20 @@ export function FoodSearch({ onAdd, existingIngredientIds = new Set() }: FoodSea
                   <button
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={() => handleToggle(s)}
-                    className="w-full text-left px-4 py-3 transition-colors flex items-center gap-3 group bg-gradient-to-r from-indigo-50 to-violet-50 hover:from-indigo-100 hover:to-violet-100 active:from-indigo-100 active:to-violet-100 border-l-4 border-indigo-500"
+                    className="w-full text-left px-4 py-3 transition-colors flex items-center gap-3 group bg-tint hover:bg-ok-soft active:bg-ok-soft border-l-4 border-ok"
                   >
-                    <span className="w-14 h-14 rounded-lg bg-white border border-indigo-100 flex items-center justify-center shrink-0 text-2xl shadow-sm">
+                    <span className="w-14 h-14 rounded-field bg-card border border-line flex items-center justify-center shrink-0 text-2xl">
                       🍲
                     </span>
                     <span className="flex-1 min-w-0">
-                      <span className="block text-sm font-semibold text-indigo-900 truncate">
+                      <span className="block text-sm font-semibold text-ink truncate">
                         Recipe: {s.label}
                       </span>
-                      <span className="block text-xs text-indigo-600/80 truncate">
+                      <span className="block text-xs text-ink-soft truncate">
                         {components.map((c) => c.ingredient.label).join(', ')}
                       </span>
                     </span>
-                    <span className="text-[10px] text-indigo-700 bg-white border border-indigo-200 rounded px-1.5 py-0.5 shrink-0 font-medium">
+                    <span className="pn-badge pn-badge-sm">
                       {components.length} ingredients
                     </span>
                   </button>
@@ -210,19 +211,19 @@ export function FoodSearch({ onAdd, existingIngredientIds = new Set() }: FoodSea
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => handleToggle(s)}
                   className={`w-full text-left px-4 py-3 transition-colors flex items-center gap-3 group ${
-                    checked ? 'bg-indigo-50' : 'hover:bg-stone-50 active:bg-stone-100'
+                    checked ? 'bg-tint' : 'hover:bg-wash active:bg-wash-strong'
                   }`}
                 >
                   {isMulti && (
                     <span
-                      className={`shrink-0 w-4 h-4 rounded border flex items-center justify-center transition-colors ${
+                      className={`shrink-0 w-4 h-4 rounded-chip border flex items-center justify-center transition-colors ${
                         checked
-                          ? 'bg-indigo-600 border-indigo-600'
-                          : 'border-stone-300 group-hover:border-indigo-400'
+                          ? 'bg-action border-action'
+                          : 'border-line-strong group-hover:border-action-hover'
                       }`}
                     >
                       {checked && (
-                        <svg className="w-2.5 h-2.5 text-white" fill="none" viewBox="0 0 10 10" stroke="currentColor" strokeWidth={2}>
+                        <svg className="w-2.5 h-2.5 text-on-action" fill="none" viewBox="0 0 10 10" stroke="currentColor" strokeWidth={2}>
                           <path strokeLinecap="round" strokeLinejoin="round" d="M1.5 5l2.5 2.5 4.5-4.5" />
                         </svg>
                       )}
@@ -230,32 +231,28 @@ export function FoodSearch({ onAdd, existingIngredientIds = new Set() }: FoodSea
                   )}
                   <ResultThumbnail imageUrl={s.imageUrl} foodGroup={s.foodGroup} />
                   <span className="flex-1 min-w-0">
-                    <span className={`block text-sm font-medium truncate ${checked ? 'text-indigo-700' : 'text-stone-800 group-hover:text-stone-900'}`}>
+                    <span className={`block text-sm font-medium truncate ${checked ? 'text-action' : 'text-ink'}`}>
                       {s.label}
                     </span>
                     {/* The brand is what tells two products sharing a name apart, and the reason the
                         deduplication key now includes it. Curated ingredients have none, so the line
                         simply does not render for them. */}
                     {s.brand && (
-                      <span className="block text-xs text-stone-500 truncate">{s.brand}</span>
+                      <span className="block text-xs text-ink-soft truncate">{s.brand}</span>
                     )}
                   </span>
                   {existingIngredientIds.has(s.ingredientId) && (
-                    <span className="text-[10px] text-amber-600 bg-amber-50 border border-amber-200 rounded px-1.5 py-0.5 shrink-0 font-medium">
+                    <span className="pn-badge pn-badge-sm pn-badge-warn">
                       Already added
                     </span>
                   )}
                   {s.productType === 'off_product' && (
-                    <span className="text-[10px] text-orange-600 bg-orange-50 border border-orange-200 rounded px-1.5 py-0.5 shrink-0 font-medium">
+                    <span className="pn-badge pn-badge-sm">
                       Product
                     </span>
                   )}
                   {s.productType !== 'off_product' && (
-                    <span className={`text-[10px] rounded px-1.5 py-0.5 shrink-0 font-medium uppercase tracking-wide border ${
-                      s.lang === 'fr'
-                        ? 'text-emerald-700 bg-emerald-50 border-emerald-200'
-                        : 'text-stone-400 bg-stone-50 border-stone-200'
-                    }`}>{s.lang}</span>
+                    <span className={`pn-badge pn-badge-sm uppercase ${s.lang === 'fr' ? 'pn-badge-ok' : ''}`}>{s.lang}</span>
                   )}
                 </button>
               </li>
@@ -266,7 +263,7 @@ export function FoodSearch({ onAdd, existingIngredientIds = new Set() }: FoodSea
               <button
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => setVisibleCount((c) => c + SHOW_MORE_STEP)}
-                className="w-full px-4 py-2.5 text-sm font-medium text-indigo-600 hover:bg-stone-50 active:bg-stone-100 transition-colors flex items-center justify-center gap-1"
+                className="w-full px-4 py-2.5 text-sm font-medium text-action hover:bg-wash active:bg-wash-strong transition-colors flex items-center justify-center gap-1"
               >
                 Show more
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -276,18 +273,18 @@ export function FoodSearch({ onAdd, existingIngredientIds = new Set() }: FoodSea
             </li>
           )}
           {selectedIds.size > 0 && (
-            <li className="sticky bottom-0 border-t border-stone-100 bg-white px-3 py-2.5 flex gap-2">
+            <li className="sticky bottom-0 border-t border-line bg-card px-3 py-2.5 flex gap-2">
               <button
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={handleCancel}
-                className="rounded-xl border border-stone-200 px-3 py-2 text-sm font-medium text-stone-500 hover:bg-stone-50 active:bg-stone-100 transition-colors shrink-0"
+                className="rounded-capsule border border-line px-3 py-2 text-sm font-medium text-ink-soft hover:bg-wash active:bg-wash-strong transition-colors shrink-0"
               >
                 Cancel
               </button>
               <button
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={handleConfirm}
-                className="flex-1 rounded-xl bg-indigo-600 py-2 text-sm font-semibold text-white hover:bg-indigo-700 active:bg-indigo-800 transition-colors"
+                className="flex-1 rounded-capsule bg-action py-2 text-sm font-semibold text-on-action hover:bg-action-hover active:bg-action-hover transition-colors"
               >
                 Add ({selectedIds.size})
               </button>

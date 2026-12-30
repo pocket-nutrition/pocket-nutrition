@@ -22,12 +22,12 @@ export default function Terms() {
 
       <div className="pn-privacy site-page-main">
         <main className="wrap">
-          <h1>Terms of Use</h1>
+          <h1 className="pn-title">Terms of Use</h1>
           <p className="meta">
             Pocket Nutrition (iOS, Android, and Project Servers) · Last updated: December 28, 2026
           </p>
 
-          <div className="callout">
+          <div className="callout pn-notice">
             <p>
               <strong>
                 In short: the apps are free and open source, nutritional values are estimates, and

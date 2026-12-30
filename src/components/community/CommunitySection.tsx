@@ -1,41 +1,115 @@
-import React from 'react';
+import React, {type ReactNode} from 'react';
 import './community.css';
 
 interface Way {
-  label: string;
   title: string;
   body: string;
+  /** Stroke icon on a 24-unit grid. */
+  icon: ReactNode;
   links: Array<[text: string, href: string]>;
+}
+
+interface Contributor {
+  /** Who the visitor is: "You use the app", "You write code"… */
+  who: string;
+  ways: Way[];
   /** Anchor for links elsewhere on the page (the hero's licence note points at the code). */
   id?: string;
 }
 
-const WAYS_IN: Way[] = [
+const GITHUB = 'https://github.com/pocket-nutrition/';
+
+/**
+ * Every way to take part that exists in the public repositories today, by kind of contributor:
+ * report in the app, name foods in a language (`names` in knowledge), translate the apps
+ * (`strings/` in contracts), fix or add data (Knowledge Editor), improve the cooking model (ml,
+ * ingest), and code.
+ */
+const CONTRIBUTORS: Contributor[] = [
   {
-    label: 'In the app',
-    title: 'Report what’s wrong.',
-    body: 'Wrong weight, odd portion, missing cooking method: tap Report on any ingredient and it goes straight to the team.',
-    links: [],
-  },
-  {
-    label: 'In the Food Dataset',
-    title: 'Fix it yourself.',
-    body: 'Add a food, link it to its scientific source (Ciqual, USDA…) or write a recipe: each link makes our model and the app better. Then send a pull request; the Knowledge Editor prepares the files for you.',
-    links: [
-      ['Open the Food Dataset', 'https://community.pocketnutrition.org'],
-      ['Install the Knowledge Editor', '/docs/contribute/knowledge-editor'],
+    who: 'You use the app',
+    ways: [
+      {
+        title: 'Report what’s wrong.',
+        body: 'Wrong weight, odd portion, missing cooking method: tap Report on any ingredient and it goes straight to the team.',
+        icon: <path d="M5 21V4h11l-1.5 4L16 12H5" />,
+        links: [],
+      },
     ],
   },
   {
-    label: 'In the code',
+    who: 'You speak another language',
+    ways: [
+      {
+        title: 'Name foods your way.',
+        body: 'Courgette, zucchini, Zucchini: add the name people use where you live. One line in the food’s file, no code.',
+        icon: (
+          <>
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" />
+          </>
+        ),
+        links: [['How names work', `${GITHUB}knowledge#add-a-language-to-a-food`]],
+      },
+      {
+        title: 'Translate the app.',
+        body: 'The apps speak English and French. Every text sits in one file per language: add yours, and missing lines fall back to English.',
+        icon: (
+          <>
+            <path d="M4 5h16v11H9l-5 4z" />
+            <path d="M8 9h8M8 12h5" />
+          </>
+        ),
+        links: [['See the texts', `${GITHUB}contracts/tree/main/strings`]],
+      },
+    ],
+  },
+  {
+    who: 'You know your food tables',
+    ways: [
+      {
+        title: 'Fix it yourself.',
+        body: 'Add a food, link it to its scientific source (Ciqual, USDA…) or write a recipe. The Knowledge Editor prepares the files for you.',
+        icon: (
+          <>
+            <ellipse cx="12" cy="6" rx="7" ry="3" />
+            <path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6" />
+          </>
+        ),
+        links: [
+          ['Open the Food Dataset', 'https://community.pocketnutrition.org'],
+          ['Install the Knowledge Editor', '/docs/contribute/knowledge-editor'],
+        ],
+      },
+    ],
+  },
+  {
+    who: 'You like numbers',
+    ways: [
+      {
+        title: 'Make the math better.',
+        body: 'The cooking model is built from public studies and checked at every run. Bring a table that measures what cooking does, or improve the method.',
+        icon: <path d="M4 20V4M4 20h16M8 16l4-5 3 3 4-7" />,
+        links: [
+          ['The model', `${GITHUB}ml`],
+          ['How it is trained', `${GITHUB}ingest`],
+        ],
+      },
+    ],
+  },
+  {
+    who: 'You write code',
     id: 'open-source',
-    title: 'Run it, fork it, improve it.',
-    body: 'The platform is under AGPL-3.0, the apps under MPL-2.0: whatever you change stays open for everyone.',
-    links: [
-      ['Browse the code', 'https://github.com/pocket-nutrition'],
-      ['Star us on GitHub', 'https://github.com/pocket-nutrition/pocket-nutrition'],
-      ['AGPL-3.0', 'https://www.gnu.org/licenses/agpl-3.0.html'],
-      ['MPL-2.0', 'https://www.mozilla.org/MPL/2.0/'],
+    ways: [
+      {
+        title: 'Run it, fork it, improve it.',
+        body: 'The platform is under AGPL-3.0, the apps under MPL-2.0: whatever you change stays open for everyone.',
+        icon: <path d="M9 8l-4 4 4 4M15 8l4 4-4 4" />,
+        links: [
+          ['Browse the code', GITHUB],
+          ['Star us on GitHub', `${GITHUB}pocket-nutrition`],
+        ],
+      },
     ],
   },
 ];
@@ -55,9 +129,50 @@ const SERVICES: HostedService[] = [
   {name: 'Vault on the web', repo: 'https://github.com/pocket-nutrition/vault-web'},
 ];
 
+/** A way to take part: an icon disc, what to do, where to start. */
+function WayBlock({way, children}: {way: Way; children?: ReactNode}) {
+  return (
+    <div className="community-way">
+      <span className="community-way-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          {way.icon}
+        </svg>
+      </span>
+      <div>
+        <h4>{way.title}</h4>
+        <p>{way.body}</p>
+        {way.links.length > 0 && (
+          <p className="community-links">
+            {way.links.map(([text, href]) => (
+              <a href={href} key={href}>
+                {text}
+              </a>
+            ))}
+          </p>
+        )}
+        {children}
+      </div>
+    </div>
+  );
+}
+
+const SELF_HOSTING: Way = {
+  title: 'Host your own.',
+  body: 'Point the app at your own servers from its settings. Your keys stay on your phone either way.',
+  icon: (
+    <>
+      <rect x="4" y="4" width="16" height="7" rx="2" />
+      <rect x="4" y="13" width="16" height="7" rx="2" />
+      <path d="M8 7.5h.01M8 16.5h.01" />
+    </>
+  ),
+  links: [['Read the self-hosting guide', '/docs/self-hosting/overview']],
+};
+
 /**
- * "It's your platform": how a report becomes a fix for everyone, the three ways to take part, then
- * running your own servers and trying the apps (#apps, where the hero's "Get the app" lands).
+ * "It's your platform": who are you? One row per kind of contributor with what each can do, the
+ * last one for those who run their own servers; then how a report becomes a fix for everyone.
+ * The apps have their own section (src/components/get-apps).
  */
 export default function CommunitySection() {
   return (
@@ -75,6 +190,41 @@ export default function CommunitySection() {
             code makes it better for everyone.
           </p>
         </div>
+
+        <div className="community-who">
+          {CONTRIBUTORS.map((contributor) => (
+            <div className="community-who-row" id={contributor.id} key={contributor.who}>
+              <h3 className="community-who-name">{contributor.who}</h3>
+              <div className="community-who-ways">
+                {contributor.ways.map((way) => (
+                  <WayBlock way={way} key={way.title} />
+                ))}
+              </div>
+            </div>
+          ))}
+          <div className="community-who-row">
+            <h3 className="community-who-name">You run servers</h3>
+            <div className="community-who-ways">
+              <WayBlock way={SELF_HOSTING}>
+                <ul className="community-services" aria-label="Whether each service’s code is public">
+                  {SERVICES.map((service) => (
+                    <li key={service.name}>
+                      {service.repo ? (
+                        <a className="community-status is-public" href={service.repo}>
+                          {service.name} · public
+                        </a>
+                      ) : (
+                        <span className="community-status is-pending">{service.name} · not public yet</span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </WayBlock>
+            </div>
+          </div>
+        </div>
+
+        <h3 className="community-sub">What happens to your fix</h3>
 
         <ol className="community-loop" aria-label="How a fix reaches everyone">
           <li>
@@ -123,63 +273,6 @@ export default function CommunitySection() {
             </p>
           </li>
         </ol>
-
-        <div className="community-ways">
-          {WAYS_IN.map((way) => (
-            <div className="community-way" id={way.id} key={way.label}>
-              <p className="community-label">{way.label}</p>
-              <h3>{way.title}</h3>
-              <p>{way.body}</p>
-              {way.links.length > 0 && (
-                <p className="community-links">
-                  {way.links.map(([text, href]) => (
-                    <a href={href} key={href}>
-                      {text}
-                    </a>
-                  ))}
-                </p>
-              )}
-            </div>
-          ))}
-        </div>
-
-        <div className="community-foot">
-          <div>
-            <p className="community-label">Run your own servers</p>
-            <p>
-              Point the app at your own servers from its settings. Your keys stay on your phone either
-              way. <a href="/docs/self-hosting/overview">Read the self-hosting guide</a>
-            </p>
-            <ul className="community-services" aria-label="Whether each service’s code is public">
-              {SERVICES.map((service) => (
-                <li key={service.name}>
-                  {service.repo ? (
-                    <a className="community-status is-public" href={service.repo}>
-                      {service.name} · public
-                    </a>
-                  ) : (
-                    <span className="community-status is-pending">{service.name} · not public yet</span>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div id="apps">
-            <p className="community-label">Try the apps</p>
-            <ul className="community-services" aria-label="How to get each app">
-              <li>
-                <a className="community-status is-public" href="/docs/install/android">
-                  Android · install
-                </a>
-              </li>
-              <li>
-                <a className="community-status is-pending" href="https://github.com/pocket-nutrition/ios">
-                  iPhone · from source
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
       </div>
     </section>
   );

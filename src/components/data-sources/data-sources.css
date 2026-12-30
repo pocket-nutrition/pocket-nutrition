@@ -1,40 +1,16 @@
 /*
  * "Merci. Cheers. Thank you." (DataSources.tsx): the homepage's closing thanks to the open food
- * tables, each source thanked in its own language, on leaf green before the footer.
+ * tables, each source thanked in its own language. A wall of white cards in relief on the grey
+ * ground, before the footer. Roles of the design tokens only.
  * Margins sit two classes deep so they beat home.css's `.pn-home * { margin: 0 }` reset.
  */
 .data-sources {
   position: relative;
-  overflow: hidden;
   padding-top: calc(var(--section-pad) * 0.8);
   padding-bottom: calc(var(--section-pad) * 0.8);
-  background:
-    radial-gradient(44rem 26rem at 82% 8%, rgba(224, 122, 47, 0.16), transparent 64%),
-    var(--leaf-deep);
-  color: var(--paper);
-}
-
-/* A large outline heart behind the heading. */
-.data-sources .data-sources-heart {
-  position: absolute;
-  top: -2.5rem;
-  right: max(1rem, calc(50% - 34rem));
-  width: 26rem;
-  height: 26rem;
-  fill: none;
-  stroke: var(--carrot);
-  stroke-width: 0.9;
-  opacity: 0.1;
-  rotate: 12deg;
-  pointer-events: none;
-}
-
-.data-sources .wrap {
-  position: relative;
-}
-
-.pn-home .data-sources .kicker {
-  color: var(--carrot-soft);
+  background: var(--ground);
+  border-top: 1px solid var(--line);
+  color: var(--text);
 }
 
 .data-sources h2 {
@@ -43,98 +19,173 @@
   font-size: clamp(2.6rem, 5.2vw, 4.1rem);
   line-height: 1.02;
   letter-spacing: -0.015em;
-  color: var(--paper);
+  color: var(--text);
 }
 
 .data-sources h2 em {
   font-style: italic;
-  color: var(--carrot);
+  color: var(--title-accent);
 }
 
 .data-sources .data-sources-lead {
   margin-top: 1.25rem;
   font-size: clamp(1.05rem, 1.6vw, 1.15rem);
   line-height: 1.65;
-  color: rgba(250, 247, 240, 0.78);
+  color: var(--text-soft);
 }
 
-/* ---------- One line per source ---------- */
+/* ---------- One card per source ---------- */
 .data-sources .data-sources-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s4);
   margin-top: clamp(2rem, 4vw, 2.5rem);
   padding: 0;
   list-style: none;
 }
 
-.data-sources-list li {
-  border-top: 1px solid rgba(250, 247, 240, 0.16);
-}
-
-.data-sources-list li:last-child {
-  border-bottom: 1px solid rgba(250, 247, 240, 0.16);
-}
-
 .data-sources-list a {
   display: grid;
-  grid-template-columns: minmax(0, 29rem) minmax(0, 1fr);
-  gap: 0.35rem 2rem;
-  align-items: baseline;
-  padding: 1.3rem 0;
+  gap: var(--s1);
+  align-content: start;
+  height: 100%;
+  padding: var(--s5);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--relief);
   text-decoration: none;
+  transition: box-shadow var(--duration-fast);
+}
+
+.data-sources-list a:hover {
+  box-shadow: var(--relief-float);
 }
 
 .data-sources-list a:focus-visible {
-  outline: 2px solid var(--carrot);
-  outline-offset: 4px;
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.data-sources-flags {
+  display: flex;
+  gap: var(--s1);
+  margin-bottom: var(--s3);
+}
+
+/* A hairline, so the white of a flag keeps its edge. */
+.data-sources-flags img {
+  display: block;
+  width: 1.75rem;
+  height: auto;
   border-radius: 2px;
+  box-shadow: 0 0 0 1px var(--line);
 }
 
 .data-sources-greeting {
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.4vw, 1.95rem);
-  line-height: 1.15;
-  color: var(--carrot-soft);
-  transition: color 0.15s;
+  font-style: italic;
+  font-size: 1.7rem;
+  line-height: 1.1;
+  color: var(--title-accent);
 }
 
-.data-sources-list a:hover .data-sources-greeting {
-  color: var(--paper);
+.data-sources-name {
+  margin-top: var(--s2);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text);
 }
 
 .data-sources-reason {
-  font-size: 1.05rem;
-  line-height: 1.55;
-  color: rgba(250, 247, 240, 0.82);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-soft);
 }
 
-@media (max-width: 760px) {
-  .data-sources-list a {
-    grid-template-columns: 1fr;
-  }
+/* The closing sentence takes the two cells the fourteen sources leave free. */
+.data-sources-wide {
+  grid-column: span 2;
+  display: grid;
+  align-content: center;
+  padding: var(--s5);
 }
 
-.data-sources .data-sources-love {
-  margin-top: 2rem;
+.data-sources-love {
   font-family: var(--font-display);
   font-style: italic;
   font-size: 1.3rem;
   line-height: 1.4;
+  color: var(--text);
 }
 
 .data-sources-love span {
   font-style: normal;
-  color: var(--carrot);
+  color: var(--accent);
 }
 
 .data-sources .data-sources-credits {
   max-width: 96ch;
-  margin-top: 1rem;
+  margin-top: var(--s6);
   font-size: 0.75rem;
   line-height: 1.6;
-  color: rgba(250, 247, 240, 0.55);
+  color: var(--text-soft);
 }
 
 .data-sources .data-sources-credits a {
-  color: rgba(250, 247, 240, 0.82);
+  color: var(--link);
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .data-sources .data-sources-list {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s3);
+  }
+
+  .data-sources-list a {
+    padding: var(--s4);
+  }
+
+  .data-sources-greeting {
+    font-size: 1.35rem;
+  }
+}
+
+/*
+ * Phone readability: two cards side by side leave 13 characters per line at a small size. On a
+ * phone the wall is one column, each card a row (flag, then the thanks), at the body size.
+ */
+@media (max-width: 600px) {
+  .data-sources .data-sources-list {
+    grid-template-columns: 1fr;
+  }
+
+  .data-sources-list a {
+    grid-template-columns: 4rem minmax(0, 1fr);
+    column-gap: var(--s3);
+    align-items: start;
+  }
+
+  .data-sources-flags {
+    grid-row: span 3;
+    margin: 0.3rem 0 0;
+  }
+
+  .data-sources-name {
+    margin-top: 0;
+  }
+
+  .data-sources-reason {
+    font-size: 1rem;
+  }
+
+  .data-sources-wide {
+    grid-column: auto;
+    padding: var(--s4) 0 0;
+  }
+
+  .data-sources .data-sources-credits {
+    font-size: 0.875rem;
+  }
 }

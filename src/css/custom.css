@@ -1,28 +1,43 @@
 /*
- * Brand tokens shared by every page. Defined once at :root so the homepage (src/css/home.css),
- * the shared header and footer (src/components/site-nav, src/components/site-footer) and the
- * docs theming below reference the same palette and the same page width.
+ * The site's own stylesheet, loaded after the design system's tokens and shared blocks
+ * (src/css/vendor/tokens.css and blocks.css, copies refreshed by `npm run sync:design`).
+ *
+ * Every colour, shadow, font and radius of the site comes from a ROLE of tokens.css (--page,
+ * --card, --text, --action…). No stylesheet or component writes a value of its own or reads a
+ * palette name (--leaf-deep, --mist…): `npm test` fails when one does. To change a colour, change
+ * it in the design system and sync; nothing here moves.
+ */
+
+/*
+ * ---------- Site roles ----------
+ * The only place where the site names a value the design system has no role for. Each is an
+ * expression of design roles, never a literal.
  */
 :root {
-  /* Page width and side gutter: the header bars, the footer and every page body line up on them. */
-  --site-max: 72rem;
-  --site-gutter: clamp(1.5rem, 5vw, 4rem);
-  --paper: #faf7f0;
-  --cream: #f1ead9;
-  --ink: #1e2b22;
-  --ink-soft: #4a5a4e;
-  --leaf: #3e7a4e;
-  --leaf-deep: #1f3d29;
-  --carrot: #e07a2f;
-  --carrot-soft: #f7e3cf;
-  /* Carrot dark enough for text on paper and cream. */
-  --carrot-deep: #b0561a;
-  --line: rgba(30, 43, 34, 0.14);
-  --font-display: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
-  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
-  /* Every page sits on paper, overscroll areas included. */
-  --ifm-background-color: var(--paper);
+  /* A translucent bar over the page (site bar, docs bar): the page shows through, blurred. */
+  --page-veil: color-mix(in srgb, var(--page) 94%, transparent);
+  /* The italic words of a section title, in carrot dark enough for text. */
+  --title-accent: var(--accent-text);
+  /* Hairlines and soft text on a deep green surface. */
+  --on-band-line: color-mix(in srgb, var(--on-band) 18%, transparent);
+  /* A soft drop under a floating piece of interface (chips, the phone of the home page). */
+  --float-shade: color-mix(in srgb, var(--band) 45%, transparent);
+  /* The pale leaf shapes behind the home page scenes. */
+  --leaf-wash: color-mix(in srgb, var(--emphasis) 22%, transparent);
+  --leaf-edge: color-mix(in srgb, var(--emphasis) 40%, transparent);
+  /* A status pill that waits (a store listing in review). */
+  --soon-soft: var(--warn-soft);
+  /* Text on the highlight behind a few words of a title. */
+  --on-highlight: var(--link);
+  /* Under a hovered or current line of a menu: a neutral veil, not a tint. */
+  --hover-wash: color-mix(in srgb, var(--text) 5%, transparent);
+
+  /* One page title and one rhythm for every page that is not the home page. */
+  --site-h1: clamp(2.1rem, 4.4vw, 3rem);
+  --site-h2: clamp(1.5rem, 1.31rem + 0.76vw, 2rem);
+  --site-top: 2.5rem; /* site bar → first line of the page */
+  --site-bottom: 4.5rem; /* last line of the page → footer */
+  --site-gutter-phone: var(--s5);
 }
 
 html {
@@ -37,33 +52,48 @@ html {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  background: var(--page);
 }
 .site-page-main {
   flex: 1 0 auto;
 }
 
 /*
- * Documentation pages (/docs) are the only ones drawn by the Docusaurus theme, so its Infima
- * variables map to the brand tokens here, scoped to docs routes so the homepage and the tool
- * pages keep their own styles.
+ * ---------- The theme (Infima) reads the roles ----------
+ * The documentation and the "page not found" page are drawn by the Docusaurus theme. Its variables
+ * point at roles; the shades of its primary colour are mixed from roles.
  */
-html.plugin-docs {
-  --ifm-color-primary: #3e7a4e;
-  --ifm-color-primary-dark: #386e46;
-  --ifm-color-primary-darker: #356842;
-  --ifm-color-primary-darkest: #2b5536;
-  --ifm-color-primary-light: #448656;
-  --ifm-color-primary-lighter: #478c5a;
-  --ifm-color-primary-lightest: #519f66;
-  --ifm-font-color-base: var(--ink);
+:root {
+  --ifm-color-primary: var(--emphasis);
+  --ifm-color-primary-dark: color-mix(in srgb, var(--emphasis) 90%, var(--text));
+  --ifm-color-primary-darker: color-mix(in srgb, var(--emphasis) 85%, var(--text));
+  --ifm-color-primary-darkest: color-mix(in srgb, var(--emphasis) 70%, var(--text));
+  --ifm-color-primary-light: color-mix(in srgb, var(--emphasis) 90%, var(--page));
+  --ifm-color-primary-lighter: color-mix(in srgb, var(--emphasis) 85%, var(--page));
+  --ifm-color-primary-lightest: color-mix(in srgb, var(--emphasis) 70%, var(--page));
+  --ifm-background-color: var(--page);
+  --ifm-background-surface-color: var(--page);
+  --ifm-font-color-base: var(--text);
   --ifm-font-family-base: var(--font-body);
   --ifm-heading-font-family: var(--font-display);
   --ifm-heading-font-weight: 500;
+  --ifm-heading-color: var(--text);
   --ifm-font-family-monospace: var(--font-mono);
   --ifm-code-font-size: 90%;
+  --ifm-code-background: var(--tint);
+  --ifm-code-border-radius: var(--radius-xs);
+  --ifm-pre-border-radius: var(--radius-sm);
+  --ifm-global-radius: var(--radius-sm);
+  --ifm-alert-border-radius: var(--radius-sm);
+  --ifm-table-border-color: var(--line);
+  --ifm-table-stripe-background: transparent;
   --ifm-toc-border-color: var(--line);
+  --ifm-hr-background-color: var(--line);
+  --ifm-color-emphasis-300: var(--line-strong);
+  --ifm-menu-color: var(--text-soft);
+  --ifm-hover-overlay: var(--hover-wash);
+  --docusaurus-highlighted-code-line-bg: var(--wash-strong);
   --doc-sidebar-width: 14rem;
-  --docusaurus-highlighted-code-line-bg: rgba(62, 122, 78, 0.12);
 }
 
 /*
@@ -74,10 +104,10 @@ html.plugin-docs {
   --ifm-navbar-padding-horizontal: var(--site-gutter);
   --ifm-navbar-padding-vertical: 0;
   --ifm-navbar-shadow: none;
-  --ifm-navbar-background-color: rgba(250, 247, 240, 0.92);
-  --ifm-navbar-link-color: var(--ink-soft);
-  --ifm-navbar-link-hover-color: var(--leaf-deep);
-  --ifm-navbar-link-active-color: var(--ink);
+  --ifm-navbar-background-color: var(--page-veil);
+  --ifm-navbar-link-color: var(--text-soft);
+  --ifm-navbar-link-hover-color: var(--link);
+  --ifm-navbar-link-active-color: var(--text);
   border-bottom: 1px solid var(--line);
   font-family: var(--font-body);
 }
@@ -104,10 +134,10 @@ html.plugin-docs {
 /* Keyboard focus: the shared bars' ring (src/components/site-nav/site-nav.css). */
 .theme-layout-navbar a:focus-visible,
 .theme-layout-navbar button:focus-visible {
-  outline: 3px solid var(--carrot);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
-  border-radius: 4px;
-  box-shadow: 0 0 0 2px var(--ink);
+  border-radius: var(--radius-xs);
+  box-shadow: 0 0 0 2px var(--focus-band);
 }
 @media (min-width: 997px) {
   .theme-layout-navbar .navbar__items--right {
@@ -124,7 +154,7 @@ html.plugin-docs {
   }
   .theme-layout-navbar .navbar__link--active {
     font-weight: 600;
-    box-shadow: inset 0 -2px 0 var(--carrot);
+    box-shadow: inset 0 -2px 0 var(--accent);
   }
   /* As tall as the bar: the ring sits inside it, as on the site bar's links. */
   .theme-layout-navbar .navbar__items--right > .navbar__link {
@@ -135,15 +165,15 @@ html.plugin-docs {
     box-shadow: none;
   }
   .theme-layout-navbar .navbar__items--right > .navbar__link--active:focus-visible {
-    box-shadow: inset 0 -2px 0 var(--carrot);
+    box-shadow: inset 0 -2px 0 var(--accent);
   }
   .theme-layout-navbar .navbar__items--right > .navbar__link:focus-visible::after {
     content: '';
     position: absolute;
     inset: 0.75rem -0.5rem;
-    border: 3px solid var(--carrot);
-    border-radius: 6px;
-    box-shadow: inset 0 0 0 2px var(--ink);
+    border: 3px solid var(--focus-ring);
+    border-radius: var(--radius-xs);
+    box-shadow: inset 0 0 0 2px var(--focus-band);
     pointer-events: none;
   }
 }
@@ -155,7 +185,7 @@ html.plugin-docs {
   width: 2.75rem;
   height: 2.75rem;
   margin: 0 -0.6rem 0 auto;
-  color: var(--ink);
+  color: var(--text);
 }
 .theme-layout-navbar .navbar__toggle svg {
   width: 1.4rem;
@@ -164,9 +194,9 @@ html.plugin-docs {
 .theme-layout-navbar .navbar__toggle path {
   stroke-width: 2.6;
 }
-/* The mobile sidebar would inherit the bar's translucent paper: keep the page from showing through. */
+/* The mobile sidebar would inherit the bar's translucent ground: keep the page from showing through. */
 .theme-layout-navbar .navbar-sidebar {
-  background-color: var(--paper);
+  background-color: var(--page);
 }
 
 /*
@@ -197,13 +227,77 @@ html.plugin-docs .theme-layout-main {
   }
 }
 
+/* ---------- Long-form text of the docs ---------- */
+/* The page title of every page: same face, size, line height and tracking. */
+.theme-doc-markdown header h1,
+.markdown h1:first-child {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--site-h1);
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+}
+
+/* Tables drawn like those of the Food Dataset: horizontal rules, small capital headers, no grid. */
+.markdown table tr {
+  border-top: 0;
+  background: transparent;
+}
+.markdown table th,
+.markdown table td {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+}
+.markdown table th {
+  text-align: left;
+  vertical-align: bottom;
+  background: transparent;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
 /*
- * Callout titles: the theme sets them in the heading font, in small capitals, which reads as a
- * formatting error with a serif display face. Use the body font, in normal case.
+ * Callouts are the shared notice block (pn-notice, added by src/theme/Admonition). The theme's own
+ * pieces inside it read these variables; its title is set in the body font, in normal case (the
+ * theme's small capitals in a serif face read as a formatting error).
  */
+.theme-admonition {
+  --ifm-alert-shadow: none;
+  --ifm-alert-foreground-color: var(--text);
+  --ifm-alert-background-color-highlight: transparent;
+  --ifm-link-color: var(--link);
+  --ifm-link-hover-color: var(--link);
+  margin-bottom: 1em;
+}
 .theme-admonition [class*='admonitionHeading'] {
   font-family: var(--font-body);
   text-transform: none;
   font-size: 1rem;
   font-weight: 600;
+}
+.theme-admonition a {
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+}
+
+/* Diagrams (Mermaid) draw their colours in script: they take the plain value of each role, resolved
+   from the vendored tokens at build time (docusaurus.config.js). Nothing to style here. */
+
+/* ---------- Page not found (src/theme/NotFound/Content): the shared error block ---------- */
+/* In the column of the other pages, at the same distance under the bar and above the footer. */
+.site-not-found {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: var(--site-top) var(--site-gutter) var(--site-bottom);
+}
+@media (max-width: 600px) {
+  .site-not-found {
+    padding-left: var(--site-gutter-phone);
+    padding-right: var(--site-gutter-phone);
+  }
 }

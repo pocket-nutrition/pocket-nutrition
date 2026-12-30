@@ -22,12 +22,12 @@ export default function Privacy() {
 
       <div className="pn-privacy site-page-main">
         <main className="wrap">
-          <h1>Privacy Policy</h1>
+          <h1 className="pn-title">Privacy Policy</h1>
           <p className="meta">
             Pocket Nutrition (iOS, Android, and Web Services) · Last updated: December 28, 2026
           </p>
 
-          <div className="callout">
+          <div className="callout pn-notice">
             <p>
               <strong>In short: your food journal stays on your phone, unless you create a cloud vault account.</strong>{' '}
               There are no ads, no trackers, no analytics, and no third-party data-collection SDKs.

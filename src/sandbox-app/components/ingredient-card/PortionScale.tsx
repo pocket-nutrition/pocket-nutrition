@@ -15,6 +15,9 @@ export interface PortionScaleProps {
 }
 
 const STEP = 5
+// The focus mark of the design system: the accent ring, backed by an ink band.
+const FOCUS_RING =
+  'focus:outline-none focus-visible:outline-solid focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus-ring focus-visible:ring-2 focus-visible:ring-focus-band'
 const MIN_G = 1
 const MAX_G = 5000
 
@@ -69,9 +72,9 @@ export function PortionScale({
   // ≥44×44 touch target even though the glyph is small, so a near-miss tap never
   // lands on the field and pops the keyboard. touch-none keeps press-and-hold
   // from being hijacked by scroll/long-press gestures. Neutral grey feedback:
-  // steppers are triggers, and indigo is reserved for selected state.
+  // steppers are triggers, and the action green is reserved for selected state.
   const stepBtn =
-    'w-12 min-h-[44px] shrink-0 rounded-2xl border-2 border-stone-200 bg-white text-2xl font-bold text-stone-600 flex items-center justify-center transition-colors touch-none hover:border-stone-300 hover:text-stone-900 active:bg-stone-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:border-stone-200 disabled:hover:text-stone-600 select-none'
+    `w-12 min-h-[44px] shrink-0 rounded-capsule border-2 border-line bg-card text-2xl font-bold text-ink-soft flex items-center justify-center transition-colors touch-none hover:border-line-strong hover:text-ink active:bg-ground ${FOCUS_RING} disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:border-line disabled:hover:text-ink-soft select-none`
 
   return (
     <div className="flex flex-col gap-3 px-4 pb-3">
@@ -88,7 +91,7 @@ export function PortionScale({
         </button>
 
         {editing ? (
-          <div className="flex-1 flex items-center justify-center gap-1 rounded-2xl border-2 border-indigo-400 bg-white px-3 py-3 ring-2 ring-indigo-400">
+          <div className="flex-1 flex items-center justify-center gap-1 rounded-capsule border-2 border-action-hover bg-card px-3 py-3 ring-3 ring-glow">
             <input
               type="number"
               inputMode="decimal"
@@ -102,22 +105,22 @@ export function PortionScale({
               }}
               onBlur={(e) => commitEdit(e.currentTarget.value)}
               aria-label="Enter the exact quantity"
-              className="w-24 bg-transparent text-center text-3xl font-bold text-stone-900 outline-none tabular-nums [appearance:textfield]"
+              className="w-24 bg-transparent text-center text-3xl font-bold text-ink outline-none tabular-nums [appearance:textfield]"
             />
-            <span className="text-lg font-semibold text-stone-400">{unitWord}</span>
+            <span className="text-lg font-semibold text-ink-faint">{unitWord}</span>
           </div>
         ) : (
           <button
             type="button"
             onClick={() => setEditing(true)}
             aria-label={`Quantity: ${Math.round(currentQuantity)} ${unitWord}. Tap to enter an exact value.`}
-            className="flex-1 flex items-center justify-center gap-2 rounded-2xl border-2 border-stone-300 bg-stone-50 px-3 py-3 text-stone-900 transition-colors hover:border-indigo-300 cursor-text select-none"
+            className="flex-1 flex items-center justify-center gap-2 rounded-capsule border-2 border-line-strong bg-ground-soft px-3 py-3 text-ink transition-colors hover:border-action-hover cursor-text select-none"
           >
             <span className="text-3xl font-bold leading-tight tabular-nums">
               {Math.round(currentQuantity)}
             </span>
-            <span className="text-lg font-semibold text-stone-400">{unitWord}</span>
-            <svg aria-hidden="true" className="w-4 h-4 text-stone-400 ml-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <span className="text-lg font-semibold text-ink-faint">{unitWord}</span>
+            <svg aria-hidden="true" className="w-4 h-4 text-ink-faint ml-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
             </svg>
           </button>
@@ -143,15 +146,15 @@ export function PortionScale({
             s.kind === 'multiplier'
               ? `Set the portion: ${s.label}`
               : `Add ${s.grams} ${unitWord} (${s.label})`
-          // Visual grammar: indigo marks *state*, so only multipliers may wear it.
+          // Visual grammar: the action green marks *state*, so only multipliers may wear it.
           // Increments are momentary triggers — neutral grey hover, a press flash,
           // and a keyboard-only focus ring — so nothing lingers after a tap that
           // could read as "selected".
           const stateCls = active
-            ? 'bg-indigo-600 border-indigo-600 text-white'
+            ? 'bg-action border-action text-on-action'
             : s.kind === 'multiplier'
-              ? 'bg-white border-stone-200 text-stone-700 hover:border-indigo-300 hover:text-indigo-600'
-              : 'bg-white border-stone-200 text-stone-700 hover:border-stone-300 hover:text-stone-900 active:bg-stone-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-400'
+              ? 'bg-card border-line text-ink hover:border-action-hover hover:text-action'
+              : `bg-card border-line text-ink hover:border-line-strong active:bg-ground ${FOCUS_RING}`
           return (
             <button
               key={key}
@@ -160,11 +163,11 @@ export function PortionScale({
               onClick={() => applyShortcut(s)}
               aria-pressed={s.kind === 'multiplier' ? active : undefined}
               aria-label={ariaLabel}
-              className={`flex-1 min-w-0 min-h-[44px] flex items-center justify-center gap-1 rounded-xl border-2 px-2 py-2 text-sm font-semibold transition-colors select-none ${stateCls}`}
+              className={`flex-1 min-w-0 min-h-[44px] flex items-center justify-center gap-1 rounded-field border-2 px-2 py-2 text-sm font-semibold transition-colors select-none ${stateCls}`}
             >
               {s.kind === 'increment' ? (
                 <>
-                  <span aria-hidden="true" className="font-bold text-stone-400">+</span>
+                  <span aria-hidden="true" className="font-bold text-ink-faint">+</span>
                   {s.emoji && <span aria-hidden="true">{s.emoji}</span>}
                   <span className="truncate">{s.label}</span>
                 </>

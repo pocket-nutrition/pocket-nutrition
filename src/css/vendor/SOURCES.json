@@ -1,0 +1,14 @@
+{
+  "tokens.css": {
+    "repository": "pocket-nutrition-design",
+    "path": "foundations/tokens.css",
+    "commit": "4be8f14b10738c74e68ee1afe9c8021f796de299",
+    "sha256": "47e21a008be3f181c09dd5993cc694e33cc25579dc34583485ef743be0f95661"
+  },
+  "blocks.css": {
+    "repository": "pocket-nutrition-design",
+    "path": "foundations/blocks.css",
+    "commit": "29016823bdf7b738ea3d3228de09204815283eb0",
+    "sha256": "9c6e3e3f5cb5dbc4e0971e9fc815681150b5f4d9784d171bf7be4ff739b1ad77"
+  }
+}

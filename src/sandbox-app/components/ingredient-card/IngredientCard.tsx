@@ -52,22 +52,14 @@ const ALL_METHODS: { value: CookingMethod; label: string; emoji: string; hint?: 
   ...COOKED_METHODS,
 ]
 
+// The chosen method of the picker: the tint and the ink of its cooking state.
 const METHOD_ACTIVE_CLASS: Record<CookingMethod, string> = {
-  raw:     'bg-emerald-500 border-emerald-500',
-  boiled:  'bg-blue-500   border-blue-500',
-  steamed: 'bg-teal-500   border-teal-500',
-  grilled: 'bg-orange-500 border-orange-500',
-  roasted: 'bg-amber-500  border-amber-500',
-  fried:   'bg-yellow-500 border-yellow-500',
-}
-
-const METHOD_PILL_CLASS: Record<CookingMethod, string> = {
-  raw:     'bg-emerald-100 text-emerald-700 hover:bg-emerald-200',
-  boiled:  'bg-blue-100   text-blue-700   hover:bg-blue-200',
-  steamed: 'bg-teal-100   text-teal-700   hover:bg-teal-200',
-  grilled: 'bg-orange-100 text-orange-700 hover:bg-orange-200',
-  roasted: 'bg-amber-100  text-amber-700  hover:bg-amber-200',
-  fried:   'bg-yellow-100 text-yellow-700 hover:bg-yellow-200',
+  raw:     'bg-cook-raw border-on-cook-raw text-on-cook-raw',
+  boiled:  'bg-cook-boiled border-on-cook-boiled text-on-cook-boiled',
+  steamed: 'bg-cook-steamed border-on-cook-steamed text-on-cook-steamed',
+  grilled: 'bg-cook-grilled border-on-cook-grilled text-on-cook-grilled',
+  roasted: 'bg-cook-roasted border-on-cook-roasted text-on-cook-roasted',
+  fried:   'bg-cook-fried border-on-cook-fried text-on-cook-fried',
 }
 
 function cookingLabel(method: CookingMethod): string {
@@ -189,13 +181,13 @@ export function IngredientCard({ ingredient, expanded, onExpand, onChange, onRem
   // ── Collapsed row ──────────────────────────────────────────────
   if (!expanded) {
     return (
-      <div className="relative overflow-hidden rounded-2xl">
+      <div className="relative overflow-hidden rounded-card">
         <div
-          className={`absolute inset-0 bg-rose-500 rounded-2xl flex items-center justify-end pr-5 transition-opacity ${
+          className={`absolute inset-0 bg-bad-soft rounded-card flex items-center justify-end pr-5 transition-opacity ${
             isRevealing ? 'opacity-100' : 'opacity-0'
           }`}
         >
-          <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg className="w-5 h-5 text-on-bad" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
           </svg>
         </div>
@@ -207,14 +199,14 @@ export function IngredientCard({ ingredient, expanded, onExpand, onChange, onRem
             transform: isExiting ? 'translateX(-100%)' : `translateX(${translateX}px)`,
             transition: translateX === 0 || isExiting ? 'transform 200ms ease' : undefined,
           }}
-          className="relative bg-white border border-stone-200 rounded-2xl pl-3 pr-4 py-3 shadow-sm flex items-center gap-2 active:bg-stone-50 select-none"
+          className="relative bg-card border border-line rounded-card pl-3 pr-4 py-3 flex items-center gap-2 active:bg-ground-soft select-none"
         >
           {dragListeners && (
             <button
               {...dragListeners}
               {...dragAttributes}
               onClick={(e) => e.stopPropagation()}
-              className="p-1 text-stone-300 hover:text-stone-400 cursor-grab active:cursor-grabbing touch-none shrink-0"
+              className="p-1 text-ink-ghost hover:text-ink-faint cursor-grab active:cursor-grabbing touch-none shrink-0"
               aria-label="Reorder"
             >
               <svg className="w-4 h-4" viewBox="0 0 16 16" fill="currentColor">
@@ -238,25 +230,25 @@ export function IngredientCard({ ingredient, expanded, onExpand, onChange, onRem
                   <img
                     src={ingredient.imageUrl}
                     alt=""
-                    className="w-9 h-9 rounded-md object-cover shrink-0"
+                    className="w-9 h-9 rounded-chip object-cover shrink-0"
                     onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }}
                     loading="lazy"
                   />
                 )}
                 <div className="flex-1 min-w-0">
-                  <span className="block text-sm font-semibold text-stone-800 leading-snug truncate">
+                  <span className="block text-sm font-semibold text-ink leading-snug truncate">
                     {ingredient.label}
                   </span>
                   {quantity && (
-                    <span className="block text-xs text-stone-400 leading-none mt-0.5">
+                    <span className="block text-xs text-ink-faint leading-none mt-0.5">
                       {quantity}
                     </span>
                   )}
                 </div>
-                <span className="text-xs text-stone-400 font-normal whitespace-nowrap shrink-0">
+                <span className="text-xs text-ink-faint font-normal whitespace-nowrap shrink-0">
                   {grams}
                 </span>
-                <svg className="w-4 h-4 text-stone-300 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg className="w-4 h-4 text-ink-ghost shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                 </svg>
               </div>
@@ -269,29 +261,29 @@ export function IngredientCard({ ingredient, expanded, onExpand, onChange, onRem
 
   // ── Expanded card ──────────────────────────────────────────────
   return (
-    <div className="bg-white border border-stone-200 rounded-2xl shadow-sm">
+    <div className="bg-card border border-line rounded-card">
       {/* Header — name + merged cooking/weighed-state pill + remove + collapse buttons */}
       <div className="flex items-center gap-2 px-4 pt-4 pb-3">
         {ingredient.imageUrl && (
           <img
             src={ingredient.imageUrl}
             alt=""
-            className="w-9 h-9 rounded-md object-cover shrink-0"
+            className="w-9 h-9 rounded-chip object-cover shrink-0"
             onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }}
             loading="lazy"
           />
         )}
-        <span className="text-sm font-semibold text-stone-800 flex-1 leading-snug truncate min-w-0">{ingredient.label}</span>
+        <span className="text-sm font-semibold text-ink flex-1 leading-snug truncate min-w-0">{ingredient.label}</span>
         <button
           onClick={() => setPickingMethod((prev) => !prev)}
           aria-label="Change cooking method and measured state"
           aria-expanded={pickingMethod}
-          className={`flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold transition-colors shrink-0 ${METHOD_PILL_CLASS[ingredient.cookingMethod]}`}
+          className={`pn-badge pn-state-${ingredient.cookingMethod} cursor-pointer transition-opacity hover:opacity-80`}
         >
           <span>{cookingEmoji(ingredient.cookingMethod)}</span>
           <span>{isRaw ? 'Raw' : cookingLabel(ingredient.cookingMethod)}</span>
           {!isRaw && (
-            <span className="font-normal opacity-70">
+            <span className="font-normal normal-case opacity-70">
               {' '}(weighed {ingredient.measuredState === 'cooked' ? 'after' : 'before'} cooking)
             </span>
           )}
@@ -307,7 +299,7 @@ export function IngredientCard({ ingredient, expanded, onExpand, onChange, onRem
         <button
           onClick={onRemove}
           aria-label="Remove ingredient"
-          className="w-8 h-8 rounded-full flex items-center justify-center text-stone-400 hover:text-rose-600 hover:bg-rose-50 transition-colors shrink-0"
+          className="w-8 h-8 rounded-full flex items-center justify-center text-ink-faint hover:text-bad hover:bg-bad-soft transition-colors shrink-0"
         >
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -316,7 +308,7 @@ export function IngredientCard({ ingredient, expanded, onExpand, onChange, onRem
         <button
           onClick={() => { setPickingMethod(false); onExpand(false) }}
           aria-label="Collapse"
-          className="w-8 h-8 rounded-full flex items-center justify-center text-stone-400 hover:text-stone-600 hover:bg-stone-100 transition-colors shrink-0"
+          className="w-8 h-8 rounded-full flex items-center justify-center text-ink-faint hover:text-ink-soft hover:bg-ground transition-colors shrink-0"
         >
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
@@ -338,17 +330,17 @@ export function IngredientCard({ ingredient, expanded, onExpand, onChange, onRem
                   onClick={() => !isDisabled && selectMethod(opt.value)}
                   disabled={isDisabled}
                   title={isDisabled ? 'This ingredient is not eaten raw' : undefined}
-                  className={`flex items-center gap-2 px-2.5 py-2.5 rounded-xl transition-colors border-2 ${
+                  className={`flex items-center gap-2 max-[600px]:gap-1.5 px-2.5 max-[600px]:px-1.5 py-2.5 rounded-field transition-colors border-2 ${
                     isDisabled
-                      ? 'opacity-35 cursor-not-allowed bg-white text-stone-400 border-stone-100'
+                      ? 'opacity-35 cursor-not-allowed bg-card text-ink-faint border-line'
                       : isActive
-                        ? `${METHOD_ACTIVE_CLASS[opt.value]} text-white`
-                        : 'bg-white text-stone-700 border-stone-200 hover:border-stone-300 hover:text-stone-900'
+                        ? METHOD_ACTIVE_CLASS[opt.value]
+                        : 'bg-card text-ink border-line hover:border-line-strong'
                   }`}
                 >
                   <span className="text-base shrink-0">{opt.emoji}</span>
                   <span className="flex flex-col items-start leading-tight min-w-0 text-left">
-                    <span className="text-sm font-semibold">{opt.label}</span>
+                    <span className="text-sm max-[600px]:text-[13px] font-semibold">{opt.label}</span>
                     {opt.hint && <span className="text-[10px] font-normal opacity-70">{opt.hint}</span>}
                   </span>
                 </button>
@@ -361,12 +353,12 @@ export function IngredientCard({ ingredient, expanded, onExpand, onChange, onRem
               the default comes from the knowledge base, so it rarely needs a tap. */}
           {!isRaw && (
             <div className="flex items-center gap-2">
-              <span className="text-xs font-medium text-stone-500 shrink-0">Weighed:</span>
-              <div role="group" aria-label="Weighed before or after cooking" className="flex gap-1 rounded-full bg-stone-100 p-0.5">
+              <span className="text-xs font-medium text-ink-soft shrink-0">Weighed:</span>
+              <div role="group" aria-label="Weighed before or after cooking" className="flex gap-1 rounded-capsule bg-ground p-0.5">
                 {([
-                  { state: 'raw', label: 'Before cooking', emoji: '🌿', activeCls: 'bg-emerald-500 text-white shadow-sm' },
-                  { state: 'cooked', label: 'After cooking', emoji: '🍽️', activeCls: 'bg-orange-500 text-white shadow-sm' },
-                ] as { state: MeasuredState; label: string; emoji: string; activeCls: string }[]).map((opt) => {
+                  { state: 'raw', label: 'Before cooking', emoji: '🌿' },
+                  { state: 'cooked', label: 'After cooking', emoji: '🍽️' },
+                ] as { state: MeasuredState; label: string; emoji: string }[]).map((opt) => {
                   const active = ingredient.measuredState === opt.state
                   return (
                     <button
@@ -374,8 +366,8 @@ export function IngredientCard({ ingredient, expanded, onExpand, onChange, onRem
                       type="button"
                       onClick={() => changeMeasuredState(opt.state)}
                       aria-pressed={active}
-                      className={`flex items-center gap-1 rounded-full px-3 py-2 text-xs font-semibold transition-colors ${
-                        active ? opt.activeCls : 'text-stone-500 hover:text-stone-700'
+                      className={`flex items-center gap-1 rounded-capsule px-3 py-2 text-xs font-semibold transition-colors ${
+                        active ? 'bg-action text-on-action' : 'text-ink-soft hover:text-ink'
                       }`}
                     >
                       <span>{opt.emoji}</span>
@@ -407,7 +399,7 @@ export function IngredientCard({ ingredient, expanded, onExpand, onChange, onRem
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Report an inaccuracy on the food’s page (new tab)"
-                className="flex items-center gap-1.5 text-xs text-stone-400 hover:text-stone-600 transition-colors"
+                className="flex items-center gap-1.5 text-xs text-ink-faint hover:text-ink-soft transition-colors"
               >
                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3v1.5M3 21v-6m0 0l2.77-.693a9 9 0 016.208.682l.108.054a9 9 0 006.086.71l3.114-.732a48.524 48.524 0 01-.005-10.499l-3.11.732a9 9 0 01-6.085-.711l-.108-.054a9 9 0 00-6.208-.682L3 4.5M3 15V4.5" />

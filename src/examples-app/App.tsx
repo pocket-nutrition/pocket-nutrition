@@ -5,8 +5,8 @@ import { CategoryFilter } from './components/CategoryFilter'
 import { ExampleCard } from './components/ExampleCard'
 
 const GAP_KEY = [
-  { label: 'Within 15%', dot: 'bg-leaf' },
-  { label: 'Within 30%', dot: 'bg-carrot' },
+  { label: 'Within 15%', dot: 'bg-ok' },
+  { label: 'Within 30%', dot: 'bg-accent' },
   { label: 'More than 30%', dot: 'bg-bad' },
 ]
 
@@ -18,12 +18,12 @@ export default function App() {
 
   return (
     <div className="pn-examples text-ink">
-      <main className="max-w-(--site-max) mx-auto px-(--site-gutter) pt-16 pb-20">
-        <p className="text-xs font-semibold text-leaf uppercase tracking-[0.18em] mb-4">Prediction quality</p>
-        <h1 className="font-serif font-medium text-[clamp(2.4rem,4.6vw,3.4rem)] leading-[1.05] tracking-[-0.01em] max-w-[16ch] mb-5">
+      <main className="max-w-(--site-max) mx-auto px-(--site-gutter) max-[600px]:px-(--site-gutter-phone) pt-(--site-top) pb-(--site-bottom)">
+        <p className="pn-kicker">Prediction quality</p>
+        <h1 className="pn-title max-w-[16ch]">
           How well does Pocket Nutrition predict nutrition?
         </h1>
-        <p className="max-w-[58ch] text-[1.06rem] leading-relaxed text-ink-soft mb-6">
+        <p className="pn-lead">
           Each card sends a live request to the Nutrition API and compares its answer with reference
           values, mostly from Ciqual 2025. The collection grows as the model improves.
         </p>
@@ -52,7 +52,7 @@ export default function App() {
           </p>
           <a
             href="/calculator"
-            className="inline-flex items-center min-h-11 px-5 rounded-full border-[1.5px] border-leaf-deep text-leaf-deep font-semibold no-underline hover:bg-leaf/10 hover:text-leaf-deep"
+            className="inline-flex items-center min-h-11 px-5 rounded-capsule border-[1.5px] border-action text-action font-semibold no-underline hover:bg-wash-strong hover:text-action"
           >
             Try your own meal
           </a>

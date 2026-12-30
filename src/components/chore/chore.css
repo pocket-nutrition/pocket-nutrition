@@ -1,16 +1,15 @@
 /*
- * "Why Pocket Nutrition" (ChoreSection.tsx): the shortcuts that make logging fast, in three
- * tiers that shrink from the most to the least prominent, then a dark panel on the cooking math.
- * No boxes around the copy: rules and spacing carry the structure, only the small samples of the
- * app's interface sit on chips.
+ * "Why Pocket Nutrition" (ChoreSection.tsx): one line per promise with its shortcuts as chips,
+ * then the cooking math as three white cards in relief on a grey tile. No boxes around the copy:
+ * rules and spacing carry the structure. Roles of the design tokens only.
  * Margins sit two classes deep so they beat home.css's `.pn-home * { margin: 0 }` reset.
  */
 .chore {
   position: relative;
-  overflow: hidden;
   padding-top: var(--section-pad);
   padding-bottom: var(--section-pad);
-  background: var(--cream);
+  background: var(--page);
+  border-top: 1px solid var(--line);
 }
 
 .chore svg {
@@ -40,327 +39,165 @@
   font-size: clamp(2.4rem, 5vw, 4rem);
   line-height: 1.02;
   letter-spacing: -0.01em;
-  color: var(--ink);
+  color: var(--text);
   text-wrap: balance;
 }
 
 .chore h2 em {
   font-style: italic;
-  color: var(--carrot-deep);
+  color: var(--title-accent);
 }
 
 .chore .chore-lead {
   font-size: clamp(1.05rem, 1.6vw, 1.15rem);
   line-height: 1.65;
-  color: var(--ink-soft);
+  color: var(--text-soft);
   max-width: 46ch;
 }
 
 .chore-lead strong {
-  color: var(--ink);
+  color: var(--text);
   font-weight: 600;
 }
 
-.chore h3,
-.chore h4 {
+.chore h3 {
   font-family: var(--font-display);
   font-weight: 500;
-  color: var(--ink);
+  color: var(--text);
 }
 
-/* ---------- Three tiers of shortcuts ---------- */
-.chore .chore-tiers {
-  margin-top: clamp(2.5rem, 5vw, 3.5rem);
-  border-bottom: 1px solid var(--line);
+/* ---------- One line per promise, its shortcuts as chips ---------- */
+.chore .chore-rows {
+  margin: 2.75rem 0 var(--s7);
 }
 
-.chore-tier {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem 3rem;
-  padding: 2.5rem 0;
+.chore-row {
+  display: grid;
+  grid-template-columns: 20rem minmax(0, 1fr);
+  gap: var(--s5);
+  align-items: center;
+  padding: 1.9rem 0;
   border-top: 1px solid var(--line);
 }
 
-.chore-tier-head {
-  flex: 0 1 15rem;
-  min-width: 12.5rem;
+.chore-row:last-child {
+  border-bottom: 1px solid var(--line);
 }
 
-.chore .chore-step {
-  margin-bottom: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
-  color: var(--carrot-deep);
+.chore .chore-row-head h3 {
+  margin-bottom: 0.2rem;
+  font-size: 1.75rem;
+  line-height: 1.15;
 }
 
-.chore .chore-tier-head h3 {
-  margin-bottom: 0.5rem;
-  font-size: clamp(1.8rem, 3vw, 2.1rem);
-  line-height: 1.1;
+.chore-row-head p {
+  color: var(--text-soft);
 }
 
-.chore-tier-head p:last-child {
-  font-size: 0.95rem;
-  line-height: 1.5;
-  color: var(--ink-soft);
-  text-wrap: pretty;
-}
-
-/* Narrow enough minimum for the four "new meal" shortcuts to share one row on a laptop. */
-.chore .chore-features {
-  flex: 1 1 35rem;
-  min-width: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9.75rem, 1fr));
-  gap: 1.75rem 1.5rem;
+.chore .chore-row ul {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  width: 100%;
   padding: 0;
   list-style: none;
 }
 
-/* Phones keep two short "new meal" columns; the wider samples further down need the full width. */
-@media (max-width: 520px) {
-  .chore-tier.is-second .chore-features,
-  .chore-tier.is-third .chore-features {
-    grid-template-columns: 1fr;
-  }
-}
-
-.chore-feature {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.6rem;
-}
-
-.chore-feature-icon {
-  display: grid;
-  place-items: center;
-  width: var(--icon-size);
-  height: var(--icon-size);
-  border-radius: 50%;
-  background: var(--leaf-deep);
-  color: var(--paper);
-}
-
-.chore-feature-icon svg {
-  width: 46%;
-  height: 46%;
-  stroke-width: 1.8;
-}
-
-/* Each tier a step quieter than the one before. */
-.chore-tier.is-first {
-  --icon-size: 3.5rem;
-}
-
-.chore-tier.is-second {
-  --icon-size: 3rem;
-}
-
-.chore-tier.is-third {
-  --icon-size: 2.75rem;
-}
-
-.chore-tier.is-third .chore-feature-icon {
-  background: #fff;
-  color: var(--leaf-deep);
-}
-
-.chore-feature h4 {
-  font-size: 1.35rem;
-  line-height: 1.15;
-}
-
-.chore-tier.is-third .chore-feature h4 {
-  font-size: 1.25rem;
-}
-
-.chore-feature p {
-  font-size: 0.95rem;
-  line-height: 1.5;
-  color: var(--ink-soft);
-  text-wrap: pretty;
-}
-
-.chore-feature-link {
-  color: var(--leaf-deep);
-  font-size: 0.9rem;
-  font-weight: 600;
-  text-decoration: none;
-  border-bottom: 2px solid var(--carrot-soft);
-}
-
-.chore-feature-link:hover {
-  border-bottom-color: var(--carrot);
-}
-
-.chore-feature-link:focus-visible {
-  outline: 3px solid var(--carrot);
-  outline-offset: 2px;
-}
-
-/* ---------- Samples of the app's interface ---------- */
-.chore-sample {
+.chore-row li {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  min-height: 2.1rem;
-  padding: 0.3rem 0.75rem;
-  border-radius: 999px;
-  background: #fff;
-  box-shadow: 0 8px 18px -12px rgba(31, 61, 41, 0.5);
-  font-size: 0.82rem;
+  gap: 0.6rem;
+  padding: 0.45rem 1.1rem 0.45rem 0.45rem;
+  border-radius: var(--radius-pill);
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 18px -14px var(--float-shade);
+  font-size: 0.95rem;
   font-weight: 600;
-  color: var(--ink);
   white-space: nowrap;
 }
 
-.chore-sample em {
-  font-weight: 400;
-}
-
-.chore-sample picture {
-  display: block;
-  flex: none;
-  margin-left: -0.5rem;
-}
-
-.chore-sample img {
-  display: block;
-  width: 1.75rem;
-  max-width: none;
-  height: 1.75rem;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.chore-sample-arrow,
-.chore-sample-accent {
-  color: var(--carrot-deep);
-}
-
-.chore-sample-muted {
-  font-weight: 400;
-  color: var(--ink-soft);
-}
-
-.chore-sample-barcode {
-  width: 1.4rem;
-  height: 0.9rem;
-  background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 3px, var(--ink) 3px 4px, transparent 4px 6px);
-}
-
-.chore-sample-plus {
+.chore-chip-icon {
   display: grid;
   place-items: center;
-  width: 1.6rem;
-  height: 1.6rem;
-  margin-right: -0.5rem;
+  flex: none;
+  width: 2.2rem;
+  height: 2.2rem;
   border-radius: 50%;
-  background: var(--cream);
-  color: var(--leaf-deep);
-  font-size: 1.05rem;
-  line-height: 1;
+  background: var(--action);
+  color: var(--on-action);
 }
 
-.chore-segment {
-  display: inline-flex;
-  margin-right: -0.55rem;
-}
-
-.chore-segment span {
-  padding: 0.25rem 0.55rem;
-  border-radius: 999px;
-  font-weight: 500;
-  color: var(--ink-soft);
-}
-
-.chore-segment span.is-on {
-  background: var(--leaf-deep);
-  color: var(--paper);
-  font-weight: 600;
-}
-
-/* The portions sample is all segment, so it starts flush with the chip. */
-.chore-sample > .chore-segment:only-child {
-  margin-left: -0.55rem;
-}
-
-/* ---------- The cooking math ---------- */
-.chore .chore-cooking {
-  position: relative;
-  overflow: hidden;
-  margin-top: clamp(2.5rem, 5vw, 3.5rem);
-  padding: clamp(2rem, 4.5vw, 3.5rem);
-  border-radius: 24px;
-  background: radial-gradient(40rem 22rem at 100% 0%, rgba(224, 122, 47, 0.16), transparent 60%), var(--leaf-deep);
-  color: var(--paper);
-}
-
-/* Two classes deep to beat `.chore svg`; it sits in the corner so its drift stays behind the panel. */
-.chore .chore-cooking-steam {
-  position: absolute;
-  top: -2.5rem;
-  right: -3.5rem;
-  width: clamp(12rem, 24vw, 18rem);
-  height: auto;
-  stroke: rgba(250, 247, 240, 0.08);
-  stroke-width: 3;
-  pointer-events: none;
-}
-
-.chore-cooking-grid {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 2rem 3.5rem;
-  align-items: center;
+.chore-chip-icon svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  stroke-width: 1.8;
 }
 
 @media (max-width: 900px) {
-  .chore-cooking-grid {
+  .chore-row {
     grid-template-columns: 1fr;
+    gap: var(--s4);
+    padding: var(--s5) 0;
   }
+
+  .chore .chore-row ul {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+}
+
+/* ---------- The cooking math: before and after ---------- */
+.chore .chore-cooking {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  padding: clamp(2rem, 4.5vw, 3.5rem);
+  border-radius: var(--radius-tile);
+  background: var(--ground);
+}
+
+.chore-cooking-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--s5) 4rem;
+  align-items: end;
 }
 
 .chore .chore-cooking h3 {
   font-size: clamp(1.8rem, 3.4vw, 2.6rem);
   line-height: 1.08;
-  color: var(--paper);
   text-wrap: balance;
 }
 
 .chore-cooking h3 em {
   font-style: italic;
-  color: var(--carrot-soft);
+  color: var(--title-accent);
 }
 
-.chore .chore-cooking-grid p {
-  margin-top: 1rem;
+.chore-cooking-text {
   max-width: 44ch;
   font-size: 1.02rem;
   line-height: 1.65;
-  color: rgba(250, 247, 240, 0.82);
+  color: var(--text-soft);
 }
 
 .chore .chore-figures {
   display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s4);
+  margin-top: var(--s6);
   padding: 0;
   list-style: none;
 }
 
-/* Close to the copy, so a short drift. */
-.chore .chore-figures[data-speed] {
-  --amp: 32px;
-}
-
 .chore-figures li {
   display: grid;
-  gap: 0.15rem;
-  padding: 0.85rem 0;
-  border-top: 1px solid rgba(250, 247, 240, 0.18);
+  gap: var(--s3);
+  align-content: start;
+  padding: var(--s5);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--relief);
 }
 
 .chore-figures b {
@@ -371,30 +208,81 @@
 }
 
 .chore-arrow {
-  color: var(--carrot);
+  color: var(--accent);
 }
 
 .chore-figure-caption {
   font-size: 0.9rem;
-  color: rgba(250, 247, 240, 0.75);
+  color: var(--text-soft);
 }
 
-.chore .chore-cooking-grid .chore-source {
-  margin-top: 0.4rem;
+/* The raw and the cooked weight on one scale. */
+.chore .chore-bars {
+  display: grid;
+  gap: var(--s2);
+  margin-top: var(--s2);
+}
+
+.chore-bars span {
+  display: grid;
+  grid-template-columns: 3.4rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s3);
   font-size: 0.78rem;
-  color: rgba(250, 247, 240, 0.65);
+  color: var(--text-soft);
+}
+
+.chore-bars i {
+  display: block;
+  height: 0.7rem;
+  border-radius: var(--radius-pill);
+  background: var(--ok-soft);
+}
+
+.chore-bars i.is-after {
+  background: var(--ok);
+}
+
+/* The share of a vitamin that survives cooking. */
+.chore .chore-ring-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  margin-top: var(--s2);
+}
+
+.chore-ring {
+  position: relative;
+  flex: none;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 50%;
+  background: conic-gradient(var(--ok) calc(var(--chore-share) * 1%), var(--ok-soft) 0);
+}
+
+.chore-ring::before {
+  content: '';
+  position: absolute;
+  inset: 0.55rem;
+  border-radius: 50%;
+  background: var(--card);
+}
+
+.chore .chore-source {
+  margin-top: var(--s3);
+  font-size: 0.78rem;
+  color: var(--text-soft);
 }
 
 .chore .chore-cooking-foot {
-  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 1rem 2rem;
-  margin-top: 2rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid rgba(250, 247, 240, 0.16);
+  gap: var(--s4) var(--s6);
+  margin-top: var(--s6);
+  padding-top: var(--s5);
+  border-top: 1px solid var(--line);
 }
 
 .chore-punchline {
@@ -405,24 +293,39 @@
 
 .chore-punchline em {
   font-style: italic;
-  color: var(--carrot-soft);
+  color: var(--title-accent);
 }
 
 .chore-cooking-foot p:last-child {
   font-size: 0.92rem;
-  color: rgba(250, 247, 240, 0.8);
+  color: var(--text-soft);
 }
 
 .chore-cooking-foot a {
-  color: var(--paper);
+  color: var(--link);
   font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+  text-decoration: none;
+  border-bottom: 2px solid var(--highlight);
+}
+
+.chore-cooking-foot a:hover {
+  border-bottom-color: var(--accent);
 }
 
 .chore-cooking-foot a:focus-visible {
-  outline: 3px solid var(--carrot);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .chore-cooking-top,
+  .chore .chore-figures {
+    grid-template-columns: 1fr;
+  }
+
+  .chore .chore-cooking {
+    padding: var(--s5);
+  }
 }
 
 /* ---------- Bridge to the community section ---------- */
@@ -442,7 +345,7 @@
   max-width: 60ch;
   font-size: 1.05rem;
   line-height: 1.6;
-  color: var(--ink-soft);
+  color: var(--text-soft);
 }
 
 .chore-bridge p svg {
@@ -450,11 +353,38 @@
   width: 1.35rem;
   height: 1.35rem;
   margin-top: 0.2rem;
-  color: var(--carrot-deep);
+  color: var(--title-accent);
   stroke-width: 1.8;
 }
 
 .chore-bridge strong {
-  color: var(--ink);
+  color: var(--text);
   font-weight: 600;
+}
+
+/*
+ * Phone readability: what each figure measures is read at the body size, the bar labels a step
+ * up, and the link that closes the block stays on one line.
+ */
+@media (max-width: 600px) {
+  .chore-figure-caption {
+    font-size: 1rem;
+  }
+
+  .chore-bars span,
+  .chore .chore-source {
+    font-size: 0.875rem;
+  }
+
+  .chore-bars span {
+    grid-template-columns: 4rem minmax(0, 1fr);
+  }
+
+  .chore-cooking-foot p:last-child {
+    font-size: 1rem;
+  }
+
+  .chore-cooking-foot a {
+    white-space: nowrap;
+  }
 }

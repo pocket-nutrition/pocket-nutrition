@@ -10,61 +10,108 @@
  * its rules defined yet. Its actual rules live further down, scoped to the tool roots below;
  * putting them in this earlier layer (instead of unlayered CSS, which would beat every
  * Tailwind utility regardless of specificity) means any utility class an element does set
- * — `rounded-xl`, `px-4`, `bg-indigo-600`, ... — still wins normally.
+ * — `rounded-field`, `px-4`, `bg-action`, ... — still wins normally.
  */
 @layer pn-reset;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 
 /*
- * The tools wear the site's identity. `inline` makes the utilities read the brand tokens from
- * src/css/custom.css directly: bg-paper, text-ink, border-line, font-serif (the display serif)…
+ * The tools read the design roles (src/css/vendor/tokens.css) and nothing else. Tailwind's own
+ * palette, font stacks, radii and shadows are dropped, so a class such as bg-emerald-50 or
+ * rounded-2xl produces nothing: the only colours, faces, corners and reliefs a tool can name are
+ * the ones mapped below.
  */
-@theme inline {
-  --color-paper: var(--paper);
-  --color-cream: var(--cream);
-  --color-ink: var(--ink);
-  --color-ink-soft: var(--ink-soft);
-  --color-leaf: var(--leaf);
-  --color-leaf-deep: var(--leaf-deep);
-  --color-carrot: var(--carrot);
-  --color-carrot-soft: var(--carrot-soft);
-  --color-carrot-deep: var(--carrot-deep);
-  --color-line: var(--line);
-  --font-serif: var(--font-display);
+@theme {
+  --color-*: initial;
+  --font-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
 }
 
 /*
- * The calculator was ported with Tailwind's stone greys and indigo accent. Rather than rewrite
- * its classes, both palettes are redrawn here: stone becomes the site's warm paper-to-ink scale
- * and indigo its leaf green, so `bg-indigo-600` renders leaf-deep. Same lightness steps as
- * Tailwind's, so text that was readable stays readable.
+ * `inline` writes the role itself into each utility: bg-card is `background-color: var(--card)`,
+ * and no --color-card is declared. One trap: a key that has the very name of the role it reads
+ * (--font-mono: var(--font-mono)) is declared on the tool roots after all, as a loop that breaks
+ * the role for everything inside a tool. So no key below is the name of a token: the monospace
+ * face is font-code, the pill is rounded-capsule.
  */
-@theme {
-  --color-stone-50: #faf7f0;
-  --color-stone-100: #f3eee2;
-  --color-stone-200: #e6dfcf;
-  --color-stone-300: #d3cab7;
-  --color-stone-400: #9ba196;
-  --color-stone-500: #6f7a70;
-  --color-stone-600: #4a5a4e;
-  --color-stone-700: #3a473d;
-  --color-stone-800: #2a362d;
-  --color-stone-900: #1e2b22;
-  --color-stone-950: #141d17;
-  --color-indigo-50: #eef4ec;
-  --color-indigo-100: #e2ecdf;
-  --color-indigo-200: #c8dbc5;
-  --color-indigo-300: #a1c2a4;
-  --color-indigo-400: #6c9b78;
-  --color-indigo-500: #3e7a4e;
-  --color-indigo-600: #1f3d29;
-  --color-indigo-700: #17301f;
-  --color-indigo-800: #122618;
-  --color-indigo-900: #0d1c12;
-  --color-indigo-950: #08120b;
-  /* Gaps beyond 30% on the examples page. */
-  --color-bad: #a33a2a;
+@theme inline {
+  /* Grounds */
+  --color-page: var(--page);
+  --color-ground: var(--ground);
+  --color-card: var(--card);
+  --color-tint: var(--tint);
+  /* Text and rules */
+  --color-ink: var(--text);
+  --color-ink-soft: var(--text-soft);
+  --color-emphasis: var(--emphasis);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  /* Actions and the accent */
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-on-action: var(--on-action);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  /* The deep green surface */
+  --color-band: var(--band);
+  --color-on-band: var(--on-band);
+  --color-on-band-soft: var(--on-band-soft);
+  /* Status */
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-on-ok: var(--on-ok);
+  --color-warn-soft: var(--warn-soft);
+  --color-on-warn: var(--on-warn);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-on-bad: var(--on-bad);
+  /* Cooking states */
+  --color-cook-raw: var(--cook-raw);
+  --color-on-cook-raw: var(--on-cook-raw);
+  --color-cook-boiled: var(--cook-boiled);
+  --color-on-cook-boiled: var(--on-cook-boiled);
+  --color-cook-steamed: var(--cook-steamed);
+  --color-on-cook-steamed: var(--on-cook-steamed);
+  --color-cook-grilled: var(--cook-grilled);
+  --color-on-cook-grilled: var(--on-cook-grilled);
+  --color-cook-roasted: var(--cook-roasted);
+  --color-on-cook-roasted: var(--on-cook-roasted);
+  --color-cook-fried: var(--cook-fried);
+  --color-on-cook-fried: var(--on-cook-fried);
+  /* Washes, the focus pair and the layer behind a dialog */
+  --color-wash: var(--wash);
+  --color-wash-strong: var(--wash-strong);
+  --color-glow: var(--glow);
+  --color-scrim: var(--scrim);
+  --color-focus-ring: var(--focus-ring);
+  --color-focus-band: var(--focus-band);
+
+  /*
+   * Three values the tools need and the design system has no role for, each mixed from roles:
+   * a quiet surface between the page and the grey ground (a pressed row, a read-only box),
+   * a third, fainter step of text (units, counts, a line of metadata), and
+   * the colour of a glyph that only decorates (a drag handle, a chevron): the strong rule.
+   */
+  --color-ground-soft: color-mix(in srgb, var(--ground) 55%, var(--page));
+  --color-ink-faint: color-mix(in srgb, var(--text-soft) 55%, var(--page));
+  --color-ink-ghost: var(--line-strong);
+
+  /* Type */
+  --font-serif: var(--font-display);
+  --font-sans: var(--font-body);
+  --font-code: var(--font-mono);
+
+  /* Shape: a card, a control inside a card, a small tag, a pill. */
+  --radius-card: var(--radius);
+  --radius-field: var(--radius-sm);
+  --radius-chip: var(--radius-xs);
+  --radius-capsule: var(--radius-pill);
+
+  /* Relief: a card that lifts on a white page, a layer above the page. */
+  --shadow-card: var(--relief-float);
+  --shadow-popover: var(--shadow-dialog);
 }
 
 @utility no-scrollbar {

@@ -8,14 +8,14 @@ interface Props {
   example: ShowcaseExample
 }
 
-// Same colours as the Food Dataset's badges for the matching food groups and states.
+// The shared badge. A cooking state wears its colour; a kind of example stays neutral grey.
 const CATEGORY_CHIP: Record<Category, { label: string; classes: string }> = {
-  raw: { label: 'Raw', classes: 'bg-cream text-ink-soft' },
-  cooked: { label: 'Cooked', classes: 'bg-carrot-soft text-[#8a4a17]' },
-  dish: { label: 'Dish', classes: 'bg-[#f2e9d0] text-[#6e5518]' },
-  vegetable: { label: 'Vegetable', classes: 'bg-[#e2ecdf] text-leaf-deep' },
-  wine_spirit: { label: 'Wine & spirits', classes: 'bg-[#ecdfe7] text-[#55304a]' },
-  industrial: { label: 'Packaged', classes: 'bg-[#dde9ec] text-[#274b58]' },
+  raw: { label: 'Raw', classes: 'pn-badge pn-state-raw' },
+  cooked: { label: 'Cooked', classes: 'pn-badge pn-state-cooked' },
+  dish: { label: 'Dish', classes: 'pn-badge' },
+  vegetable: { label: 'Vegetable', classes: 'pn-badge' },
+  wine_spirit: { label: 'Wine & spirits', classes: 'pn-badge' },
+  industrial: { label: 'Packaged', classes: 'pn-badge' },
 }
 
 const SOURCE_LABEL: Record<NutritionResponse['source'], string> = {
@@ -29,7 +29,7 @@ function SkeletonRows() {
   return (
     <div className="space-y-2 animate-pulse">
       {[...Array(4)].map((_, i) => (
-        <div key={i} className="h-8 bg-cream rounded" />
+        <div key={i} className="h-8 bg-ground rounded-chip" />
       ))}
     </div>
   )
@@ -45,13 +45,13 @@ export function ExampleCard({ example }: Props) {
   const primarySource = data?.[0]?.source
 
   return (
-    <article className="bg-white rounded-[18px] border border-line flex flex-col overflow-hidden transition-shadow duration-200 hover:shadow-[0_14px_30px_-22px_rgba(31,61,41,0.45)]">
+    <article className="bg-card rounded-card border border-line flex flex-col overflow-hidden transition-shadow duration-200 hover:shadow-card">
       <div className="px-5 pt-5 pb-3.5 flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h2 className="font-serif font-medium text-[1.3rem] leading-tight">{example.title}</h2>
           <p className="mt-1 text-[0.81rem] text-ink-soft">{example.description}</p>
         </div>
-        <span className={`flex-none px-2.5 py-0.5 rounded-full text-xs font-semibold ${chip.classes}`}>
+        <span className={chip.classes}>
           {chip.label}
         </span>
       </div>
@@ -60,7 +60,7 @@ export function ExampleCard({ example }: Props) {
         {loading && <SkeletonRows />}
 
         {error && (
-          <p className="text-[0.81rem] text-bad bg-bad/10 rounded-lg p-3">
+          <p className="pn-notice pn-notice-bad">
             Couldn’t reach the Nutrition API right now. Try again in a moment.
           </p>
         )}
@@ -74,14 +74,14 @@ export function ExampleCard({ example }: Props) {
         )}
 
         {data && !allAvailable && (
-          <p className="text-[0.81rem] text-[#8a4a17] bg-carrot-soft/60 rounded-lg p-3">
+          <p className="pn-notice pn-notice-warn">
             No prediction yet: the model doesn’t know this food well enough.
           </p>
         )}
       </div>
 
       {data && allAvailable && (
-        <div className="px-5 py-3 border-t border-line bg-paper flex items-center justify-between gap-2 flex-wrap text-[0.78rem]">
+        <div className="px-5 py-3 border-t border-line bg-page flex items-center justify-between gap-2 flex-wrap text-[0.78rem]">
           <AccuracyBadge predicted={data} reference={example.reference} />
           <span className="text-ink-soft">
             {primarySource && SOURCE_LABEL[primarySource]}
@@ -96,13 +96,13 @@ export function ExampleCard({ example }: Props) {
             type="button"
             aria-expanded={showRequest}
             onClick={() => setShowRequest((v) => !v)}
-            className="w-full px-5 py-2.5 flex items-center gap-1.5 text-[0.81rem] font-semibold text-leaf-deep cursor-pointer hover:bg-paper transition-colors"
+            className="w-full px-5 py-2.5 flex items-center gap-1.5 text-[0.81rem] font-semibold text-action cursor-pointer hover:bg-wash transition-colors"
           >
             {showRequest ? 'Hide the request' : 'View the request'}
             <span aria-hidden="true">{showRequest ? '↑' : '→'}</span>
           </button>
           {showRequest && (
-            <pre className="mx-5 mb-4 p-3 bg-ink text-paper/85 text-[11px] font-mono leading-relaxed rounded-lg overflow-x-auto">
+            <pre className="mx-5 mb-4 p-3 bg-band text-on-band-soft text-[11px] font-code leading-relaxed rounded-field overflow-x-auto">
               {JSON.stringify(example.request, null, 2)}
             </pre>
           )}

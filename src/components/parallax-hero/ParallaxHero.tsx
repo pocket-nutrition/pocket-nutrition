@@ -2,40 +2,18 @@ import React, {useRef} from 'react';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import useParallax from '../parallax/useParallax';
 import '../parallax/parallax.css';
+import {AppPhone, DaySummary, TodayScreen} from '../app-phone/AppPhone';
 import './parallax-hero.css';
 
-type Tool = 'scan' | 'photo' | 'voice';
-
-/** Filled icons on a 24-unit grid, shared by the search field and the labels around the phone. */
-const TOOL_ICONS: Record<Tool, string> = {
-  scan: 'M3 5h2v14H3zm4 0h1v14H7zm3 0h2v14h-2zm4 0h1v14h-1zm3 0h1v14h-1zm3 0h1v14h-1z',
-  photo:
-    'M9 4 7.2 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.2L15 4H9zm3 4.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',
-  voice:
-    'M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z',
-};
-
-/** One label per way to log a meal, in the order the scene places them. */
-const FEATURES: Array<[tool: Tool, label: string, detail: string]> = [
-  ['photo', 'Plate photo', 'the dish is recognised'],
-  ['scan', 'Barcode scanner', 'for packaged food'],
-  ['voice', 'Voice dictation', 'say what you ate'],
-];
-
-function ToolIcon({tool}: {tool: Tool}) {
-  return (
-    <span className={`parallax-hero-tool is-${tool}`}>
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d={TOOL_ICONS[tool]} />
-      </svg>
-    </span>
-  );
-}
+/** Camera icon, filled, on a 24-unit grid: the plate photo, one of the ways to log a meal. */
+const PHOTO_ICON =
+  'M9 4 7.2 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.2L15 4H9zm3 4.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z';
 
 /**
- * Homepage hero: the pitch on the left, a layered phone scene on the right. Each scene layer
- * declares its scroll speed in data-speed (0.5 and 0.8 drift behind, 1.5 and 2 pass in
- * front); the copy column never moves.
+ * Homepage hero: the pitch on the left, a layered scene on the right. The photographed dish is in
+ * full view; the phone, on its left, shows today's app interface (AppPhone.tsx) and the day
+ * summary card sits on the plate. Each scene layer declares its scroll speed in data-speed (0.5
+ * and 0.8 drift behind, 1.5 and 2 pass in front); the copy column never moves.
  */
 export default function ParallaxHero() {
   const heroRef = useRef<HTMLElement>(null);
@@ -69,7 +47,7 @@ export default function ParallaxHero() {
         <div
           className="parallax-hero-scene"
           role="img"
-          aria-label="The Pocket Nutrition journal on a phone, in front of a photographed plate of grilled chicken, rice and peppers. Breakfast logged with the barcode scanner and lunch from a plate photo add up to 1,032 kcal today, with 13 vitamins and minerals tracked. Plate photo, barcode scanner and voice dictation are the three ways to log a meal.">
+          aria-label="The Pocket Nutrition app on a phone, beside a photographed plate of grilled chicken, rice and peppers. Its Today screen lists breakfast at 420 kcal and lunch at 612 kcal, the foods of the plate. A day summary card shows 1,032 of 2,100 kcal, 1,068 left, with protein, carbs and fat. A label says the dish is recognised from a plate photo.">
           <div className="parallax-hero-layer" data-speed="0.5">
             <div className="parallax-hero-plate">
               <picture>
@@ -84,70 +62,25 @@ export default function ParallaxHero() {
             <span className="parallax-hero-leaf is-low" />
           </div>
           <div className="parallax-hero-layer" data-speed="1.5">
-            <div className="parallax-hero-phone">
-              <div className="parallax-hero-screen">
-                <div className="parallax-hero-status">
-                  <span>19:42</span>
-                  <span>100%</span>
-                </div>
-                <p className="parallax-hero-title">My journal</p>
-                <p className="parallax-hero-day">Tuesday</p>
-                <div className="parallax-hero-meal">
-                  <span>
-                    Breakfast<small>via barcode</small>
-                  </span>
-                  <b>420 kcal</b>
-                </div>
-                <div className="parallax-hero-meal">
-                  <span>
-                    Lunch<small>via photo</small>
-                  </span>
-                  <b>612 kcal</b>
-                </div>
-                <div className="parallax-hero-meal is-empty">
-                  <span>Dinner</span>
-                  <b>·</b>
-                </div>
-                <div className="parallax-hero-search">
-                  <span>Search…</span>
-                  <span className="parallax-hero-tools">
-                    <ToolIcon tool="scan" />
-                    <ToolIcon tool="photo" />
-                    <ToolIcon tool="voice" />
-                  </span>
-                </div>
-              </div>
-            </div>
-            <div className="parallax-hero-card">
-              <p className="parallax-hero-card-label">Today</p>
-              <p className="parallax-hero-card-value">1,032 kcal</p>
-              <div className="parallax-hero-bars">
-                <div className="parallax-hero-bar is-protein">
-                  <span>Protein</span>
-                  <i />
-                </div>
-                <div className="parallax-hero-bar is-carbs">
-                  <span>Carbs</span>
-                  <i />
-                </div>
-                <div className="parallax-hero-bar is-fat">
-                  <span>Fat</span>
-                  <i />
-                </div>
-              </div>
-              <p className="parallax-hero-card-extra">+ 13 vitamins &amp; minerals</p>
+            <AppPhone className="parallax-hero-phone">
+              <TodayScreen />
+            </AppPhone>
+            <div className="app-float parallax-hero-summary">
+              <DaySummary />
             </div>
           </div>
           <div className="parallax-hero-layer" data-speed="2">
-            {FEATURES.map(([tool, label, detail]) => (
-              <p className={`parallax-hero-feature is-${tool}`} key={tool}>
-                <ToolIcon tool={tool} />
-                <span>
-                  {label}
-                  <small>{detail}</small>
-                </span>
-              </p>
-            ))}
+            <p className="parallax-hero-feature">
+              <span className="parallax-hero-tool">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d={PHOTO_ICON} />
+                </svg>
+              </span>
+              <span>
+                Plate photo
+                <small>the dish is recognised</small>
+              </span>
+            </p>
           </div>
         </div>
       </div>

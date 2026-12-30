@@ -5,6 +5,7 @@ import SiteNav from '../components/site-nav/SiteNav';
 import SiteFooter from '../components/site-footer/SiteFooter';
 import ParallaxHero from '../components/parallax-hero/ParallaxHero';
 import ChoreSection from '../components/chore/ChoreSection';
+import GetApps from '../components/get-apps/GetApps';
 import SecurityGalaxy from '../components/security-galaxy/SecurityGalaxy';
 import CommunitySection from '../components/community/CommunitySection';
 import DataSources from '../components/data-sources/DataSources';
@@ -33,6 +34,7 @@ export default function Home() {
       <main className="pn-home site-page-main">
         <ParallaxHero />
         <ChoreSection />
+        <GetApps />
         <SecurityGalaxy />
         <CommunitySection />
         <DataSources />

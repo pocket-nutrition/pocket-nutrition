@@ -112,13 +112,31 @@ The website, [pocketnutrition.org](https://pocketnutrition.org), built with [Doc
 | `src/pages/` | One file per page: homepage, calculator, examples, privacy policy |
 | `src/components/` | The homepage sections, and the header and footer every Pocket Nutrition site shares |
 | `src/sandbox-app/`, `src/examples-app/` | The calculator and the examples (React and Tailwind) |
+| `src/css/vendor/` | The design system's tokens and shared blocks, copied from the design repository: never edited by hand |
 | `static/self-hosting/` | The Docker Compose file and settings example for running the platform yourself |
 
 ```bash
 npm ci
 npm start        # http://localhost:3000
-npm run build    # fails on broken internal links
+npm run build    # runs the tests first; fails on broken internal links
+npm test         # the vendored design files are untouched, and no colour is written outside them
 ```
+
+### Colours, type and shared blocks
+
+Every colour, shadow, font and radius comes from the design system: `src/css/vendor/tokens.css` (the
+palette, then the roles that say what each value is for) and `src/css/vendor/blocks.css` (badge, notice,
+page head, filter, search field, bar, total, error page). Stylesheets and components read **roles only**
+(`var(--action)`, `var(--text-soft)`), never a colour and never a palette name. A value the site needs and
+the design system has no role for is declared once, in the "Site roles" block of `src/css/custom.css`, as an
+expression of roles.
+
+```bash
+npm run sync:design      # copy the two files from a clone of the design repository (PN_DESIGN_DIR, or ../pocket-nutrition-design)
+npm run check:design     # list every colour, font or palette name written outside the tokens
+```
+
+To change a colour, change it in the design repository, then run the sync: every page follows.
 
 ## License
 

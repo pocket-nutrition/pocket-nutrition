@@ -1,0 +1,130 @@
+/*
+ * "Get the apps" (GetApps.tsx): a split, the phone in front of the dish on the left, one row per
+ * platform on the right. Roles of the design tokens only; the phone is src/components/app-phone.
+ * Margins sit two classes deep so they beat home.css's `.pn-home * { margin: 0 }` reset.
+ */
+.get-apps {
+  position: relative;
+  padding-top: var(--section-pad);
+  padding-bottom: var(--section-pad);
+  background: var(--page);
+  border-top: 1px solid var(--line);
+}
+
+.get-apps-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 4.5rem;
+  align-items: center;
+}
+
+/* ---------- The picture: every size in cqw, so it scales as one piece ---------- */
+.get-apps .get-apps-visual {
+  position: relative;
+  width: min(100%, 30rem);
+  aspect-ratio: 1 / 1.08;
+  margin-inline: auto;
+  container-type: inline-size;
+}
+
+.get-apps-plate {
+  position: absolute;
+  left: -4%;
+  top: 12%;
+  width: 86%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1.8cqw solid var(--card);
+  background: var(--tint);
+  box-shadow:
+    0 5cqw 9cqw -5cqw var(--float-shade),
+    0 0 0 1px var(--line);
+}
+
+.get-apps-plate picture,
+.get-apps-plate img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.get-apps-plate img {
+  object-fit: cover;
+}
+
+/* Two classes deep: the phone module sets its own position for its inner pieces. */
+.get-apps-visual > .get-apps-phone {
+  --phone-width: 47;
+  position: absolute;
+  left: 42%;
+  top: 3%;
+  font-size: calc(var(--phone-width) * 1cqw / 27.6);
+}
+
+/* ---------- One row per platform ---------- */
+.get-apps .get-apps-lead {
+  margin-top: var(--s4);
+}
+
+.get-apps .get-apps-rows {
+  margin-top: var(--s6);
+  border-bottom: 1px solid var(--line);
+}
+
+.get-apps-row {
+  display: grid;
+  gap: var(--s3);
+  padding: var(--s5) 0;
+  border-top: 1px solid var(--line);
+}
+
+.get-apps-row header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+
+.get-apps-row h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.6rem;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.get-apps-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.get-apps-text {
+  max-width: 34rem;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+
+.get-apps-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  padding-top: var(--s2);
+}
+
+@media (max-width: 900px) {
+  .get-apps-split {
+    grid-template-columns: 1fr;
+    gap: var(--s6);
+  }
+
+  .get-apps-plate {
+    left: 0;
+  }
+
+  .get-apps-visual > .get-apps-phone {
+    left: 46%;
+  }
+}

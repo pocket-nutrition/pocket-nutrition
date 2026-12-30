@@ -2,9 +2,11 @@ import type { MealIngredient } from '../ingredient-card/IngredientCard'
 import type { NutritionalProfileResponse } from '../../types/api'
 import { minimumText, nutrientSum, UNKNOWN } from '../../lib/nutrientSum'
 
+// One colour per ingredient, in the order of the meal. The design system has no chart series:
+// the first four are the two greens and the two carrots, the next four are the darkest roles left.
 const INGREDIENT_COLORS = [
-  '#6366f1', '#10b981', '#f59e0b', '#ef4444',
-  '#8b5cf6', '#f97316', '#0ea5e9', '#ec4899',
+  'var(--action)', 'var(--ok)', 'var(--accent)', 'var(--accent-text)',
+  'var(--on-sea)', 'var(--warn)', 'var(--on-plum)', 'var(--text-soft)',
 ]
 
 interface NutrientRow {
@@ -34,11 +36,11 @@ export function NutritionPreview({ ingredients, nutrition, loading, hoveredId }:
   const hasData = nutrition && nutrition.length > 0
 
   return (
-    <div className="mt-2 bg-white border border-stone-200 rounded-2xl p-4 shadow-sm">
+    <div className="mt-2 bg-card border border-line rounded-card p-4">
       <div className="flex items-center justify-between mb-3">
-        <p className="text-xs font-semibold text-stone-500 uppercase tracking-wide">Nutrition preview</p>
+        <p className="text-xs font-semibold text-ink-soft uppercase tracking-wide">Nutrition preview</p>
         {loading && (
-          <svg className="w-3.5 h-3.5 animate-spin text-indigo-400" fill="none" viewBox="0 0 24 24">
+          <svg className="w-3.5 h-3.5 animate-spin text-emphasis" fill="none" viewBox="0 0 24 24">
             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z" />
           </svg>
@@ -49,8 +51,8 @@ export function NutritionPreview({ ingredients, nutrition, loading, hoveredId }:
         <div className="space-y-2.5">
           {NUTRIENT_ROWS.map((row) => (
             <div key={row.key} className="flex items-center gap-2">
-              <span className="w-24 text-xs text-stone-400 shrink-0">{row.label}</span>
-              <div className="flex-1 h-3 bg-stone-100 rounded-full animate-pulse" />
+              <span className="w-24 text-xs text-ink-faint shrink-0">{row.label}</span>
+              <div className="pn-bar flex-1 animate-pulse" />
             </div>
           ))}
         </div>
@@ -66,8 +68,8 @@ export function NutritionPreview({ ingredients, nutrition, loading, hoveredId }:
 
               return (
                 <div key={row.key} className="flex items-center gap-2">
-                  <span className="w-24 text-xs text-stone-500 shrink-0">{row.label}</span>
-                  <div className="flex-1 h-3 rounded-full overflow-hidden bg-stone-100 flex">
+                  <span className="w-24 text-xs text-ink-soft shrink-0">{row.label}</span>
+                  <div className="pn-bar flex-1">
                     {nutrition.map((n, idx) => {
                       const v = typeof n[row.key] === 'number' ? (n[row.key] as number) : 0
                       if (!n.available || v <= 0 || total === 0) return null
@@ -78,17 +80,19 @@ export function NutritionPreview({ ingredients, nutrition, loading, hoveredId }:
                       return (
                         <div
                           key={idx}
+                          className="pn-bar-seg"
                           style={{
-                            width: `${pct}%`,
+                            // The share of the track left once the gaps between segments are taken.
+                            flex: `${pct} 1 0%`,
                             backgroundColor: color,
                             opacity: dimmed ? 0.15 : 1,
-                            transition: 'opacity 150ms',
+                            transition: 'opacity var(--duration-fast)',
                           }}
                         />
                       )
                     })}
                   </div>
-                  <span className="w-20 whitespace-nowrap text-right text-xs font-semibold text-stone-600 tabular-nums shrink-0">
+                  <span className="pn-value w-20 whitespace-nowrap text-right text-xs shrink-0">
                     {sum.total === null ? UNKNOWN : minimumText(`${total % 1 === 0 ? total : total.toFixed(1)} ${row.unit}`, sum.minimum)}
                   </span>
                 </div>
@@ -105,13 +109,13 @@ export function NutritionPreview({ ingredients, nutrition, loading, hoveredId }:
                 <div
                   key={ing.id}
                   className="flex items-center gap-1.5"
-                  style={{ opacity: dimmed ? 0.3 : 1, transition: 'opacity 150ms' }}
+                  style={{ opacity: dimmed ? 0.3 : 1, transition: 'opacity var(--duration-fast)' }}
                 >
                   <span
                     className="w-2 h-2 rounded-full shrink-0"
                     style={{ backgroundColor: color }}
                   />
-                  <span className="text-xs text-stone-500 truncate max-w-24">{ing.label}</span>
+                  <span className="text-xs text-ink-soft truncate max-w-24">{ing.label}</span>
                 </div>
               )
             })}

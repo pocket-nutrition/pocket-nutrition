@@ -56,7 +56,7 @@ export function IngredientInfoPanel({ ingredient, result, onClose }: IngredientI
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 p-0 sm:p-4"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-scrim p-0 sm:p-4"
       onClick={onClose}
     >
       <div
@@ -65,36 +65,36 @@ export function IngredientInfoPanel({ ingredient, result, onClose }: IngredientI
         aria-modal="true"
         aria-labelledby={`${uid}-title`}
         tabIndex={-1}
-        className="bg-white w-full sm:max-w-md max-h-[90vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl p-5 flex flex-col gap-4 outline-none"
+        className="bg-card w-full sm:max-w-md max-h-[90vh] overflow-y-auto rounded-t-card sm:rounded-card p-5 flex flex-col gap-4 outline-none"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h2 id={`${uid}-title`} className="text-base font-semibold text-stone-800">
+            <h2 id={`${uid}-title`} className="font-sans text-base font-semibold text-ink">
               {result.name}
             </h2>
-            <p className="text-xs text-stone-400">{subtitle}</p>
+            <p className="text-xs text-ink-faint">{subtitle}</p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="shrink-0 text-stone-400 hover:text-stone-700 text-2xl leading-none"
+            className="shrink-0 text-ink-faint hover:text-ink text-2xl leading-none"
           >
             ×
           </button>
         </div>
 
         {/* Current known values */}
-        <div className="bg-stone-50 rounded-xl p-3 text-xs text-stone-600 grid grid-cols-2 gap-y-1 gap-x-3">
+        <div className="bg-ground-soft rounded-field p-3 text-xs text-ink-soft grid grid-cols-2 gap-y-1 gap-x-3">
           {ingredient && (
             <>
-              <span className="text-stone-400">Reference weight</span>
+              <span className="text-ink-faint">Reference weight</span>
               <span>{roundHalfUp(portionWeight(ingredient, 1))} g</span>
-              <span className="text-stone-400">Display unit</span>
+              <span className="text-ink-faint">Display unit</span>
               <span>{ingredient.displayUnit}</span>
-              <span className="text-stone-400">Units</span>
+              <span className="text-ink-faint">Units</span>
               <span>
                 {ingredient.servingUnits.length
                   ? ingredient.servingUnits.map((u) => unitLabel(u)).join(', ')
@@ -104,7 +104,7 @@ export function IngredientInfoPanel({ ingredient, result, onClose }: IngredientI
           )}
           {result.available && (
             <>
-              <span className="text-stone-400">Energy</span>
+              <span className="text-ink-faint">Energy</span>
               <span>{sumText(nutrientSum([result.energyKcal]), 'kcal')}</span>
             </>
           )}
@@ -112,12 +112,12 @@ export function IngredientInfoPanel({ ingredient, result, onClose }: IngredientI
 
         {report && (
           <div className="flex flex-col gap-2">
-            <p className="text-xs text-stone-500">Does a value look wrong? Report it on the page of this food.</p>
+            <p className="text-xs text-ink-soft">Does a value look wrong? Report it on the page of this food.</p>
             <a
               href={report}
               target="_blank"
               rel="noreferrer"
-              className="rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-sm font-medium text-center py-2.5 transition-colors"
+              className="rounded-capsule bg-action hover:bg-action-hover text-on-action text-sm font-medium text-center py-2.5 transition-colors"
             >
               Open the food’s page ↗
             </a>

@@ -1,0 +1,379 @@
+/*
+ * Today's app interface in HTML (AppPhone.tsx): header band, meal cards, day summary, tab bar.
+ * Roles of the design tokens only: the phone wears the apps' look (deep green band, grey ground,
+ * white cards in relief). Sizes are in em: 1em = 10px on a 276px wide phone, so a module scales
+ * with the font-size of its container (.app-phone, or .app-float for a module shown alone).
+ * To keep the scale exact, a font-size is only set on the element that carries the text.
+ */
+.app-phone,
+.app-float {
+  font-size: 10px;
+  font-family: var(--font-body);
+  color: var(--text);
+  line-height: 1.25;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+.app-phone *,
+.app-float * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+.app-phone svg,
+.app-float svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- The phone: a dark bezel, a grey ground ---------- */
+.app-phone {
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  width: 27.6em;
+  aspect-ratio: 276 / 598;
+  padding: 0.65em;
+  border-radius: 4.5em;
+  background: var(--text);
+  box-shadow: 0 2.6em 4.4em -2.2em color-mix(in srgb, var(--band) 60%, transparent);
+}
+.app-screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 3.9em;
+  overflow: hidden;
+  background: var(--ground);
+}
+.app-home {
+  position: absolute;
+  z-index: 5;
+  bottom: 0.55em;
+  left: 50%;
+  width: 9.6em;
+  height: 0.4em;
+  margin-left: -4.8em;
+  border-radius: 0.2em;
+  background: var(--text);
+}
+
+/* ---------- Header band: deep green behind the status bar, the icons and the title ---------- */
+.app-top {
+  flex: none;
+  padding-bottom: 1.5em;
+  background: var(--band);
+  color: var(--on-band);
+}
+.app-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5em 2.3em 0.5em 2.6em;
+}
+.app-status b {
+  font-size: 1.4em;
+  font-weight: 600;
+}
+.app-status svg {
+  width: 3.6em;
+  height: 1.3em;
+  stroke: none;
+  fill: currentColor;
+}
+.app-top-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.3em 1.2em 0;
+}
+.app-round {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3.2em;
+  height: 3.2em;
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--text);
+}
+.app-round svg {
+  width: 1.7em;
+  height: 1.7em;
+}
+.app-title {
+  margin-top: 0.1em;
+  padding: 0 0.5em;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 2.5em;
+  line-height: 1.1;
+}
+.app-sub {
+  margin-top: 0.2em;
+  padding: 0 1.25em;
+  font-size: 1.02em;
+  color: var(--on-band-soft);
+}
+.app-kcal {
+  margin-top: 0.9em;
+  padding: 0 1.15em;
+  font-size: 1.1em;
+  font-weight: 700;
+}
+.app-kcal b {
+  margin-right: 0.25em;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.35em;
+}
+.app-navrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.3em 1.1em 0;
+}
+.app-navtitle {
+  font-size: 1.2em;
+  font-weight: 700;
+}
+
+/* ---------- Ground ---------- */
+.app-body {
+  flex: 1;
+  min-height: 0;
+  padding: 0 1em;
+}
+.app-label {
+  margin: 1.5em 0.6em 0;
+  font-size: 0.8em;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+/* ---------- White cards in relief ---------- */
+.app-card {
+  margin-top: 0.7em;
+  border-radius: 1.2em;
+  overflow: hidden;
+  background: var(--card);
+  box-shadow: var(--relief);
+}
+.app-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8em;
+  padding: 0.72em 1.2em;
+  border-top: 1px solid var(--line);
+}
+.app-row:first-child {
+  border-top: 0;
+}
+.app-row-name {
+  display: block;
+  font-size: 1.12em;
+  font-weight: 600;
+}
+.app-row-detail {
+  display: block;
+  margin-top: 0.15em;
+  font-size: 0.9em;
+  color: var(--text-soft);
+}
+.app-num {
+  font-size: 1.08em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.app-empty {
+  padding: 0.85em 1.1em;
+  font-size: 1.1em;
+  color: var(--text-soft);
+}
+
+/* ---------- A meal on Today ---------- */
+.app-meal {
+  margin-top: 1.2em;
+}
+.app-meal-head {
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  padding: 0 0.5em;
+}
+.app-meal-name {
+  flex: 1;
+  font-size: 1.3em;
+  font-weight: 700;
+}
+.app-meal-kcal {
+  font-size: 1.1em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.app-plus {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.1em;
+  height: 2.1em;
+  border-radius: 50%;
+  background: var(--action);
+  color: var(--on-action);
+}
+.app-plus svg {
+  width: 1.1em;
+  height: 1.1em;
+  stroke-width: 2.2;
+}
+.app-dots {
+  flex: none;
+  width: 1.8em;
+  height: 1.8em;
+  color: var(--text);
+}
+.app-dots svg {
+  width: 100%;
+  height: 100%;
+  stroke: none;
+  fill: currentColor;
+}
+.app-macros {
+  margin-top: 0.2em;
+  padding: 0 0.65em;
+  font-size: 0.8em;
+  color: var(--text-soft);
+}
+
+/* ---------- Day summary: ring and bars ---------- */
+.app-summary {
+  display: flex;
+  align-items: center;
+  gap: 1.2em;
+  padding: 1.1em 1.2em;
+}
+.app-ring {
+  --app-ring: 50;
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 7em;
+  height: 7em;
+  border-radius: 50%;
+  background: conic-gradient(var(--ok) calc(var(--app-ring) * 1%), var(--ok-soft) 0);
+}
+.app-ring::before {
+  content: '';
+  position: absolute;
+  inset: 0.75em;
+  border-radius: 50%;
+  background: var(--card);
+}
+.app-ring > span {
+  position: relative;
+  text-align: center;
+}
+.app-ring b {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.85em;
+  line-height: 1;
+}
+.app-ring small {
+  display: block;
+  margin-top: 0.2em;
+  font-size: 0.8em;
+  color: var(--text-soft);
+}
+.app-summary-main {
+  flex: 1;
+  min-width: 0;
+}
+.app-summary-kcal {
+  font-size: 0.95em;
+  color: var(--text-soft);
+}
+.app-summary-kcal b {
+  margin-right: 0.15em;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.7em;
+  color: var(--text);
+}
+.app-bar {
+  margin-top: 0.55em;
+}
+.app-bar-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.86em;
+}
+.app-bar-line b {
+  font-weight: 700;
+}
+.app-bar-track {
+  height: 0.36em;
+  margin-top: 0.28em;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  background: var(--ok-soft);
+}
+.app-bar-track i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ok);
+}
+
+/* ---------- Tab bar ---------- */
+.app-tabbar {
+  position: absolute;
+  z-index: 4;
+  left: 1.5em;
+  right: 1.5em;
+  bottom: 1.5em;
+  display: flex;
+  gap: 0.2em;
+  height: 5.2em;
+  padding: 0.4em;
+  border-radius: 2.6em;
+  background: var(--card);
+  box-shadow: 0 0.4em 1.6em color-mix(in srgb, var(--band) 22%, transparent);
+}
+.app-tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25em;
+  border-radius: 2.2em;
+  color: var(--text);
+}
+.app-tab svg {
+  width: 2em;
+  height: 2em;
+  stroke-width: 1.5;
+}
+.app-tab span {
+  font-size: 0.76em;
+  font-weight: 600;
+}
+.app-tab.is-on {
+  background: var(--ground);
+}
+
+/* A module shown alone, outside a phone: give the container .app-float and a font-size. */
+.app-float .app-card {
+  margin-top: 0;
+}

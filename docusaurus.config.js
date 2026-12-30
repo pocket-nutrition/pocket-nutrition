@@ -1,6 +1,15 @@
 // @ts-check
 
 import {themes as prismThemes} from 'prism-react-renderer';
+import {designToken, readDesignTokens} from './scripts/design-roles.mjs';
+
+/**
+ * Mermaid computes its colours in JavaScript, so it cannot read a CSS variable: it gets the plain
+ * value of each role, read from the vendored design tokens when the site is built.
+ */
+const DESIGN_TOKENS = readDesignTokens();
+/** @param {string} role */
+const role = (role) => designToken(DESIGN_TOKENS, role);
 
 /**
  * Class roots for every Tailwind-based tool page, kept in one place since both the Tailwind
@@ -117,7 +126,9 @@ const config = {
         },
         blog: false,
         theme: {
-          customCss: './src/css/custom.css',
+          // The design system's tokens and shared blocks first (copies, see scripts/sync-design.mjs),
+          // then the site's own stylesheet, which reads their roles.
+          customCss: ['./src/css/vendor/tokens.css', './src/css/vendor/blocks.css', './src/css/custom.css'],
         },
       }),
     ],
@@ -135,26 +146,30 @@ const config = {
         theme: prismThemes.github,
         additionalLanguages: ['bash'],
       },
-      // Diagrams in the site's palette: cream boxes, leaf outlines, ink text, carrot notes. Only
-      // Mermaid's `base` theme accepts these variables.
+      // Diagrams in the site's look: mint boxes with a green edge on the white page, soft amber
+      // notes. Only Mermaid's `base` theme accepts these variables, and Mermaid computes its colours
+      // in script: each one is the plain value of a design role, read from the vendored tokens.
       mermaid: {
         theme: {light: 'base', dark: 'base'},
         options: {
           themeVariables: {
-            fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+            fontFamily: role('--font-body'),
             fontSize: '15px',
-            background: '#faf7f0',
-            primaryColor: '#f1ead9',
-            primaryBorderColor: '#3e7a4e',
-            primaryTextColor: '#1e2b22',
-            secondaryColor: '#e2ecdf',
-            tertiaryColor: '#faf7f0',
-            lineColor: '#4a5a4e',
-            noteBkgColor: '#f7e3cf',
-            noteBorderColor: '#e07a2f',
-            noteTextColor: '#1e2b22',
-            clusterBkg: '#faf7f0',
-            clusterBorder: 'rgba(30, 43, 34, 0.25)',
+            background: role('--page'),
+            primaryColor: role('--tint'),
+            primaryBorderColor: role('--emphasis'),
+            primaryTextColor: role('--text'),
+            mainBkg: role('--tint'),
+            nodeBorder: role('--emphasis'),
+            edgeLabelBackground: role('--page'),
+            secondaryColor: role('--ok-soft'),
+            tertiaryColor: role('--page'),
+            lineColor: role('--text-soft'),
+            noteBkgColor: role('--warn-soft'),
+            noteBorderColor: role('--accent'),
+            noteTextColor: role('--text'),
+            clusterBkg: role('--page'),
+            clusterBorder: role('--line-strong'),
           },
         },
       },

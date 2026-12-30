@@ -89,7 +89,7 @@ export function MealBuilder({ ingredients, onChange, onSubmit, loading }: MealBu
       {skippedCount > 0 && (
         <div
           role="status"
-          className="bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3 text-xs text-amber-700 flex items-start gap-2"
+          className="pn-notice pn-notice-warn flex items-start gap-2"
         >
           <span className="shrink-0 mt-0.5">▸</span>
           <span>
@@ -101,7 +101,7 @@ export function MealBuilder({ ingredients, onChange, onSubmit, loading }: MealBu
           <button
             type="button"
             onClick={() => setSkippedCount(0)}
-            className="ml-auto shrink-0 text-amber-600 hover:text-amber-800"
+            className="ml-auto shrink-0 text-on-warn hover:text-ink"
             aria-label="Dismiss warning"
           >
             ✕
@@ -110,7 +110,7 @@ export function MealBuilder({ ingredients, onChange, onSubmit, loading }: MealBu
       )}
 
       {ingredients.length === 0 ? (
-        <div className="text-center py-12 text-stone-400">
+        <div className="text-center py-12 text-ink-faint">
           <div className="text-4xl mb-3">🥗</div>
           <p className="text-sm">Search for an ingredient above to get started</p>
         </div>
@@ -134,8 +134,8 @@ export function MealBuilder({ ingredients, onChange, onSubmit, loading }: MealBu
 
             <DragOverlay>
               {activeIngredient && (
-                <div className="bg-white border border-stone-200 rounded-2xl pl-3 pr-4 py-3 shadow-lg flex items-center gap-2 opacity-95">
-                  <svg className="w-4 h-4 text-stone-300 shrink-0" viewBox="0 0 16 16" fill="currentColor">
+                <div className="bg-card border border-line rounded-card pl-3 pr-4 py-3 shadow-popover flex items-center gap-2 opacity-95">
+                  <svg className="w-4 h-4 text-ink-ghost shrink-0" viewBox="0 0 16 16" fill="currentColor">
                     <circle cx="5" cy="4" r="1.5" />
                     <circle cx="11" cy="4" r="1.5" />
                     <circle cx="5" cy="8" r="1.5" />
@@ -143,10 +143,10 @@ export function MealBuilder({ ingredients, onChange, onSubmit, loading }: MealBu
                     <circle cx="5" cy="12" r="1.5" />
                     <circle cx="11" cy="12" r="1.5" />
                   </svg>
-                  <span className="flex-1 text-sm font-semibold text-stone-800 leading-snug">
+                  <span className="flex-1 text-sm font-semibold text-ink leading-snug">
                     {activeIngredient.label}
                   </span>
-                  <span className="text-xs text-stone-500 whitespace-nowrap font-medium">
+                  <span className="text-xs text-ink-soft whitespace-nowrap font-medium">
                     {activeIngredient.quantity}g
                   </span>
                 </div>
@@ -164,7 +164,7 @@ export function MealBuilder({ ingredients, onChange, onSubmit, loading }: MealBu
           <button
             onClick={onSubmit}
             disabled={loading}
-            className="w-full py-4 bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-300 text-white font-semibold rounded-2xl transition-colors text-sm flex items-center justify-center gap-2"
+            className="w-full py-4 bg-action hover:bg-action-hover disabled:bg-action/40 text-on-action font-semibold rounded-capsule transition-colors text-sm flex items-center justify-center gap-2"
           >
             {loading ? (
               <>

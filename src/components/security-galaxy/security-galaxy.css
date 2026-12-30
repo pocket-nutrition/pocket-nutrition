@@ -1,6 +1,6 @@
 /*
  * "Your data is yours. Not ours." (SecurityGalaxy.tsx): a night-sky section under the chores. Its
- * palette lives on the section itself so the rest of the homepage keeps the paper theme. The layer
+ * palette lives on the section itself so the rest of the homepage keeps the white page. The layer
  * drift comes from src/components/parallax/parallax.css, so nothing here animates transform:
  * the key chip tilts with `rotate` instead.
  * Margins sit two classes deep so they beat home.css's `.pn-home * { margin: 0 }` reset.
@@ -12,6 +12,8 @@
   --night-soft: #a9b8ac;
   --night-accent: #8cc49b;
   --night-warm: #f0995a;
+  /* The cream of the journal card shown in the scene: the look the section was drawn with. */
+  --night-paper: #faf7f0;
   position: relative;
   overflow: hidden;
   padding-top: var(--section-pad);
@@ -116,7 +118,7 @@
   height: 456px;
   padding: 10px;
   border-radius: 38px;
-  background: var(--leaf-deep);
+  background: var(--band);
   box-shadow: 0 0 0 1px rgba(235, 230, 216, 0.14), 0 40px 80px -30px rgba(0, 0, 0, 0.7);
 }
 
@@ -128,8 +130,8 @@
   height: 100%;
   padding: 26px 14px 14px;
   border-radius: 29px;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--night-paper);
+  color: var(--text);
 }
 
 .security-galaxy-screen-title {
@@ -143,7 +145,7 @@
 .security-galaxy-screen-title span {
   font-family: var(--font-body);
   font-size: 11px;
-  color: var(--ink-soft);
+  color: var(--text-soft);
 }
 
 .security-galaxy-meal {
@@ -168,7 +170,7 @@
 .security-galaxy-meal small {
   font-size: 10.5px;
   font-weight: 400;
-  color: var(--ink-soft);
+  color: var(--text-soft);
 }
 
 .security-galaxy-meal b {
@@ -181,7 +183,7 @@
   border: 1.5px dashed rgba(30, 43, 34, 0.22);
   font-size: 12px;
   font-weight: 400;
-  color: var(--ink-soft);
+  color: var(--text-soft);
 }
 
 .security-galaxy .security-galaxy-stored {
@@ -192,8 +194,8 @@
   margin-top: auto;
   padding: 9px 12px;
   border-radius: 999px;
-  background: var(--leaf-deep);
-  color: var(--paper);
+  background: var(--band);
+  color: var(--night-paper);
   font-size: 11.5px;
   font-weight: 650;
 }
@@ -212,8 +214,8 @@
   gap: 7px;
   padding: 8px 12px;
   border-radius: 999px;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--night-paper);
+  color: var(--text);
   font-size: 12px;
   font-weight: 650;
   white-space: nowrap;
@@ -224,7 +226,7 @@
 .security-galaxy-keys svg {
   width: 14px;
   height: 14px;
-  stroke: var(--carrot-deep);
+  stroke: var(--accent-text);
   stroke-width: 2;
 }
 

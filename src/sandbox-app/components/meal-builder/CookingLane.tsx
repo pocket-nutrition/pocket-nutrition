@@ -20,24 +20,24 @@ export function CookingLane({ meta, ingredients, expandedId, onExpand, onChange,
     <div>
       <div className="flex items-center gap-2 px-1 mb-2">
         <span className="text-base leading-none">{meta.emoji}</span>
-        <span className={`text-sm font-semibold ${meta.headerText}`}>{meta.label}</span>
+        <span className={`pn-badge pn-state-${meta.method}`}>{meta.label}</span>
         {ingredients.length > 0 && (
-          <span className="text-xs text-stone-400">· {ingredients.length}</span>
+          <span className="text-xs text-ink-faint">· {ingredients.length}</span>
         )}
       </div>
 
       <div
         ref={setNodeRef}
-        className={`flex flex-col gap-2 min-h-12 rounded-2xl p-1 transition-all ${
+        className={`flex flex-col gap-2 min-h-12 rounded-card p-1 transition-all ${
           isOver
             ? `${meta.dropBg} ring-2 ${meta.dropRing}`
             : ingredients.length === 0
-              ? 'border border-dashed border-stone-200'
+              ? 'border border-dashed border-line'
               : ''
         }`}
       >
         {ingredients.length === 0 && !isOver && (
-          <p className="text-center text-xs text-stone-300 py-3">Drop here</p>
+          <p className="text-center text-xs text-ink-faint py-3">Drop here</p>
         )}
         {ingredients.map((ing) => (
           <DraggableCard

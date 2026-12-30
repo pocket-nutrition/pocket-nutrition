@@ -22,10 +22,10 @@ export default function Support() {
 
       <div className="pn-privacy site-page-main">
         <main className="wrap">
-          <h1>Support</h1>
+          <h1 className="pn-title">Support</h1>
           <p className="meta">Pocket Nutrition mobile apps (iOS and Android)</p>
 
-          <div className="callout">
+          <div className="callout pn-notice">
             <p>
               <strong>Write to <SupportEmail />.</strong>
             </p>
