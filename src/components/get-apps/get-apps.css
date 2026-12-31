@@ -63,10 +63,6 @@
 }
 
 /* ---------- One row per platform ---------- */
-.get-apps .get-apps-lead {
-  margin-top: var(--s4);
-}
-
 .get-apps .get-apps-rows {
   margin-top: var(--s6);
   border-bottom: 1px solid var(--line);

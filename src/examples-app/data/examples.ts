@@ -8,7 +8,7 @@ export const EXAMPLES: ShowcaseExample[] = [
     title: 'Raw chicken breast',
     description: 'Chicken breast fillet, raw — 100 g',
     category: 'raw',
-    request: [{ ingredientId: 'chicken_fillet', quantity: 100, unit: 'g', cookingMethod: 'raw', measuredState: 'raw' }],
+    request: [{ ingredientId: 'chicken_breast', quantity: 100, unit: 'g', cookingMethod: 'raw', measuredState: 'raw' }],
     reference: { energyKcal: 110, proteinG: 23.0, fatG: 1.5, carbohydratesG: 0 },
     referenceSource: 'Ciqual 2025',
   },
@@ -48,7 +48,7 @@ export const EXAMPLES: ShowcaseExample[] = [
     title: 'Grilled chicken breast',
     description: 'Chicken breast fillet, grilled — 150 g',
     category: 'cooked',
-    request: [{ ingredientId: 'chicken_fillet', quantity: 150, unit: 'g', cookingMethod: 'grilled', measuredState: 'cooked' }],
+    request: [{ ingredientId: 'chicken_breast', quantity: 150, unit: 'g', cookingMethod: 'grilled', measuredState: 'cooked' }],
     // Per 100 g cooked: 165 kcal, 31 g P, 3.6 g F, 0 g C  → × 1.5
     reference: { energyKcal: 248, proteinG: 46.5, fatG: 5.4, carbohydratesG: 0 },
     referenceSource: 'Ciqual 2025',
@@ -88,7 +88,7 @@ export const EXAMPLES: ShowcaseExample[] = [
     title: 'Roasted turkey breast',
     description: 'Turkey breast, roasted — 150 g',
     category: 'cooked',
-    request: [{ ingredientId: 'turkey_fillet', quantity: 150, unit: 'g', cookingMethod: 'roasted', measuredState: 'cooked' }],
+    request: [{ ingredientId: 'turkey_breast', quantity: 150, unit: 'g', cookingMethod: 'roasted', measuredState: 'cooked' }],
     // Per 100 g cooked: 153 kcal, 30 g P, 3.2 g F, 0 g C  → × 1.5
     reference: { energyKcal: 230, proteinG: 45, fatG: 4.8, carbohydratesG: 0 },
     referenceSource: 'Ciqual 2025',
@@ -170,7 +170,7 @@ export const EXAMPLES: ShowcaseExample[] = [
     description: 'Grilled chicken with boiled rice — 350 g plate',
     category: 'dish',
     request: [
-      { ingredientId: 'chicken_fillet', quantity: 150, unit: 'g', cookingMethod: 'grilled', measuredState: 'cooked' },
+      { ingredientId: 'chicken_breast', quantity: 150, unit: 'g', cookingMethod: 'grilled', measuredState: 'cooked' },
       { ingredientId: 'rice_white', quantity: 200, unit: 'g', cookingMethod: 'boiled', measuredState: 'cooked' },
     ],
     // Sum of grilled chicken 150 g + boiled rice 200 g

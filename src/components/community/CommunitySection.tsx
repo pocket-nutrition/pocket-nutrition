@@ -42,7 +42,7 @@ const CONTRIBUTORS: Contributor[] = [
     ways: [
       {
         title: 'Name foods your way.',
-        body: 'Courgette, zucchini, Zucchini: add the name people use where you live. One line in the food’s file, no code.',
+        body: 'Courgette, zucchini, calabacín: add the name people use where you live. One line in the food’s file, no code.',
         icon: (
           <>
             <circle cx="12" cy="12" r="9" />
@@ -206,15 +206,16 @@ export default function CommunitySection() {
             <h3 className="community-who-name">You run servers</h3>
             <div className="community-who-ways">
               <WayBlock way={SELF_HOSTING}>
-                <ul className="community-services" aria-label="Whether each service’s code is public">
+                <p className="community-services-label">Source code</p>
+                <ul className="community-services" aria-label="Source code of each service">
                   {SERVICES.map((service) => (
                     <li key={service.name}>
                       {service.repo ? (
                         <a className="community-status is-public" href={service.repo}>
-                          {service.name} · public
+                          {service.name}
                         </a>
                       ) : (
-                        <span className="community-status is-pending">{service.name} · not public yet</span>
+                        <span className="community-status is-pending">{service.name} · not published yet</span>
                       )}
                     </li>
                   ))}

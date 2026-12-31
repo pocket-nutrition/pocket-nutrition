@@ -12,10 +12,11 @@ Requires Android 8.0 or later.
 
 | | Updates | |
 |---|---|---|
+| **[F-Droid](https://f-droid.org/packages/org.pocketnutrition/)** | automatic | install the [F-Droid app](https://f-droid.org), then search for Pocket Nutrition; a new version arrives there a few days after its release |
 | **[Download the APK](https://github.com/pocket-nutrition/android/releases/latest)** | manual | download `pocket-nutrition-android-<version>.apk` from the latest release and open it on your phone |
 | **[Obtainium](https://github.com/ImranR98/Obtainium/releases)** | automatic | install Obtainium, then open `obtainium://add/https://github.com/pocket-nutrition/android` on your phone |
 
-The first time, Android asks you to allow installs from your browser or from Obtainium.
+The first time, Android asks you to allow installs from F-Droid, from your browser or from Obtainium.
 
 ## App details
 

@@ -19,24 +19,19 @@ interface Platform {
 }
 
 /**
- * Facts on 2026-12-30: Android ships today as a signed app file or through Obtainium
- * (docs/install/android, Android 8.0 or later) and F-Droid is coming; the App Store listing is in
- * review, so the iPhone app is built from its source for now. No store logo and no official
+ * Facts on 2026-12-31: Android ships today on F-Droid, as a signed app file or through Obtainium
+ * (docs/install/android, Android 8.0 or later); the App Store listing is in review, so the iPhone
+ * app is built from its source for now. No store logo and no official
  * badge: plain buttons and status pills.
  */
 const PLATFORMS: Platform[] = [
   {
     name: 'Android',
-    status: (
-      <>
-        <span className="home-pill is-ok">Available today</span>
-        <span className="home-pill is-soon">F-Droid · coming soon</span>
-      </>
-    ),
-    text: 'Install the signed app file, or add the app to Obtainium and updates arrive on their own.',
+    status: <span className="home-pill is-ok">Available today</span>,
+    text: 'Get the app on F-Droid and updates arrive on their own. The install page also has the signed app file and Obtainium.',
     actions: [
-      {label: 'Install on Android', href: '/docs/install/android', isPrimary: true},
-      {label: 'Add to Obtainium', href: 'obtainium://add/https://github.com/pocket-nutrition/android'},
+      {label: 'Get it on F-Droid', href: 'https://f-droid.org/packages/org.pocketnutrition/', isPrimary: true},
+      {label: 'Other ways to install', href: '/docs/install/android'},
     ],
   },
   {
@@ -75,9 +70,6 @@ export default function GetApps() {
           <h2 className="home-h2" id="apps-heading">
             Pocket Nutrition <em>on your phone.</em>
           </h2>
-          <p className="home-lead get-apps-lead">
-            Android is ready today. The App Store listing is on its way. Open source, no ads, no trackers.
-          </p>
 
           <div className="get-apps-rows">
             {PLATFORMS.map((platform) => (

@@ -200,6 +200,86 @@
   box-shadow: var(--relief);
 }
 
+/*
+ * The "i" in the corner of a figure, and its explanation. It opens under the card, so the figure it
+ * explains stays in view: on hover of the card, on keyboard focus of the "i", and it stays while
+ * the pointer is on the explanation itself.
+ */
+.chore-figures li {
+  position: relative;
+}
+
+.chore-info button {
+  position: absolute;
+  top: var(--s3);
+  right: var(--s3);
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--text-soft);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: help;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.chore-figures li:hover .chore-info button,
+.chore-info button:focus-visible {
+  border-color: var(--band);
+  background: var(--band);
+  color: var(--on-band);
+}
+
+.chore-info button:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.chore-info [role='tooltip'] {
+  position: absolute;
+  top: calc(100% + var(--s2));
+  right: 0;
+  left: 0;
+  z-index: 2;
+  padding: var(--s4);
+  border-radius: var(--radius);
+  background: var(--band);
+  color: var(--on-band);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  box-shadow: var(--relief);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 150ms ease,
+    visibility 150ms;
+}
+
+/* Fills the gap between the card and the explanation, so the pointer can cross it. */
+.chore-info [role='tooltip']::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: var(--s2);
+}
+
+.chore-figures li:hover [role='tooltip'],
+.chore-info:focus-within [role='tooltip'] {
+  opacity: 1;
+  visibility: visible;
+}
+
 .chore-figures b {
   font-family: var(--font-display);
   font-weight: 500;
@@ -266,12 +346,6 @@
   inset: 0.55rem;
   border-radius: 50%;
   background: var(--card);
-}
-
-.chore .chore-source {
-  margin-top: var(--s3);
-  font-size: 0.78rem;
-  color: var(--text-soft);
 }
 
 .chore .chore-cooking-foot {
@@ -371,8 +445,7 @@
     font-size: 1rem;
   }
 
-  .chore-bars span,
-  .chore .chore-source {
+  .chore-bars span {
     font-size: 0.875rem;
   }
 

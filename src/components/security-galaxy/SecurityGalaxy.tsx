@@ -1,5 +1,6 @@
 import React, {useRef} from 'react';
 import useParallax from '../parallax/useParallax';
+import {JOURNAL_URL} from '../site-nav/links';
 import '../parallax/parallax.css';
 import './security-galaxy.css';
 
@@ -14,6 +15,8 @@ interface Service {
   size: number;
   /** Drawn as the moon of the service listed just before it, tethered to that planet. */
   isMoon?: boolean;
+  /** Where a visitor can open the service, when it has a page of its own. */
+  href?: string;
 }
 
 /**
@@ -24,7 +27,7 @@ interface Service {
  */
 const SERVICES: Service[] = [
   {name: 'Vault', promise: 'End-to-end encrypted', x: 6, y: 28, size: 30},
-  {name: 'Vault on the web', promise: 'Decrypted in your browser', x: 6, y: 48, size: 14, isMoon: true},
+  {name: 'Vault on the web', promise: 'Decrypted in your browser', x: 6, y: 48, size: 14, isMoon: true, href: JOURNAL_URL},
   {name: 'Nutrition API', promise: 'No account, no ID', x: 69, y: 7, size: 26},
   {name: 'Voice & photo', promise: 'Erased within 48 h', x: 74, y: 42, size: 24},
   {name: 'Food Dataset', promise: 'Public, nothing personal', x: 66, y: 78, size: 22},
@@ -153,7 +156,7 @@ export default function SecurityGalaxy() {
                 style={{left: `${service.x}%`, top: `${service.y}%`}}>
                 <span className="security-galaxy-planet" style={{width: service.size, height: service.size}} />
                 <span>
-                  <b>{service.name}</b>
+                  <b>{service.href ? <a href={service.href}>{service.name}</a> : service.name}</b>
                   <small>
                     <StrokeIcon path={LOCK_PATH} />
                     {service.promise}

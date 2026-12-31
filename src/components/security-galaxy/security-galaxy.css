@@ -279,6 +279,22 @@
   color: var(--night-ink);
 }
 
+.security-galaxy-service b a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.security-galaxy-service b a:hover {
+  color: var(--night-warm);
+}
+
+.security-galaxy-service b a:focus-visible {
+  outline: 3px solid var(--night-warm);
+  outline-offset: 2px;
+}
+
 .security-galaxy-service small {
   display: inline-flex;
   align-items: center;

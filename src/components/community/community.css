@@ -321,12 +321,18 @@
   outline-offset: 2px;
 }
 
-/* Whether the code of each hosted service is public. */
+/* The source code of each hosted service: one label, then a link per service. */
+.community .community-services-label {
+  margin-top: var(--s4);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
 .community .community-services {
   display: flex;
   flex-wrap: wrap;
   gap: var(--s2);
-  margin-top: var(--s4);
+  margin-top: var(--s2);
   padding: 0;
   list-style: none;
 }

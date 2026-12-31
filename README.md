@@ -34,9 +34,10 @@
 
 - **In your browser:** the [calculator](https://pocketnutrition.org/calculator) computes the
   nutrition of a meal with the live API.
-- **On your phone:** on Android, download the signed APK from the
-  [latest release](https://github.com/pocket-nutrition/android/releases/latest). There is no store release yet;
-  build the [iPhone](https://github.com/pocket-nutrition/ios) app from its source.
+- **On your phone:** on Android, install the app from
+  [F-Droid](https://f-droid.org/packages/org.pocketnutrition/) or download the signed APK from the
+  [latest release](https://github.com/pocket-nutrition/android/releases/latest). The iPhone app is not on the
+  App Store yet; build it from its [source](https://github.com/pocket-nutrition/ios).
 - **On your own servers:** [`static/self-hosting/`](static/self-hosting/) holds a Docker Compose file and a settings
   example that run the Nutrition API and the Food Dataset.
 

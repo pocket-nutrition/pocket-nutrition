@@ -95,6 +95,8 @@ interface CookingFigure {
   before?: string;
   after: string;
   caption: string;
+  /** The whole explanation, in full sentences, shown when the "i" of the card is hovered or focused. */
+  why: string;
   /** Raw and cooked weight in grams, drawn as two bars; absent for a figure that is a share. */
   weights?: [raw: number, cooked: number];
   /** A share in percent, drawn as a ring. */
@@ -103,13 +105,39 @@ interface CookingFigure {
 
 /**
  * Real factors from pocket-nutrition/knowledge/cooking_relationships: chicken breast boiled
- * (USDA yield 0.77, vitamin B6 retention 0.6) and cooked rice (Ciqual pair, yield 2.23). Captions
+ * (USDA yield 0.77, vitamin B6 retention 0.6) and boiled white rice (FSANZ, yield 2.7). Captions
  * use the app's own cooking method names (raw, boiled, steamed, grilled, roasted, fried).
  */
 const COOKING_FIGURES: CookingFigure[] = [
-  {before: '100 g', after: '77 g', caption: 'chicken breast, boiled', weights: [100, 77]},
-  {before: '100 g', after: '270 g', caption: 'white rice, boiled', weights: [100, 270]},
-  {after: '60%', caption: 'of the chicken’s vitamin B6 survives', share: 60},
+  {
+    before: '100 g',
+    after: '77 g',
+    caption: 'chicken breast, boiled',
+    weights: [100, 77],
+    why:
+      'Meat loses water as it cooks, so it gets lighter: 100 g of raw chicken breast weighs about 77 g once boiled. ' +
+      'Its calories and protein stay in the meat, so 100 g of cooked chicken holds more of them than 100 g of raw chicken. ' +
+      'Tell the app whether you weighed your food raw or cooked, and it uses the right numbers.',
+  },
+  {
+    before: '100 g',
+    after: '270 g',
+    caption: 'white rice, boiled',
+    weights: [100, 270],
+    why:
+      'Rice soaks up the water it cooks in, so it gets heavier: 100 g of dry rice becomes about 270 g on the plate. ' +
+      'The calories are the same as before, spread over almost three times the weight, ' +
+      'so 100 g of cooked rice has far fewer calories than 100 g of dry rice.',
+  },
+  {
+    after: '60%',
+    caption: 'of the chicken’s vitamin B6 survives',
+    share: 60,
+    why:
+      'Heat breaks down some vitamins, and others leave with the cooking water: boiled chicken keeps about 60% of its vitamin B6. ' +
+      'The app applies this loss for each vitamin and each way of cooking, ' +
+      'so the vitamins you see are those of the food as you eat it, not of the raw food.',
+  },
 ];
 
 function StrokeIcon({path}: {path: string}) {
@@ -117,6 +145,23 @@ function StrokeIcon({path}: {path: string}) {
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d={path} />
     </svg>
+  );
+}
+
+/**
+ * The "i" of a cooking figure: its explanation opens under the card when the card is hovered or
+ * the "i" has the keyboard focus. No script: the stylesheet shows it.
+ */
+function FigureInfo({id, about, text}: {id: string; about: string; text: string}) {
+  return (
+    <span className="chore-info">
+      <button type="button" aria-label={`Why: ${about}`} aria-describedby={id}>
+        i
+      </button>
+      <span role="tooltip" id={id}>
+        {text}
+      </span>
+    </span>
   );
 }
 
@@ -191,8 +236,9 @@ export default function ChoreSection() {
             </p>
           </div>
           <ul className="chore-figures">
-            {COOKING_FIGURES.map((figure) => (
+            {COOKING_FIGURES.map((figure, index) => (
               <li key={figure.caption}>
+                <FigureInfo id={`chore-why-${index}`} about={figure.caption} text={figure.why} />
                 {figure.share === undefined ? (
                   <b>
                     {figure.before} <span className="chore-arrow">→</span> {figure.after}
@@ -208,7 +254,6 @@ export default function ChoreSection() {
               </li>
             ))}
           </ul>
-          <p className="chore-source">Factors from the USDA, FSANZ and BLS reference tables.</p>
           <div className="chore-cooking-foot">
             <p className="chore-punchline">
               Complicated? Yes. <em>Your problem? No.</em>
